@@ -8,7 +8,7 @@
   --p-raspberry-70:#D6003F;
   /* тема лендинга: сиреневые серые и индиго (19 оттенков сведены, 19.11) */
   --p-lilac-10:#F4F2FB; --p-lilac-20:#E2DEF4; --p-lilac-30:#D9D5EF; --p-lilac-35:#B9B3E6; --p-lilac-40:#8F8AA8;
-  --p-lilac-50:#625C88; --p-lilac-60:#55507A;
+  --p-lilac-50:#625C88; --p-lilac-45:#75709A;/* 01.12: подсказка «(необязательно)», 4,6:1 на белом */ --p-lilac-60:#55507A;
   --p-indigo-80:#2A1478; --p-indigo-90:#1D0E5A; --p-indigo-100:#1B1150;
   /* кампания */
   --p-peach-10:#FFEADF; --p-peach-40:#FF9A75; --p-violet-10:#E4E0FC; --p-violet-40:#8F8CF0;
@@ -47,6 +47,7 @@
   --color-text-primary:var(--p-indigo-100);
   --color-text-secondary:var(--p-lilac-60);
   --color-text-tertiary:var(--p-lilac-50);
+  --color-text-hint:var(--p-lilac-45);/* 01.12 Василиса: бледнее tertiary, но AA */
   --color-text-disabled:var(--p-lilac-40);
   --color-text-accent:var(--p-violet-70);
   --color-text-accent-warm:var(--p-peach-50);     /* даты (контраст 2,4–3,4 — решение 16.11) */

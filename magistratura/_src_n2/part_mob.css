@@ -131,7 +131,7 @@ main.n2 .zr .rside{border-left:0!important;border-top:1px solid var(--li)}
 .zc .cg h3{flex-direction:column;gap:10px!important}
 .zc .cg h3 .sl{margin-top:0}
 .fl .sel{flex:1 1 100%}.fl .sel .ddb{width:100%;max-width:none;justify-content:space-between}
-.z,.zv,main.n2 #programs.pl{padding:72px 0!important}
+.z,.zv,main.n2 #programs.pl{padding:56px 0!important} /* 01.12 Василиса: между разделами 112 (было 144) */
 .zv .vm{grid-template-columns:1fr!important}
 main.n2 .zr .rmain q{font-size:24px!important;line-height:32px!important}
 .fin .h1{font-size:40px!important;line-height:48px!important}
@@ -329,8 +329,25 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
    ≤370 — заголовок 28/36 (шкала, как слоган), иначе на 320 не влезает. */
 @media (max-width:767px){
  .cons{padding:16px}
- .cbox{padding:20px;max-height:calc(100dvh - 32px)}
+ .cbox{padding:20px;max-height:none;overflow:visible;margin:auto 0} /* 01.12: на iPhone окно выше видимой области — прокручивается затемнение, окно целиком */
+ .cons{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .cbox .btn{width:100%;justify-content:center} /* 01.12 Василиса: кнопка на всю ширину */
  .cbox h2{margin-right:0}
 }
 @media (max-width:370px){.cbox h2{font-size:28px;line-height:36px}}
 @media (max-width:767px){.cbox .cn a{display:table;margin-top:4px}.cbox .cnd{display:none}}
+
+/* 01.12 Василиса: FAQ — от вопроса до ответа 16 (было 13; между абзацами 10), все ширины */
+#fq .ans>div>:first-child{margin-top:3px}
+
+/* 01.12 Василиса: поля консультации — лейбл внутри, высота 56 = кнопки (первый экран, «Отправить»). Все ширины.
+   Пусто: подпись 16/24 по центру поля; фокус или текст: 12/16 сверху (8 от края), текст 16/24 под ней. */
+.cbox .cfl{position:relative;margin-bottom:12px}
+.cbox .cfl input,.cbox .cfl textarea{height:56px;padding:26px 16px 6px;display:block}
+.cbox .cfl textarea{height:auto;min-height:120px;padding-bottom:12px}
+.cbox .cfl>span{position:absolute;left:16px;top:16px;margin:0;font:400 16px/24px Golos;color:var(--color-text-secondary);pointer-events:none;transform-origin:0 0;transition:top .2s,font-size .2s,line-height .2s}
+.cbox .cfl>span i{margin-left:4px}
+.cbox .cfl :is(input,textarea):is(:focus,:not(:placeholder-shown),:-webkit-autofill)+span{top:8px;font-size:12px;line-height:16px}
+.cbox .cfl :is(input,textarea)::placeholder{color:transparent}
+.cbox .btn,.cok .btn{height:56px}
+.cbox .cfl>span i{color:var(--color-text-hint)} /* 01.12 Василиса: «(необязательно)» бледнее */

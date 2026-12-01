@@ -92,9 +92,9 @@
   <form novalidate>
     <h2 id="consT">Получить консультацию</h2>
     <p class="cl">Оставь контакты — приёмная комиссия ответит на вопросы о поступлении.</p>
-    <label><span>Имя</span><input type="text" name="n" autocomplete="name" required></label>
-    <label><span>Телефон или почта</span><input type="text" name="c" autocomplete="email" required></label>
-    <label><span>Вопрос <i>необязательно</i></span><textarea name="q" rows="3"></textarea></label>
+    <label class="cfl"><input type="text" name="n" autocomplete="name" placeholder=" " required><span>Имя</span></label>
+    <label class="cfl"><input type="text" name="c" autocomplete="email" placeholder=" " required><span>Телефон или почта</span></label>
+    <label class="cfl"><textarea name="q" rows="3" placeholder=" "></textarea><span>Вопрос <i>(необязательно)</i></span></label>
     <button class="btn c" type="submit">Отправить</button>
     <p class="cn">Или свяжись сам: <a href="tel:+73433754474">+7 (343) 375 44 74</a><span class="cnd"> · </span><a href="mailto:priem@urfu.ru">priem@urfu.ru</a></p>
   </form>
