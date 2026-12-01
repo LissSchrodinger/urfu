@@ -323,3 +323,14 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .zv .vt:hover .vpl{background:var(--color-surface-glass-light-hover)}
 @media (max-width:1023px){.zv{padding-bottom:40px!important}}
 @media (max-width:767px){.zv{padding-top:56px!important}.zv .vcut{height:40px}.zv .vt .vpl{width:56px;height:56px;margin:-28px 0 0 -28px}.zv .vt .vpl svg{width:34px;height:34px}}
+
+/* 01.12 DIZ-64: окно консультации на телефоне — заголовок вылезал за край на 375 (доступно 207, «консультацию» Bounded 32 = 282).
+   Поле страницы 16 (как у телефона), поле окна 20 (как у шторки), крестик 20/20 перекрывает только первую строку — отступ справа у заголовка убран.
+   ≤370 — заголовок 28/36 (шкала, как слоган), иначе на 320 не влезает. */
+@media (max-width:767px){
+ .cons{padding:16px}
+ .cbox{padding:20px;max-height:calc(100dvh - 32px)}
+ .cbox h2{margin-right:0}
+}
+@media (max-width:370px){.cbox h2{font-size:28px;line-height:36px}}
+@media (max-width:767px){.cbox .cn a{display:table;margin-top:4px}.cbox .cnd{display:none}}
