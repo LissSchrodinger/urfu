@@ -19,7 +19,7 @@
 
 /* 1440: финал 96/88 */
 @media (min-width:1280px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
-  main.n2 .fin{padding-bottom:160px!important}}   /* от кнопок до линии подвала — 176 (160 + 16), как было */
+}
 
 /* «Программы» от 1024: фильтры и поиск 48 (medium), пагинация 16/24 */
 @media (min-width:1024px){
@@ -33,6 +33,10 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 /* Подвал: без затемнения, линия над контактами деликатнее */
 .ft::before{content:none!important}
 .ft .g{border-top-color:var(--color-border-on-contrast-subtle)}
+/* 02.12 Василиса: подвал ниже — от кнопок финала до линии 96 / 72 / 56 (шаг раскладки); padding-bottom = зазор − 16 */
+@media (min-width:1024px){main.n2 .fin{padding-bottom:80px!important}}
+@media (min-width:768px) and (max-width:1023px){main.n2 .fin{padding-bottom:56px!important}}
+@media (max-width:767px){main.n2 .fin{padding-bottom:40px!important}}
 
 /* Подбор: крестик — IconButton ghost l 48, без подложки */
 .pkt .pkx{width:48px;height:48px;background:transparent;margin-right:0}
@@ -51,7 +55,10 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 .cbox .cer{display:block;font:500 12px/16px Golos;font-style:normal;color:var(--color-text-danger)}
 .cbox .cer[hidden]{display:none}
 .cbox .btn,.cok .btn{height:48px;padding:0 20px;font:600 14px/20px Golos,sans-serif;margin-top:8px}
-.cbox .cn a{display:table;margin-top:4px}
+/* «Или свяжись сам»: подпись → строки 4, строки контактов вплотную (шаг 0) — пункты списка не дальше друг от друга, чем подпись от первого (правило 01, 02.12) */
+.cbox .cn{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.cbox .cn>a{display:block;margin:0}
+.cbox .cn>a:first-of-type{margin-top:4px}
 /* крестик — IconButton ghost s 32, без подложки */
 .cx{width:32px;height:32px;right:24px;top:24px;border-radius:8px;background:transparent}
 .cx:hover{background:var(--color-surface-hover)}
