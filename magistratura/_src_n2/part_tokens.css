@@ -17,7 +17,7 @@
   --p-white-a6:rgb(255 255 255/.06); --p-white-a12:rgb(255 255 255/.12); --p-white-a14:rgb(255 255 255/.14);
   --p-white-a22:rgb(255 255 255/.22); --p-white-a55:rgb(255 255 255/.55); --p-white-a60:rgb(255 255 255/.6);
   --p-white-a72:rgb(255 255 255/.72);
-  --p-indigo-ink-a70:rgb(12 6 40/.7); --p-lilac-10-a94:rgb(244 242 251/.94); --p-indigo-90-a86:rgb(29 14 90/.86); --p-indigo-90-a32:rgb(29 14 90/.32); --p-indigo-90-a44:rgb(29 14 90/.44);
+  --p-indigo-ink-a70:rgb(12 6 40/.7); --p-lilac-10-a94:rgb(244 242 251/.94); --p-indigo-90-a86:rgb(29 14 90/.86); --p-indigo-90-a30:rgb(29 14 90/.3); --p-indigo-90-a45:rgb(29 14 90/.45);
 }
 :root{
   /* фон и поверхности */
@@ -25,15 +25,15 @@
   --color-surface-primary:var(--p-white);
   --color-surface-hover:var(--p-lilac-10);        /* наведение на белый контрол */
   --color-surface-sunken:var(--p-lilac-20);       /* подложка сегмента, страниц */
-  --color-surface-contrast:var(--p-indigo-80);    /* первый экран, финал */
+  --color-surface-contrast:var(--p-indigo-90);    /* первый экран, финал */
   --color-surface-contrast-deep:var(--p-indigo-90); /* видео, окно подбора */
   --color-surface-on-contrast:var(--p-white-a6);  /* плашка на тёмном */
   --color-surface-on-contrast-hover:var(--p-white-a12);
   --color-surface-on-contrast-active:var(--p-white-a22);
   --color-surface-glass:var(--p-lilac-10-a94);
   --color-surface-glass-contrast:var(--p-indigo-90-a86);
-  --color-surface-glass-tint:var(--p-indigo-90-a32);       /* вторая кнопка на гранях: белый текст ≥ 6 : 1 (решение 20.11) */
-  --color-surface-glass-tint-hover:var(--p-indigo-90-a44);--color-surface-glass-light:rgb(255 255 255 / .2);--color-surface-glass-light-hover:rgb(255 255 255 / .28);
+  --color-surface-glass-tint:var(--p-indigo-90-a30);       /* вторая кнопка на гранях: белый текст ≥ 6 : 1 (решение 20.11) */
+  --color-surface-glass-tint-hover:var(--p-indigo-90-a45);--color-surface-glass-light:rgb(255 255 255 / .22);--color-surface-glass-light-hover:rgb(255 255 255 / .3);
   --color-overlay-primary:var(--p-indigo-ink-a70);
   --color-fill-accent:var(--p-violet-70);         /* фиолетовая заливка: бейдж, активный шаг */
   --color-fill-cta:var(--p-peach-50);             /* коралловая кнопка */
@@ -44,7 +44,7 @@
   --color-accent-slogan:var(--p-violet-40);       /* плашка у слогана — отдельный акцент (Василиса 19.11) */
   --color-brand:var(--p-urfu-red);                /* знак логотипа */
   /* текст */
-  --color-text-primary:var(--p-indigo-100);
+  --color-text-primary:var(--p-indigo-90);
   --color-text-secondary:var(--p-lilac-60);
   --color-text-tertiary:var(--p-lilac-50);
   --color-text-hint:var(--p-lilac-45);/* 01.12 Василиса: бледнее tertiary, но AA */
@@ -60,13 +60,14 @@
   --color-border-hover:var(--p-lilac-35);         /* наведение на фильтр (решение 16.11) */
   --color-border-control:var(--p-lilac-40);       /* рамка чекбокса, поля — 3 : 1 */
   --color-border-on-contrast:var(--p-white-a14);
+  --color-border-on-contrast-subtle:rgb(255 255 255/.12); /* 02.12 ДС: линия над контактами подвала */
   --color-border-on-media:var(--p-white-a55);
   /* уровни */
   --color-level-master-bg:var(--p-peach-20); --color-level-master-text:var(--p-peach-90); --color-level-master-hover:var(--p-peach-10);
   --color-level-spvo-bg:var(--p-violet-20);  --color-level-spvo-text:var(--p-violet-90);  --color-level-spvo-hover:var(--p-violet-10);
 }
 /* отступ раздела сверху и снизу: десктоп 160 · малый десктоп 120 · планшет 96 · телефон 72 (19.11; 120 и 160 добавлены в шкалу раскладки) */
-:root{--spacing-section:160px}
+:root{--spacing-section:120px} /* 02.12 ДС: 1440 — 120 */
 @media (max-width:1279px){:root{--spacing-section:120px}}
 @media (max-width:1023px){:root{--spacing-section:96px}}
 @media (max-width:767px){:root{--spacing-section:72px}}

@@ -12,7 +12,7 @@ const fit=(s,p)=>(!s.l||p.l===s.l)&&(s.a<0||inA(p,s.a))&&(!s.f||p.forms.includes
 const cnt=s=>P.filter(p=>fit(s,p)).length;
 // мини-описание области: самые частые направления (из данных masters.urfu.ru)
 const dirs=s=>{const m=new Map();P.filter(p=>fit(s,p)).forEach(p=>m.set(p.d,(m.get(p.d)||0)+1));const t=[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
- return t.slice(0,3).join(' · ')+(t.length>3?` · и ещё ${t.length-3} ${plN(t.length-3)}`:'')};
+ return t.slice(0,3).join(', ')+(t.length>3?` и ещё ${t.length-3} ${plN(t.length-3)}`:'')};
 const fm=n=>n.toLocaleString('ru-RU').replace(/\u00a0|,/g,' ');
 const price=(s,f)=>{const v=P.filter(p=>fit(s,p)).flatMap(p=>p.F.filter(x=>x.f===f&&x.p>0).map(x=>x.p));return v.length?'Стоимость от '+fm(Math.min(...v))+' ₽':''};
 const seats=s=>{const R=P.filter(p=>fit(s,p));const n=R.reduce((a,p)=>a+(s.f?p.F.filter(x=>x.f===s.f).reduce((b,x)=>b+x.b,0):p.bud),0);return n?'Всего '+fm(n)+' бюджетных мест':''};

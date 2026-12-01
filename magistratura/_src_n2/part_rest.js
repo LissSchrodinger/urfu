@@ -122,4 +122,9 @@ document.querySelectorAll('[data-cons]').forEach(b=>b.addEventListener('click',o
 m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))close()});
 document.addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')close();
  if(e.key==='Tab'){const q=[...m.querySelectorAll('button,input,textarea,a[href]')].filter(x=>!x.closest('[hidden]'));const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-f.addEventListener('submit',e=>{e.preventDefault();f.hidden=true;ok.hidden=false;ok.querySelector('button').focus()})})();
+/* 02.12 ДС: ошибки полей — под полем, при уходе из поля и по «Отправить», после исправления исчезают */
+const ERR={n:v=>v.trim()?'':'Напиши, как к тебе обращаться',c:v=>{v=v.trim();if(!v)return 'Оставь телефон или почту';const d=v.replace(/\D/g,'');return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^[\d\s()+\-]+$/.test(v)&&d.length>=10&&d.length<=12)?'':'Проверь номер или почту'}};
+const chk=(i,show)=>{const fn=ERR[i.name];if(!fn)return true;const m2=fn(i.value),el=f.querySelector('#cerr-'+i.name),lb=i.closest('.cfl');if(show||!el.hidden){el.textContent=m2;el.hidden=!m2;lb.classList.toggle('bad',!!m2);i.setAttribute('aria-invalid',!!m2)}return !m2};
+f.querySelectorAll('input').forEach(i=>{i.addEventListener('blur',()=>chk(i,!!i.dataset.t));i.addEventListener('input',()=>{i.dataset.t=1;chk(i,false)})});
+f.addEventListener('reset',()=>setTimeout(()=>f.querySelectorAll('.cer').forEach(el=>{el.hidden=true;const l=el.closest('.cfl');l.classList.remove('bad');delete l.querySelector('input').dataset.t}),0));
+f.addEventListener('submit',e=>{e.preventDefault();const bad=[...f.querySelectorAll('input')].filter(i=>!chk(i,true));if(bad.length){bad[0].focus();return}f.hidden=true;ok.hidden=false;ok.querySelector('button').focus()})})();

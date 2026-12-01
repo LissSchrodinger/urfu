@@ -17,7 +17,7 @@ const d0=draw;draw=function(){sel._v=new Set(S.l?[S.l]:[]);return d0.apply(this,
 /* телефон ≤560: фильтры в шторке, поиск остаётся на виду; рядом кнопка «Фильтры» со счётчиком выбранного */
 (()=>{const fl=document.querySelector('#programs .fl'),srch=fl&&fl.querySelector('.srch');if(!fl||!srch||typeof S==='undefined')return;
 const items=[...fl.children].filter(e=>e!==srch);
-const FI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
+const FI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/></svg>';
 const X='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>';
 const fbn=document.createElement('button');fbn.type='button';fbn.className='fbn';fbn.setAttribute('aria-haspopup','dialog');fbn.innerHTML=FI+'<span>Фильтры</span><b hidden></b>';fl.append(fbn);
 const sh=document.createElement('div');sh.className='fsh';sh.innerHTML=`<div class="fsh-o" data-x></div><div class="fsh-p" role="dialog" aria-modal="true" aria-label="Фильтры"><div class="fsh-h"><span>Фильтры</span><button type="button" class="fsh-x" data-x aria-label="Закрыть">${X}</button></div><div class="fsh-b"></div><div class="fsh-f"><button type="button" class="fsh-r">Сбросить</button><button type="button" class="fsh-go" data-x></button></div></div>`;
