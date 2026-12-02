@@ -1,74 +1,68 @@
-/* ===== Подбор программы за 4 вопроса (компонент лендингов, 17.11, v2 окна) ===== */
-.pkf{position:fixed;right:24px;bottom:24px;z-index:400;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px 0 16px;border:0;border-radius:12px;cursor:pointer;
+/* ===== Подбор программы за 4 вопроса (компонент лендингов; 02.12 — по Figma, эскиз A, секция «Подбор» 97:1879) ===== */
+.pkf{position:fixed;right:24px;bottom:24px;z-index:400;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px;border:0;border-radius:12px;cursor:pointer;
   background:var(--color-surface-glass-contrast);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--color-text-on-media);font:500 14px/20px Golos;
   box-shadow:var(--effect-shadow-float);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s,box-shadow .3s}
 .pkf.on{opacity:1;transform:none;pointer-events:auto}
 .pkf:hover{box-shadow:var(--effect-shadow-float-hover)}
 .pkf:focus-visible{outline:2px solid var(--color-fill-cta);outline-offset:3px}
-.pkf svg{width:22px;height:22px;flex:none}
 .pkf small{font:400 14px/20px Golos;color:var(--color-text-on-media-tertiary)}
-.pk{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:32px;opacity:0;transition:opacity .3s}
+
+/* подложка — как в эскизе A (Василиса 02.12) */
+.pk{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:32px;opacity:0;transition:opacity .3s;
+  background:var(--color-overlay-primary);backdrop-filter:blur(12px) saturate(.8);-webkit-backdrop-filter:blur(12px) saturate(.8)}
 .pk[hidden]{display:none!important}
 .pk.on{opacity:1}
-.pkb{position:relative;width:min(920px,100%);max-height:calc(100vh - 64px);overflow:auto;border-radius:24px;background:var(--color-surface-contrast-deep);color:var(--color-text-on-media);isolation:isolate;
-  box-shadow:var(--effect-shadow-l);transform:translateY(16px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.pkb::before{content:"";position:absolute;z-index:-1;left:-20%;bottom:-40%;width:70%;height:90%;background:var(--effect-glow-picker);pointer-events:none}
-.pk.on .pkb{transform:none}
-.pkt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 32px 0}
-.pkt .pkd{display:flex;gap:6px}.pkt .pkd i{width:32px;height:3px;border-radius:2px;background:var(--color-surface-on-contrast-active);transition:background .4s}.pkt .pkd i.on{background:var(--color-fill-cta)}
-.pkt .pka{display:flex;gap:8px;align-items:center}
-.pkt button{all:unset;cursor:pointer;font:500 14px/20px Golos;color:var(--color-text-on-media-secondary);padding:8px 4px}
-.pkt button:hover{color:var(--color-text-on-media)}.pkt button[hidden]{display:none}
-.pkt .pkx{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:12px;background:var(--color-surface-on-contrast);font-size:20px;line-height:1}
-.pkt .pkx:hover{background:var(--color-surface-on-contrast-active)}
-.pkt button:focus-visible,.pko button:focus-visible,.pkgo:focus-visible{outline:2px solid var(--color-fill-cta);outline-offset:3px}
-.pkq{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:32px;align-items:start;padding:28px 32px 32px}
-.pkk{font:500 14px/20px Golos;color:var(--color-text-accent-warm);margin-bottom:10px}
-.pkq h2{font:400 36px/1.08 Bounded;margin:0 0 24px;color:var(--color-text-on-media)}
-.pko{display:grid;gap:8px}
-.pko.pk2{grid-template-columns:1fr 1fr}
-.pko button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:16px;background:var(--color-surface-on-contrast);box-shadow:inset 0 0 0 1px var(--color-border-on-contrast);transition:background .25s,box-shadow .25s}
-.pko button:hover{background:var(--color-surface-on-contrast-hover);box-shadow:inset 0 0 0 1px var(--color-border-on-media)}
-.pko b{font:500 18px/24px Golos;display:flex;justify-content:space-between;gap:12px}
-.pko b i{font:400 14px/24px Golos;font-style:normal;color:var(--color-text-on-media-tertiary);white-space:nowrap}
-.pko small{font:400 14px/20px Golos;color:var(--color-text-on-media-tertiary)}
-.pkn{text-align:right;padding-top:32px}
-.pkn b{display:block;font:400 96px/.9 Bounded;letter-spacing:-.04em;background:linear-gradient(160deg,var(--color-text-on-media) 30%,var(--color-gradient-brand-end) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pkn span{font:400 14px/20px Golos;color:var(--color-text-on-media-tertiary)}
-.pkfd{animation:pkfd .4s cubic-bezier(.2,.8,.2,1)}@keyframes pkfd{from{opacity:0;transform:translateY(10px)}}
-@media(max-width:1023px){.pkq{grid-template-columns:1fr}.pkn{text-align:left;padding:0;order:-1}.pkn b{font-size:64px}.pko.pk2{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.pkfd{animation:none}.pkb,.pkf{transition:none}}
-/* 17.11: без прокрутки + тонкие лучи слева снизу */
-.pkb{overflow:hidden;max-height:none}
-.pkb>svg.pkrays{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.pkt{padding:clamp(16px,2.6vh,24px) 32px 0}
-.pkq{padding:clamp(14px,2.6vh,28px) 32px clamp(18px,3vh,32px)}
-.pkq h2{font-size:clamp(26px,4.2vh,36px);margin-bottom:clamp(12px,2.2vh,24px)}
-.pkk{margin-bottom:clamp(4px,1vh,10px)}
-.pko{gap:clamp(6px,.9vh,8px)}
-.pko button{padding:clamp(9px,1.4vh,14px) 18px}
-.pko small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pkn{padding-top:clamp(10px,3vh,30px)}
-.pkn b{font-size:clamp(64px,10vh,96px)}
-/* 17.11: оверлей темнее и с размытием */
-.pk{background:var(--color-overlay-primary);backdrop-filter:blur(12px) saturate(.8);-webkit-backdrop-filter:blur(12px) saturate(.8)}
-.pkf{padding:0 24px}
 
-/* 19.11 шаг 7: телефон — окно на весь экран, поля 16 как у страницы, отступы по шкале, описания целиком; если не влезает — прокрутка внутри окна */
+/* окно 920 × 520: поля 32, шапка 48, зазор 24, основа 384 — одна высота на всех вопросах, чтобы при переходе ничего не прыгало */
+.pkb{position:relative;box-sizing:border-box;width:min(920px,100%);height:520px;max-height:calc(100vh - 64px);overflow:auto;
+  display:flex;flex-direction:column;gap:24px;padding:32px;border-radius:24px;isolation:isolate;
+  background:var(--color-surface-contrast-deep);color:var(--color-text-on-media);box-shadow:var(--effect-shadow-l);
+  transform:translateY(16px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pk.on .pkb{transform:none}
+.pkbg{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.pkbg>svg.pkrays{position:absolute;inset:0;width:100%;height:100%;opacity:.2}
+
+/* шапка: «Назад» слева, крестик справа (рядом не ставить) */
+.pkt{display:flex;justify-content:space-between;align-items:center;flex:none;height:48px}
+.pki{all:unset;box-sizing:border-box;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;cursor:pointer;color:var(--color-text-on-media);transition:background .25s}
+.pki[hidden]{display:none}
+.pki svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pki:hover{background:var(--color-surface-on-contrast)}
+.pki:active{background:var(--color-surface-on-contrast-active)}
+.pkx{margin-left:auto}
+
+/* основа: слева прогресс и вопрос, внизу число; справа варианты */
+.pkm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 496px;grid-template-rows:auto 1fr auto}   /* как в Figma: 360 + 496 */
+.pkh{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:20px}
+.pkd{display:flex;gap:6px}
+.pkd i{width:32px;height:3px;border-radius:2px;background:var(--color-surface-on-contrast-active);transition:background .4s}
+.pkd i.on{background:var(--color-fill-cta)}
+.pkh h2{margin:0;font:400 40px/48px Bounded;color:var(--color-text-on-media)}
+.pkn{grid-column:1;grid-row:3;display:flex;flex-direction:column}
+.pkn b{font:400 96px/88px Bounded;background:linear-gradient(160deg,var(--color-text-on-media) 30%,var(--color-gradient-brand-end) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pkn span{font:400 14px/20px Golos;color:var(--color-text-on-media-secondary)}
+
+.pko{grid-column:2;grid-row:1/4;align-self:start;display:flex;flex-direction:column;gap:8px}
+.pko button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:16px;
+  background:var(--color-surface-on-contrast);transition:background .25s,box-shadow .25s}
+.pko button:hover{background:var(--color-surface-on-contrast-hover);box-shadow:inset 0 0 0 1px var(--color-border-on-contrast)}
+.pko b{font:500 18px/24px Golos}
+.pko small{font:400 14px/20px Golos;color:var(--color-text-on-media-secondary)}
+.pki:focus-visible,.pko button:focus-visible{outline:2px solid var(--color-text-on-media);outline-offset:2px}
+.pkb:focus{outline:none}
+.pkfd{animation:pkfd .4s cubic-bezier(.2,.8,.2,1)}@keyframes pkfd{from{opacity:0;transform:translateY(10px)}}
+
+/* телефон и планшет: окно на весь экран; сверху «Назад» и крестик, прогресс, вопрос 32, варианты, число 56 внизу */
 @media (max-width:767px){
 .pk{padding:0;place-items:stretch}
-.pkb{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none;overflow-y:auto;overscroll-behavior:contain;transform:translateY(24px)}
-.pkt{padding:calc(12px + env(safe-area-inset-top)) 16px 0}
-.pkt .pkx{width:44px;height:44px;margin-right:-4px}
-.pkq{gap:16px;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
-.pkn{padding:0}
+.pkb{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none;gap:16px;
+  padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain;transform:translateY(24px)}
+.pkm{display:flex;flex-direction:column;gap:24px;min-height:auto}
+.pkh{gap:16px}
+.pkh h2{font:400 32px/40px Bounded}
+.pko{align-self:stretch}
+.pkn{margin-top:auto}
 .pkn b{font:400 56px/60px Bounded}
-.pkk{margin-bottom:8px}
-.pkq h2{font:400 32px/40px Bounded;margin-bottom:16px}
-.pko{gap:8px}
-.pko button{padding:12px 16px}
-.pko small{display:block;-webkit-line-clamp:unset;overflow:visible}
-.pkt{position:sticky;top:0;z-index:2;padding-bottom:12px;background:var(--color-surface-contrast-deep)}   /* крестик и «Назад» всегда под рукой */
-.pkq{padding-top:12px}
-.pkb::before{bottom:0;height:50%}   /* свечение не уходит ниже окна — иначе пустая прокрутка */
 }
+@media (min-width:768px) and (max-width:1023px){.pkm{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:24px}}
+@media(prefers-reduced-motion:reduce){.pkfd{animation:none}.pkb,.pkf{transition:none}}

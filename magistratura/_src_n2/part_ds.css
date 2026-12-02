@@ -39,8 +39,6 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 @media (max-width:767px){main.n2 .fin{padding-bottom:40px!important}}
 
 /* Подбор: крестик — IconButton ghost l 48, без подложки */
-.pkt .pkx{width:48px;height:48px;background:transparent;margin-right:0}
-.pkt .pkx:hover{background:var(--color-surface-on-contrast-active)}
 
 /* Окно консультации — поля по киту: подпись над полем 14/20, поле 48, рамка 1, фокус цветом текста, зазоры 4 */
 .cbox .cfl{position:static;display:flex;flex-direction:column;gap:4px;margin:0 0 16px}
