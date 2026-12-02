@@ -15,7 +15,7 @@ const dirs=s=>{const m=new Map();P.filter(p=>fit(s,p)).forEach(p=>m.set(p.d,(m.g
  return t.slice(0,3).join(', ')+(t.length>3?` и ещё ${t.length-3} ${plN(t.length-3)}`:'')};
 const fm=n=>n.toLocaleString('ru-RU').replace(/\u00a0|,/g,' ');
 const price=(s,f)=>{const v=P.filter(p=>fit(s,p)).flatMap(p=>p.F.filter(x=>x.f===f&&x.p>0).map(x=>x.p));return v.length?'Стоимость от '+fm(Math.min(...v))+' ₽':''};
-const seats=s=>{const R=P.filter(p=>fit(s,p));const n=R.reduce((a,p)=>a+(s.f?p.F.filter(x=>x.f===s.f).reduce((b,x)=>b+x.b,0):p.bud),0);return n?'Всего '+fm(n)+' бюджетных мест':''};
+const seats=s=>{const R=P.filter(p=>fit(s,p));const n=R.reduce((a,p)=>a+(s.f?p.F.filter(x=>x.f===s.f).reduce((b,x)=>b+x.b,0):p.bud),0);return n?'Всего '+fm(n)+' '+(n%10===1&&n%100!==11?'бюджетное место':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'бюджетных места':'бюджетных мест'):''};
 const Q=[
  {k:'l',t:'Что ближе?',o:()=>[['М','Хочу расширить образование, компетенции и возможности','Магистратура — углублённые знания по направлению'],['СВ','Уже понимаю, для какой задачи мне нужны знания','Специализированное высшее — подготовка под конкретную профессиональную задачу: научные исследования, развитие в профессии или управление'],['','Пока не знаю — покажи оба','']]},
  {k:'a',t:'Какая область?',two:1,o:()=>AREAS.map((a,i)=>[i,a[0],dirs({...W,a:i})]).concat([[-1,'Любая','']])},
