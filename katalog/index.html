@@ -1269,6 +1269,17 @@ mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);ma
 .kcO .kcSt svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .kcO .kcPp{margin-top:auto;padding-top:var(--spacing-12);box-shadow:inset 0 1px 0 var(--color-border-primary);font:var(--text-body-s);color:var(--color-text-secondary)}
 @media (max-width:767px){.kcM{padding:var(--spacing-24)}.kcM .dkX{top:16px;right:16px}.kcB{grid-template-columns:minmax(0,1fr)}}
+
+/* ── Калькулятор: свой список вместо системного (04.12; Figma SelectMenu 292:185) */
+button.kcS{display:flex;align-items:center;text-align:left;overflow:hidden}button.kcS span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.kcS[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--color-border-focus)}
+.kcMenu{position:fixed;z-index:70;background:var(--color-surface-primary);border-radius:var(--radius-16);padding:var(--spacing-6);box-shadow:var(--effect-shadow-l);max-height:min(320px,calc(100vh - 32px));overflow:auto;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
+.kcMenu.up{transform:translateY(4px)}.kcMenu.on{opacity:1;transform:none}
+.kcOp{display:flex;align-items:center;gap:var(--spacing-12);width:100%;min-height:36px;padding:var(--spacing-8) var(--spacing-12);border:0;border-radius:var(--radius-8);background:none;font:var(--text-body-s);color:var(--color-text-primary);text-align:left;cursor:pointer}
+.kcOp span{flex:1}.kcOp svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--color-accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.kcOp[aria-selected=true]{font-weight:500}.kcOp[aria-selected=true] svg{visibility:visible}
+.kcOp:hover,.kcOp.act{background:var(--color-surface-hover)}.kcOp:focus{outline:none}
+@media (prefers-reduced-motion:reduce){.kcMenu{transition:none}}
 </style><script>
 /* v51 (Василиса 12.11): предметы ЕГЭ — тремя буквами во всех видах; полный список с баллами — по «i». Третий вид — таблица. */
 const SH51={'Русский язык':'Рус','Математика':'Мат','Информатика':'Инф','Физика':'Физ','Обществознание':'Общ','История':'Ист','Иностранный язык':'ИнЯ','Химия':'Хим','Биология':'Био','География':'Гео','Литература':'Лит','Творческое':'Твр'};
@@ -2427,19 +2438,19 @@ function data(btn){const qt=((btn&&btn.closest('.p5'))||document).querySelector(
  const req=[...qt.querySelectorAll(':scope>.qr')].map(r=>[r.querySelector('span').textContent.trim(),+r.querySelector('b').textContent]);
  const opt=[...qt.querySelectorAll('.qtl .qr')].map(r=>[r.querySelector('span').textContent.trim(),+r.querySelector('b').textContent]);
  return {req,opt}}
-function close(){const m=document.querySelector('.kcM'),o=document.querySelector('.kcOv');if(!m)return;m.classList.remove('on');o.classList.remove('on');setTimeout(()=>{m.remove();o.remove()},300);if(lastBtn)lastBtn.focus({preventScroll:true})}
+function close(){const m=document.querySelector('.kcM'),o=document.querySelector('.kcOv');if(!m)return;if(m._kcOff)m._kcOff();m.classList.remove('on');o.classList.remove('on');setTimeout(()=>{m.remove();o.remove()},300);if(lastBtn)lastBtn.focus({preventScroll:true})}
 function open(btn){const d=data(btn);if(!d)return;lastBtn=btn;document.querySelectorAll('.kcM,.kcOv').forEach(x=>x.remove());
  const P=(typeof D!=='undefined'&&D.pass2025&&D.pass2025[0])?D.pass2025[0]:null;
  const prog=((btn.closest('.p5')||document).querySelector('h1,h2')||document.querySelector('h1')||{}).textContent||'';
- const row=(i,name,min,sel)=>`<div class="kcR" data-i="${i}"><div class="kcL"><div class="kcN">${sel?`<select class="kcS" aria-label="Предмет на выбор">${d.opt.map((o,k)=>`<option value="${k}">${e(o[0])}</option>`).join('')}</select>`:`<span>${e(name)}</span>`}<span class="kcMn">мин. ${min}</span></div><input class="kcI" type="number" inputmode="numeric" min="0" max="100" aria-label="Балл: ${e(name)}"></div><div class="kcE" aria-live="polite"></div></div>`;
+ const row=(i,name,min,sel)=>`<div class="kcR" data-i="${i}"><div class="kcL"><div class="kcN">${sel?`<button type="button" class="kcS" data-v="0" aria-haspopup="listbox" aria-expanded="false" aria-label="Предмет на выбор: ${e(d.opt[0][0])}"><span>${e(d.opt[0][0])}</span></button>`:`<span>${e(name)}</span>`}<span class="kcMn">мин. ${min}</span></div><input class="kcI" type="number" inputmode="numeric" min="0" max="100" aria-label="Балл: ${e(name)}"></div><div class="kcE" aria-live="polite"></div></div>`;
  let h=`<div class="dkOv kcOv"></div><div class="kcM" role="dialog" aria-modal="true" aria-labelledby="kcH" tabindex="-1"><button class="dkX" aria-label="Закрыть"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
  <div class="kcH" id="kcH">Посчитать баллы</div>${prog?`<div class="kcP">${e(prog.trim())}</div>`:''}
  <div class="kcB"><div><div class="kcG">Обязательные</div>${d.req.map((r,i)=>row(i,r[0],r[1])).join('')}${d.opt.length?`<div class="kcG">Один на выбор</div>${row(d.req.length,d.opt[0][0],d.opt[0][1],1)}`:''}</div>
  <div class="kcO"><div class="kcLb">Сумма</div><div class="kcSm z" aria-live="polite">0</div><div class="kcSt"></div>${P?`<div class="kcPp"><div>Проходной 2025 — ${P}</div><div class="kcD"></div></div>`:''}</div></div></div>`;
  document.body.insertAdjacentHTML('beforeend',h);
  const M=document.querySelector('.kcM'),O=document.querySelector('.kcOv'),S=M.querySelector('.kcS');const n=d.req.length+(d.opt.length?1:0);
- const mins=()=>d.req.map(r=>r[1]).concat(d.opt.length?[d.opt[+S.value][1]]:[]);
- const names=()=>d.req.map(r=>r[0]).concat(d.opt.length?[d.opt[+S.value][0]]:[]);
+ const mins=()=>d.req.map(r=>r[1]).concat(d.opt.length?[d.opt[+S.dataset.v][1]]:[]);
+ const names=()=>d.req.map(r=>r[0]).concat(d.opt.length?[d.opt[+S.dataset.v][0]]:[]);
  function calc(){const mn=mins(),nm=names();if(S){M.querySelector(`.kcR[data-i="${d.req.length}"] .kcMn`).textContent='мин. '+mn[d.req.length];M.querySelector(`.kcR[data-i="${d.req.length}"] .kcI`).setAttribute('aria-label','Балл: '+nm[d.req.length])}
   let sum=0,empty=0,err=0;const bad=[];
   M.querySelectorAll('.kcR').forEach(r=>{const i=+r.dataset.i,v=r.querySelector('.kcI').value.trim(),E=r.querySelector('.kcE');r.classList.remove('bad');E.textContent='';
@@ -2451,9 +2462,29 @@ function open(btn){const d=data(btn);if(!d)return;lastBtn=btn;document.querySele
   if(bad.length){ST.classList.add('no');ST.textContent='Не хватает '+bad.map(b=>bal(b[0])+' по '+(DAT[b[1]]||('предмету «'+b[1]+'»'))).join(', ')}
   else{ST.classList.add('ok');ST.innerHTML=CHK+'<span>Минимальные баллы пройдены</span>'}
   if(DL){const df=sum-P;DL.textContent=df>=0?'у тебя на '+df+' больше':'у тебя на '+(-df)+' меньше'}}
- M.addEventListener('input',calc);if(S)S.addEventListener('change',calc);calc();
+ M.addEventListener('input',calc);if(S){let menu=null,act=0;const CK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2l3 3L12.5 5"/></svg>';
+  const shut=(f)=>{if(!menu)return;menu.remove();menu=null;S.setAttribute('aria-expanded','false');if(f)S.focus({preventScroll:true})};
+  const pick=k=>{S.dataset.v=k;S.firstChild.textContent=d.opt[k][0];S.setAttribute('aria-label','Предмет на выбор: '+d.opt[k][0]);shut(1);calc()};
+  const mark=()=>menu.querySelectorAll('.kcOp').forEach((o,i)=>{o.classList.toggle('act',i===act);if(i===act){o.focus({preventScroll:true});o.scrollIntoView({block:'nearest'})}});
+  const show=()=>{const cur=+S.dataset.v;act=cur;menu=document.createElement('div');menu.className='kcMenu';menu.setAttribute('role','listbox');menu.setAttribute('aria-label','Предмет на выбор');
+   menu.innerHTML=d.opt.map((o,k)=>`<button type="button" class="kcOp" role="option" tabindex="-1" data-k="${k}" aria-selected="${k===cur}"><span>${e(o[0])}</span>${CK}</button>`).join('');
+   document.body.appendChild(menu);const r=S.getBoundingClientRect(),h=menu.offsetHeight,below=innerHeight-r.bottom-16;
+   menu.style.left=r.left+'px';menu.style.width=r.width+'px';
+   if(below>=h||below>=r.top-16){menu.style.top=(r.bottom+4)+'px'}else{menu.classList.add('up');menu.style.top=Math.max(16,r.top-4-h)+'px'}
+   S.setAttribute('aria-expanded','true');requestAnimationFrame(()=>menu&&menu.classList.add('on'));mark();
+   menu.addEventListener('click',ev=>{const o=ev.target.closest('.kcOp');if(o)pick(+o.dataset.k)});
+   menu.addEventListener('mousemove',ev=>{const o=ev.target.closest('.kcOp');if(o&&+o.dataset.k!==act){act=+o.dataset.k;mark()}});
+   menu.addEventListener('keydown',ev=>{const n=d.opt.length;
+    if(ev.key==='ArrowDown'){ev.preventDefault();act=(act+1)%n;mark()}else if(ev.key==='ArrowUp'){ev.preventDefault();act=(act-1+n)%n;mark()}
+    else if(ev.key==='Home'){ev.preventDefault();act=0;mark()}else if(ev.key==='End'){ev.preventDefault();act=n-1;mark()}
+    else if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(act)}else if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();shut(1)}else if(ev.key==='Tab'){ev.preventDefault();shut(1)}})};
+  S.addEventListener('click',()=>menu?shut(1):show());
+  S.addEventListener('keydown',ev=>{if(['ArrowDown','ArrowUp','Enter',' '].includes(ev.key)){ev.preventDefault();if(!menu)show()}});
+  const outside=ev=>{if(menu&&!menu.contains(ev.target)&&ev.target!==S&&!S.contains(ev.target))shut(0)};document.addEventListener('mousedown',outside,true);
+  const away=()=>shut(0);window.addEventListener('resize',away);M.addEventListener('scroll',away);
+  M._kcOff=()=>{shut(0);document.removeEventListener('mousedown',outside,true);window.removeEventListener('resize',away)}}calc();
  M.querySelector('.dkX').onclick=close;O.onclick=close;
- M.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();close()}if(ev.key==='Tab'){const f=[...M.querySelectorAll('button,input,select')];const a=f[0],b=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();b.focus()}else if(!ev.shiftKey&&document.activeElement===b){ev.preventDefault();a.focus()}}});
+ M.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();close()}if(ev.key==='Tab'){const f=[...M.querySelectorAll('button,input')].filter(x=>x.offsetParent);const a=f[0],b=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();b.focus()}else if(!ev.shiftKey&&document.activeElement===b){ev.preventDefault();a.focus()}}});
  requestAnimationFrame(()=>{O.classList.add('on');M.classList.add('on');(M.querySelector('.kcI')||M).focus({preventScroll:true})})}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.p5kc');if(b){ev.preventDefault();open(b)}});
 })()</script>
