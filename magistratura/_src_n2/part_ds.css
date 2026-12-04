@@ -109,3 +109,4 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 .fbn b{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:var(--color-tint-hover);color:var(--color-text-primary);font:500 12px/20px Golos,sans-serif;text-align:center}
 @media (max-width:767px){.lcnt{flex-direction:column;gap:8px;padding-top:0}.pl .lbar{gap:16px}}
 @media (min-width:768px){.pl .lbar{margin-bottom:12px}}  /* строка числа ближе к таблице (12), чем к фильтрам (24) */
+.ddc{margin-right:auto}  /* в кнопке на всю ширину (шторка) счётчик — сразу за названием, шеврон справа */
