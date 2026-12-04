@@ -1228,6 +1228,47 @@ mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);ma
 .tray .tx{width:44px;height:44px}
 .k2:has(.tray:not([hidden])) .cat,body:has(#tray:not([hidden])) .cat{padding-bottom:var(--spacing-96)}
 }
+
+/* ── Калькулятор баллов (04.12; Figma ScoreCalculator 578:525) */
+:root{--color-text-danger:#B8003A;--color-border-danger:#E50046;--color-border-focus:#141416}
+:root[data-theme=dark]{--color-text-danger:#FF7A9C;--color-border-danger:#FF7A9C;--color-border-focus:#ECECF0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-text-danger:#FF7A9C;--color-border-danger:#FF7A9C;--color-border-focus:#ECECF0}}
+.kcM{position:fixed;left:50%;top:50%;z-index:61;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;background:var(--color-surface-primary);border-radius:var(--radius-24);padding:var(--spacing-40);box-shadow:var(--effect-shadow-l);opacity:0;transform:translate(-50%,-48%) scale(.98);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.kcM.on{opacity:1;transform:translate(-50%,-50%)}
+.kcOv{position:fixed;inset:0;z-index:60;background:var(--color-overlay-primary);opacity:0;transition:opacity .3s}.kcOv.on{opacity:1}
+.kcM .dkX{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer;border-radius:var(--radius-8);display:grid;place-items:center;color:var(--color-text-secondary);transition:background .2s}.kcM .dkX:hover{background:var(--color-surface-hover)}.kcM .dkX svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.kcM .dkX{position:absolute;top:24px;right:24px}
+.kcH{font:var(--text-heading-s);font-weight:600;color:var(--color-text-primary);padding-right:var(--spacing-40)}
+.kcP{margin-top:var(--spacing-4);font:var(--text-body-s);color:var(--color-text-tertiary)}
+.kcB{margin-top:var(--spacing-32);display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:var(--spacing-32);align-items:stretch}
+.kcG{font:var(--text-body-s);font-weight:500;color:var(--color-text-tertiary)}
+.kcG+.kcR{margin-top:var(--spacing-4)}.kcR+.kcG{margin-top:var(--spacing-16)}
+.kcR{padding:var(--spacing-12) 0;box-shadow:inset 0 1px 0 var(--color-border-primary)}
+.kcL{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:var(--spacing-16);align-items:center}
+.kcL:has(.kcS){align-items:start}
+.kcN{display:flex;flex-direction:column;gap:var(--spacing-2);min-width:0}
+.kcN:has(.kcS){gap:var(--spacing-4)}
+.kcN>span:first-child{font:var(--text-body-m);color:var(--color-text-primary)}
+.kcN .kcMn{font:var(--text-body-s);color:var(--color-text-tertiary)}
+.kcI{width:72px;height:48px;border:0;border-radius:var(--radius-12);background:var(--color-surface-primary);box-shadow:inset 0 0 0 1px var(--color-border-primary);font:var(--text-body-m);color:var(--color-text-primary);text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;transition:box-shadow .2s}
+.kcI::-webkit-inner-spin-button,.kcI::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.kcI:hover{box-shadow:inset 0 0 0 1px var(--color-border-secondary)}
+.kcI:focus{outline:none;box-shadow:inset 0 0 0 1px var(--color-border-focus)}
+.kcR.bad .kcI{box-shadow:inset 0 0 0 1px var(--color-border-danger)}
+.kcS{height:48px;width:100%;border:0;border-radius:var(--radius-12);background:var(--color-surface-primary);box-shadow:inset 0 0 0 1px var(--color-border-primary);font:var(--text-body-m);color:var(--color-text-primary);padding:0 var(--spacing-40) 0 var(--spacing-16);appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236A6A72' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.kcS:hover{box-shadow:inset 0 0 0 1px var(--color-border-secondary)}
+.kcS:focus{outline:none;box-shadow:inset 0 0 0 1px var(--color-border-focus)}
+.kcE{margin-top:var(--spacing-4);font:var(--text-caption-s);font-weight:500;color:var(--color-text-danger)}
+.kcE:empty{display:none}
+.kcO{background:var(--color-surface-secondary);border-radius:var(--radius-20);padding:var(--spacing-24);display:flex;flex-direction:column;gap:var(--spacing-8)}
+.kcO .kcLb{font:var(--text-body-s);color:var(--color-text-tertiary)}
+.kcO .kcSm{font:var(--text-heading-l);font-weight:600;color:var(--color-text-primary);font-variant-numeric:tabular-nums;transition:color .2s}
+.kcO .kcSm.z{color:var(--color-text-tertiary)}
+.kcO .kcSt{display:flex;gap:var(--spacing-6);align-items:flex-start;font:var(--text-body-s);font-weight:500;color:var(--color-text-tertiary)}
+.kcO .kcSt.ok{color:var(--color-text-success)}.kcO .kcSt.no{color:var(--color-text-danger)}
+.kcO .kcSt svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.kcO .kcPp{margin-top:auto;padding-top:var(--spacing-12);box-shadow:inset 0 1px 0 var(--color-border-primary);font:var(--text-body-s);color:var(--color-text-secondary)}
+@media (max-width:767px){.kcM{padding:var(--spacing-24)}.kcM .dkX{top:16px;right:16px}.kcB{grid-template-columns:minmax(0,1fr)}}
 </style><script>
 /* v51 (Василиса 12.11): предметы ЕГЭ — тремя буквами во всех видах; полный список с баллами — по «i». Третий вид — таблица. */
 const SH51={'Русский язык':'Рус','Математика':'Мат','Информатика':'Инф','Физика':'Физ','Обществознание':'Общ','История':'Ист','Иностранный язык':'ИнЯ','Химия':'Хим','Биология':'Био','География':'Гео','Литература':'Лит','Творческое':'Твр'};
@@ -2375,4 +2416,45 @@ const h=location.hash.match(/^#p(\d+)$/);if(h)open(h[1]);
 
 
 
-<script>(()=>{const dw=document.getElementById('drawer'),b=document.getElementById('dwb');if(!dw||!b)return;const f=()=>{dw.classList.toggle('sc-t',b.scrollTop>1);dw.classList.toggle('sc-b',b.scrollTop+b.clientHeight<b.scrollHeight-1)};b.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(b);new MutationObserver(f).observe(b,{childList:true,subtree:true,attributes:true});})()</script><script>(()=>{const t=document.querySelector('.cat .tb');if(!t)return;new IntersectionObserver(([e])=>t.classList.toggle('stuck',e.intersectionRatio<1&&e.boundingClientRect.top<=0&&matchMedia('(max-width:767px)').matches),{rootMargin:'-1px 0px 0px 0px',threshold:[1]}).observe(t)})()</script><script>(()=>{const f=()=>document.querySelectorAll('.qx b').forEach(b=>{if(b.scrollWidth>b.clientWidth+1){b.dataset.tip=b.textContent;b.tabIndex=0}else{delete b.dataset.tip;b.removeAttribute('tabindex')}});new MutationObserver(()=>requestAnimationFrame(f)).observe(document.body,{childList:true,subtree:true});addEventListener('resize',f);document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.qtg .qtb').forEach(b=>b.setAttribute('aria-expanded',!b.nextElementSibling.hidden))))})()</script></body></html>
+<script>(()=>{const dw=document.getElementById('drawer'),b=document.getElementById('dwb');if(!dw||!b)return;const f=()=>{dw.classList.toggle('sc-t',b.scrollTop>1);dw.classList.toggle('sc-b',b.scrollTop+b.clientHeight<b.scrollHeight-1)};b.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(b);new MutationObserver(f).observe(b,{childList:true,subtree:true,attributes:true});})()</script><script>(()=>{const t=document.querySelector('.cat .tb');if(!t)return;new IntersectionObserver(([e])=>t.classList.toggle('stuck',e.intersectionRatio<1&&e.boundingClientRect.top<=0&&matchMedia('(max-width:767px)').matches),{rootMargin:'-1px 0px 0px 0px',threshold:[1]}).observe(t)})()</script><script>(()=>{const f=()=>document.querySelectorAll('.qx b').forEach(b=>{if(b.scrollWidth>b.clientWidth+1){b.dataset.tip=b.textContent;b.tabIndex=0}else{delete b.dataset.tip;b.removeAttribute('tabindex')}});new MutationObserver(()=>requestAnimationFrame(f)).observe(document.body,{childList:true,subtree:true});addEventListener('resize',f);document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.qtg .qtb').forEach(b=>b.setAttribute('aria-expanded',!b.nextElementSibling.hidden))))})()</script><script>/* калькулятор баллов (04.12) */(()=>{
+const DAT={'Русский язык':'русскому языку','Математика':'математике','Обществознание':'обществознанию','Информатика':'информатике','Иностранный язык':'иностранному языку','География':'географии','История':'истории','Физика':'физике','Химия':'химии','Биология':'биологии','Литература':'литературе','Творческое испытание':'творческому испытанию'};
+const pl=n=>n%10==1&&n%100!=11?'балла':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'баллов':'баллов';
+const bal=n=>n+' '+(n%10==1&&n%100!=11?'балла':pl(n));
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+let lastBtn=null;
+function data(btn){const qt=((btn&&btn.closest('.p5'))||document).querySelector('.p5s .qt');if(!qt)return null;
+ const req=[...qt.querySelectorAll(':scope>.qr')].map(r=>[r.querySelector('span').textContent.trim(),+r.querySelector('b').textContent]);
+ const opt=[...qt.querySelectorAll('.qtl .qr')].map(r=>[r.querySelector('span').textContent.trim(),+r.querySelector('b').textContent]);
+ return {req,opt}}
+function close(){const m=document.querySelector('.kcM'),o=document.querySelector('.kcOv');if(!m)return;m.classList.remove('on');o.classList.remove('on');setTimeout(()=>{m.remove();o.remove()},300);if(lastBtn)lastBtn.focus({preventScroll:true})}
+function open(btn){const d=data(btn);if(!d)return;lastBtn=btn;document.querySelectorAll('.kcM,.kcOv').forEach(x=>x.remove());
+ const P=(typeof D!=='undefined'&&D.pass2025&&D.pass2025[0])?D.pass2025[0]:null;
+ const prog=((btn.closest('.p5')||document).querySelector('h1,h2')||document.querySelector('h1')||{}).textContent||'';
+ const row=(i,name,min,sel)=>`<div class="kcR" data-i="${i}"><div class="kcL"><div class="kcN">${sel?`<select class="kcS" aria-label="Предмет на выбор">${d.opt.map((o,k)=>`<option value="${k}">${e(o[0])}</option>`).join('')}</select>`:`<span>${e(name)}</span>`}<span class="kcMn">мин. ${min}</span></div><input class="kcI" type="number" inputmode="numeric" min="0" max="100" aria-label="Балл: ${e(name)}"></div><div class="kcE" aria-live="polite"></div></div>`;
+ let h=`<div class="dkOv kcOv"></div><div class="kcM" role="dialog" aria-modal="true" aria-labelledby="kcH" tabindex="-1"><button class="dkX" aria-label="Закрыть"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+ <div class="kcH" id="kcH">Посчитать баллы</div>${prog?`<div class="kcP">${e(prog.trim())}</div>`:''}
+ <div class="kcB"><div><div class="kcG">Обязательные</div>${d.req.map((r,i)=>row(i,r[0],r[1])).join('')}${d.opt.length?`<div class="kcG">Один на выбор</div>${row(d.req.length,d.opt[0][0],d.opt[0][1],1)}`:''}</div>
+ <div class="kcO"><div class="kcLb">Сумма</div><div class="kcSm z" aria-live="polite">0</div><div class="kcSt"></div>${P?`<div class="kcPp"><div>Проходной 2025 — ${P}</div><div class="kcD"></div></div>`:''}</div></div></div>`;
+ document.body.insertAdjacentHTML('beforeend',h);
+ const M=document.querySelector('.kcM'),O=document.querySelector('.kcOv'),S=M.querySelector('.kcS');const n=d.req.length+(d.opt.length?1:0);
+ const mins=()=>d.req.map(r=>r[1]).concat(d.opt.length?[d.opt[+S.value][1]]:[]);
+ const names=()=>d.req.map(r=>r[0]).concat(d.opt.length?[d.opt[+S.value][0]]:[]);
+ function calc(){const mn=mins(),nm=names();if(S){M.querySelector(`.kcR[data-i="${d.req.length}"] .kcMn`).textContent='мин. '+mn[d.req.length];M.querySelector(`.kcR[data-i="${d.req.length}"] .kcI`).setAttribute('aria-label','Балл: '+nm[d.req.length])}
+  let sum=0,empty=0,err=0;const bad=[];
+  M.querySelectorAll('.kcR').forEach(r=>{const i=+r.dataset.i,v=r.querySelector('.kcI').value.trim(),E=r.querySelector('.kcE');r.classList.remove('bad');E.textContent='';
+   if(v===''){empty++;return}const x=Number(v);if(!Number.isInteger(x)||x<0||x>100){err++;r.classList.add('bad');E.textContent='Балл — от 0 до 100';return}
+   sum+=x;if(x<mn[i]){r.classList.add('bad');E.textContent='Ниже минимума на '+(mn[i]-x);bad.push([mn[i]-x,nm[i]])}});
+  const SM=M.querySelector('.kcSm'),ST=M.querySelector('.kcSt'),DL=M.querySelector('.kcD');ST.className='kcSt';
+  if(empty||err){SM.textContent='0';SM.classList.add('z');ST.textContent=err?'Исправь баллы, чтобы посчитать':(empty===n?'Введи баллы по всем '+(n===3?'трём':n)+' предметам':'Введи баллы по всем предметам');if(DL)DL.textContent='';return}
+  SM.textContent=sum;SM.classList.remove('z');
+  if(bad.length){ST.classList.add('no');ST.textContent='Не хватает '+bad.map(b=>bal(b[0])+' по '+(DAT[b[1]]||('предмету «'+b[1]+'»'))).join(', ')}
+  else{ST.classList.add('ok');ST.innerHTML=CHK+'<span>Минимальные баллы пройдены</span>'}
+  if(DL){const df=sum-P;DL.textContent=df>=0?'у тебя на '+df+' больше':'у тебя на '+(-df)+' меньше'}}
+ M.addEventListener('input',calc);if(S)S.addEventListener('change',calc);calc();
+ M.querySelector('.dkX').onclick=close;O.onclick=close;
+ M.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.stopPropagation();close()}if(ev.key==='Tab'){const f=[...M.querySelectorAll('button,input,select')];const a=f[0],b=f[f.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();b.focus()}else if(!ev.shiftKey&&document.activeElement===b){ev.preventDefault();a.focus()}}});
+ requestAnimationFrame(()=>{O.classList.add('on');M.classList.add('on');(M.querySelector('.kcI')||M).focus({preventScroll:true})})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.p5kc');if(b){ev.preventDefault();open(b)}});
+})()</script>
+</body></html>
