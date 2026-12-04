@@ -324,12 +324,12 @@ svg.i.s{width:16px;height:16px}
 /* табы */
 .tabsbar{position:sticky;top:0;z-index:20;margin-top:var(--spacing-24);transition:background .25s,box-shadow .25s}
 .tabsbar.stuck{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--effect-shadow-sticky-soft)}
-.tabs{display:flex;gap:var(--spacing-20);height:64px;align-items:stretch;overflow-x:auto;scrollbar-width:none}
-.tab{position:relative;display:flex;align-items:center;white-space:nowrap;font:var(--text-label-m);font-weight:500;color:var(--color-text-tertiary);transition:color .2s}
-.tab::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;border-radius:2px;background:var(--color-accent);transform:scaleX(0);transition:transform .3s}
+.tabs{display:flex;gap:var(--spacing-28);height:67px;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.tab{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--spacing-8);white-space:nowrap;font:var(--text-title-s);font-weight:600;color:var(--color-text-tertiary);transition:color .2s}
+.tab::after{content:"";width:var(--spacing-24);height:3px;border-radius:var(--radius-2);background:var(--color-accent);opacity:0;transition:opacity .3s}
 .tab:hover{color:var(--color-text-primary)}
 .tab[aria-selected=true]{color:var(--color-text-primary)}
-.tab[aria-selected=true]::after{transform:scaleX(1)}
+.tab[aria-selected=true]::after{opacity:1}
 .tabsbar{display:flex;align-items:center;gap:var(--spacing-16)}
 .tabs{flex:0 1 auto;min-width:0}
 .tabsbar .mini{margin-left:auto}
@@ -889,7 +889,7 @@ mark{background:var(--color-accent-tint);color:inherit;border-radius:var(--radiu
 .dkSh .dkD+div{margin-left:-4px}
 
 /* ── Ползунок табов (04.12, Василиса): подчёркивание переезжает к выбранному табу, а не гаснет и появляется */
-.tabs{position:relative}.tab::after{visibility:hidden}.tabind{position:absolute;left:0;top:0;height:2px;width:0;border-radius:var(--radius-2);background:var(--color-accent);pointer-events:none;transform:translateX(var(--x,0));transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1)}.tabind.ini{transition:none}@media (prefers-reduced-motion:reduce){.tabind{transition:none}}
+.tabs{position:relative}.tab::after{visibility:hidden}.tabind{position:absolute;left:0;top:0;height:3px;width:0;border-radius:var(--radius-2);background:var(--color-accent);pointer-events:none;transform:translateX(var(--x,0));transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1)}.tabind.ini{transition:none}@media (prefers-reduced-motion:reduce){.tabind{transition:none}}
 
 /* ── Годы набора: 6 + «Раньше ⌄» (03.12) */
 .seg{position:relative}.dyMore{display:inline-flex;align-items:center;gap:var(--spacing-4)}.dyMore svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.dyMore[aria-expanded=true] svg{transform:rotate(180deg)}.dyMenu{position:absolute;right:0;top:calc(100% + var(--spacing-4));z-index:30;display:flex;flex-direction:column;gap:var(--spacing-2);min-width:96px;padding:var(--spacing-4);border-radius:var(--radius-12);background:var(--color-surface-elevated);box-shadow:var(--effect-shadow-m);opacity:0;transform:translateY(-4px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}.dyMenu.on{opacity:1;transform:none;visibility:visible}.dyMenu button{justify-content:flex-start;width:100%;text-align:left}.dkY .seg.dyLong>button{padding:0 var(--spacing-10)}.dkY .seg.dyLong>.dyMore{padding-right:var(--spacing-4);gap:var(--spacing-2)}.dyLong .dyMore svg{width:14px;height:14px}
@@ -912,7 +912,7 @@ mark{background:var(--color-accent-tint);color:inherit;border-radius:var(--radiu
   <div class="p5a" style="--cb:#FF9A3C;--ct:#141416"><button type="button" class="p5b" style="background:#FF9A3C;color:#141416">Подать документы</button><button type="button" class="p5b2">Как поступить</button><button type="button" class="p5cm" aria-pressed="false" data-tip="Сравнить" aria-label="Сравнить"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></button></div>
  </aside>
 </div></div></section>
-<div class="tabsbar pad" id="tb"><div class="tabs" role="tablist" id="tabs"></div><div class="mini" aria-hidden="true"><b>Мировая экономика</b><a class="btn p sm" href="#" tabindex="-1">Подать документы</a></div></div>
+<div class="tabsbar pad" id="tb"><div class="tabs" role="tablist" id="tabs"></div><div class="mini" aria-hidden="true"><a class="btn p sm" href="#" tabindex="-1">Подать документы</a></div></div>
 <main class="pad" id="pages"></main>
 <div class="tt" id="tt" role="tooltip"></div>
 
@@ -1112,7 +1112,7 @@ const init=()=>{document.addEventListener('pointerover',e=>{const n=e.target.clo
 return {body,init,open}})();
 P.docs=()=>`<section class="sec dkSec"><div id="dyw">${docsBody(D.doc_years[0])}</div>${D.pass2025&&D.pass2025[0]?`<div class="dkRow"><div class="dkL"><div class="dkH" role="heading" aria-level="2">Приём прошлых лет</div></div><div class="card dkPass"><a class="row1" href="${D.pass2025[1]}" target="_blank" rel="noopener"><b>2025</b><span>Проходной балл — ${D.pass2025[0]} · сайт ИнЭУ</span>${ext}</a></div></div>`:''}</section>`;
 
-const TABS=[['overview','Обзор'],['trajectories','Траектории обучения'],['career','Карьера и проекты'],['teachers','Преподаватели'],['people','Студенты и выпускники'],['events','События и видео'],['docs','Документы']];
+const TABS=[['overview','Обзор'],['trajectories','Траектории'],['career','Карьера и проекты'],['teachers','Преподаватели'],['people','Отзывы'],['events','События'],['docs','Документы']];
 const MINE=new Set(['career','people','events']);
 $('#tabs').innerHTML=TABS.map(([id,t])=>`<a class="tab" role="tab" href="#${id}" data-go="${id}" aria-selected="false"><span>${t}</span></a>`).join('');
 $('#pages').innerHTML=TABS.map(([id])=>`<div class="page" id="pg-${id}" role="tabpanel"></div>`).join('');
@@ -1153,5 +1153,5 @@ new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(x=>x.nodeType===1&&nbs
 go(location.hash.slice(1)||'overview');
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P[h])go(h)});
 </script><script>(()=>{const f=()=>document.querySelectorAll('.qx b').forEach(b=>{if(b.scrollWidth>b.clientWidth+1){b.dataset.tip=b.textContent;b.tabIndex=0}else{delete b.dataset.tip;b.removeAttribute('tabindex')}});f();addEventListener('resize',f)})()</script>
-<script>/* ползунок табов (04.12) */(()=>{const box=document.getElementById('tabs');if(!box)return;const ind=document.createElement('i');ind.className='tabind ini';ind.setAttribute('aria-hidden','true');box.appendChild(ind);let cx=null,cw=0,tm=0;const go=(anim)=>{const t=box.querySelector('.tab[aria-selected=true]');if(!t){ind.style.opacity=0;return}ind.style.opacity=1;const lh=parseFloat(getComputedStyle(t).lineHeight)||24;const x=t.offsetLeft,w=t.offsetWidth,y=t.offsetTop+t.clientHeight-12-2;ind.style.top=y+'px';if(!anim||cx===null){ind.classList.add('ini');ind.style.setProperty('--x',x+'px');ind.style.width=w+'px';ind.offsetWidth;ind.classList.remove('ini');cx=x;cw=w;return}clearTimeout(tm);const L=Math.min(cx,x),R=Math.max(cx+cw,x+w);ind.style.transitionDuration='.22s';ind.style.setProperty('--x',L+'px');ind.style.width=(R-L)+'px';tm=setTimeout(()=>{ind.style.transitionDuration='.26s';ind.style.setProperty('--x',x+'px');ind.style.width=w+'px'},200);cx=x;cw=w};new MutationObserver(()=>go(true)).observe(box,{subtree:true,attributes:true,attributeFilter:['aria-selected']});addEventListener('resize',()=>go(false));(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>go(false));go(false)})()</script>
+<script>/* ползунок табов (04.12) */(()=>{const box=document.getElementById('tabs');if(!box)return;const ind=document.createElement('i');ind.className='tabind ini';ind.setAttribute('aria-hidden','true');box.appendChild(ind);let cx=null,cw=0,tm=0;const go=(anim)=>{const t=box.querySelector('.tab[aria-selected=true]');if(!t){ind.style.opacity=0;return}ind.style.opacity=1;const lh=parseFloat(getComputedStyle(t).lineHeight)||24;const x=t.offsetLeft,w=24,y=t.offsetTop+(t.clientHeight-(lh+8+3))/2+lh+8;ind.style.top=y+'px';if(!anim||cx===null){ind.classList.add('ini');ind.style.setProperty('--x',x+'px');ind.style.width=w+'px';ind.offsetWidth;ind.classList.remove('ini');cx=x;cw=w;return}clearTimeout(tm);const L=Math.min(cx,x),R=Math.max(cx+cw,x+w);ind.style.transitionDuration='.22s';ind.style.setProperty('--x',L+'px');ind.style.width=(R-L)+'px';tm=setTimeout(()=>{ind.style.transitionDuration='.26s';ind.style.setProperty('--x',x+'px');ind.style.width=w+'px'},200);cx=x;cw=w};new MutationObserver(()=>go(true)).observe(box,{subtree:true,attributes:true,attributeFilter:['aria-selected']});addEventListener('resize',()=>go(false));(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>go(false));go(false)})()</script>
 </body></html>
