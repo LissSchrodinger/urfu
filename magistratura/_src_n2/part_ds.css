@@ -72,3 +72,40 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
   .fbn svg{width:20px;height:20px}
   .fbn b{background:var(--color-fill-cta);color:var(--color-text-primary);font:600 12px/20px Golos}
 }
+
+/* 04.12 — фильтры «Программ» по ДС (Select + Counter, FilterChip, FilterReset, FilterCheck), согласовано Василисой.
+   Выбор в кнопке — счётчиком, без рамки; значения — плашками у числа программ, как в каталоге (.fchip/.reset). */
+:root{
+  --p-violet-20-ds:#E2DFFB;
+  --color-tint-hover:var(--p-violet-20-ds);        /* track/tint-hover (diploma): Counter */
+  --color-surface-sunken-ds:var(--p-violet-20-ds); /* surface/sunken (Landing): наведение на крестик и «Сбросить всё» */
+}
+/* Counter в кнопке фильтра */
+.ddc{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:var(--color-tint-hover);color:var(--color-text-primary);font:500 12px/1 Golos,sans-serif;font-variant-numeric:tabular-nums}
+.ddb span{flex:0 1 auto}
+/* выбранный фильтр — без рамки; рамка только при наведении */
+.pl .ddb.set,.fsh-b .ddb.set{box-shadow:none}
+.pl .ddb.set:hover,.fsh-b .ddb.set:hover{box-shadow:inset 0 0 0 1px var(--color-border-field-hover)}
+.pl .chk.on,.fsh-b .chk.on{box-shadow:none}
+.pl .chk.on:hover{box-shadow:inset 0 0 0 1px var(--color-border-field-hover)}
+/* строка числа программ: число → 20 → плашки (перенос, шаг 6); до переключателя вида ≥ 40 */
+.pl .lbar{align-items:flex-start;gap:40px}
+.lcnt{display:flex;align-items:flex-start;gap:20px;flex:1 1 auto;min-width:0;padding-top:6px}
+.lcnt .cnt{flex:none;display:flex;align-items:center;height:32px}
+.lcnt .chips{margin:0;gap:6px;flex:1 1 auto;min-width:0;align-items:center}
+/* FilterChip */
+.pl .chp{height:32px;padding:0 4px 0 12px;gap:4px;border-radius:8px;background:var(--color-surface-primary);box-shadow:none;color:var(--color-text-primary);font:500 14px/20px Golos,sans-serif}
+.pl .chp .chl{padding:0;line-height:32px;max-width:320px}
+.pl .chl:hover{color:var(--color-text-primary)}
+.pl .chp .chx{width:24px;height:24px;padding:0;justify-content:center;border-radius:8px;color:var(--color-text-tertiary);transition:background .2s,color .2s}
+.pl .chx:hover{background:var(--color-surface-sunken-ds);color:var(--color-text-primary)}
+/* FilterReset */
+.pl .chr{height:32px;padding:0 10px;border-radius:8px;font:500 14px/32px Golos,sans-serif;color:var(--color-text-secondary);text-decoration:none;transition:background .2s,color .2s}
+.pl .chr:hover{background:var(--color-surface-sunken-ds);color:var(--color-text-primary);text-decoration:none}
+.pl .chr:focus-visible,.pl .chp button:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+/* LevelTag: Medium, текст по центру */
+.k25l{font-weight:500;line-height:24px}
+/* FilterButton (телефон): счётчик как Counter */
+.fbn b{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:var(--color-tint-hover);color:var(--color-text-primary);font:500 12px/20px Golos,sans-serif;text-align:center}
+@media (max-width:767px){.lcnt{flex-direction:column;gap:8px;padding-top:0}.pl .lbar{gap:16px}}
+@media (min-width:768px){.pl .lbar{margin-bottom:12px}}  /* строка числа ближе к таблице (12), чем к фильтрам (24) */

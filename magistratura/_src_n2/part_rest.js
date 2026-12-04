@@ -40,11 +40,11 @@ function draw(){
  $('#more').querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{S.pg=+b.dataset.p;draw();const t=$('.lbar').getBoundingClientRect().top+scrollY-96;scrollTo({top:t,behavior:'smooth'})});
 }
 function chips(){const c=$('#chips');if(!c)return;const it=[];
- const add=(sel,set,lab)=>[...set].forEach(v=>{const o=[...sel.options].find(x=>x.value===v);it.push({t:lab?lab(v):(o?o.text:v),sel,set,v})});
- add($('#fa'),S.a);add($('#fi'),S.i);add($('#ff'),S.f);
+ const add=(sel,set,lab)=>[...set].forEach(v=>{const o=[...sel.options].find(x=>x.value===v);const full=o?o.text:v;it.push({t:lab?lab(v):full,full,sel,set,v})});
+ add($('#fa'),S.a);add($('#fi'),S.i,v=>v);add($('#ff'),S.f); /* 03.12: институт — сокращением, полное — в подсказке */
  if(S.b)it.push({t:'Есть бюджет',b:1});
- const X='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 2l6 6M8 2 2 8"/></svg>';
- c.innerHTML=it.map((x,k)=>`<span class="chp" data-c="${k}"><button type="button" class="chl" title="${esc(x.t)}">${esc(x.t)}</button><button type="button" class="chx" aria-label="Убрать: ${esc(x.t)}">${X}</button></span>`).join('')+(it.length>1?'<button type="button" class="chr">Сбросить всё</button>':'');
+ const X='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
+ c.innerHTML=it.map((x,k)=>`<span class="chp" data-c="${k}"><button type="button" class="chl"${x.full&&x.full!==x.t?` data-tip="${esc(x.full)}" aria-label="${esc(x.full)}"`:''}>${esc(x.t)}</button><button type="button" class="chx" aria-label="Убрать: ${esc(x.full||x.t)}">${X}</button></span>`).join('')+(it.length?'<button type="button" class="chr">Сбросить всё</button>':''); /* 04.12: «Сбросить всё» — при любом выборе, как в каталоге */
  c.hidden=!it.length;
  c.querySelectorAll('.chp').forEach(e=>{const x=it[+e.dataset.c];
   e.querySelector('.chx').onclick=ev=>{ev.stopPropagation();if(x.b){tb()}else{x.set.delete(x.v);S.pg=1;draw()}};

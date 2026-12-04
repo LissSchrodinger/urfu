@@ -10,8 +10,8 @@ document.querySelectorAll('.sel select').forEach(sel=>{const w=sel.parentNode;w.
   const p=document.createElement('div');p.className='ddp';p.setAttribute('role','listbox');p.setAttribute('aria-multiselectable','true');w.append(b,p);
   const o={sel,w,b,p};all.push(o);sel._dd=o;
   const opts=()=>[...sel.options].slice(1);
-  const label=()=>{const v=sel._v;if(!v.size)return sel.options[0]?sel.options[0].text:nm;if(v.size===1){const x=opts().find(x=>v.has(x.value));return x?x.text:nm}return nm+' · '+v.size};
-  const fill=()=>{b.innerHTML='<span>'+label()+'</span>'+CH;b.classList.toggle('set',sel._v.size>0);
+  /* 04.12: в кнопке — название фильтра, выбор — счётчиком (Select + Counter ДС); значения — плашками у числа программ */
+  const fill=()=>{const n=sel._v.size;b.innerHTML='<span>'+nm+'</span>'+(n?'<b class="ddc">'+n+'</b>':'')+CH;b.setAttribute('aria-label',nm+(n?', выбрано: '+n:''));b.classList.toggle('set',sel._v.size>0);
     p.innerHTML=opts().map(x=>{const on=sel._v.has(x.value);return `<button type="button" role="option" data-v="${x.value.replace(/"/g,'&quot;')}" aria-selected="${on}"><i class="cbx">${on?OK:''}</i><span>${x.text}</span></button>`}).join('')
       +(sel._v.size?'<button type="button" class="ddr" data-clr>Сбросить</button>':'')};
   o.fill=fill;fill();
