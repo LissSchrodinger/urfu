@@ -127,8 +127,8 @@
   --effect-shadow-hover:0 6px 24px var(--p-ink-a8);
   --effect-noise-blend:multiply; --effect-noise-opacity:1;
   /* доля цвета пути в заливке (число; в Figma — непрозрачность цвета пути) */
-  --tint-hover-subtle:5%; --tint-selected:10%; --tint-hover:10%;
-  --tint-card-hover:20%; --tint-soft:25%; --tint-strong:55%;
+  --tint-hover-subtle:7%; --tint-ds:10%; --tint-ds-hover:20%; --tint-selected:12%; --tint-hover:10%;
+  --tint-card-hover:7%; --tint-soft:25%; --tint-strong:55%;
 }
 
 /* ───────── SEMANTIC · Dark ───────── */
@@ -173,8 +173,8 @@
   --effect-shadow-l:0 28px 70px -10px var(--p-black-a70),0 0 0 1px var(--p-white-a6);
   --effect-shadow-field:0 18px 40px -24px var(--p-black-a80); --effect-shadow-sticky:0 16px 32px -16px var(--p-black-a70); --effect-shadow-sticky-up:0 -16px 32px -16px var(--p-black-a70);
   --effect-noise-blend:screen; --effect-noise-opacity:.6;
-  --tint-hover-subtle:7%; --tint-selected:16%; --tint-hover:12%;
-  --tint-card-hover:0%; --tint-soft:0%; --tint-strong:0%;
+  --tint-hover-subtle:7%; --tint-ds:22%; --tint-ds-hover:30%; --tint-selected:12%; --tint-hover:12%;
+  --tint-card-hover:7%; --tint-soft:0%; --tint-strong:0%;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
@@ -217,8 +217,8 @@
   --effect-shadow-l:0 28px 70px -10px var(--p-black-a70),0 0 0 1px var(--p-white-a6);
   --effect-shadow-field:0 18px 40px -24px var(--p-black-a80); --effect-shadow-sticky:0 16px 32px -16px var(--p-black-a70); --effect-shadow-sticky-up:0 -16px 32px -16px var(--p-black-a70);
   --effect-noise-blend:screen; --effect-noise-opacity:.6;
-  --tint-hover-subtle:7%; --tint-selected:16%; --tint-hover:12%;
-  --tint-card-hover:0%; --tint-soft:0%; --tint-strong:0%;
+  --tint-hover-subtle:7%; --tint-ds:22%; --tint-ds-hover:30%; --tint-selected:12%; --tint-hover:12%;
+  --tint-card-hover:7%; --tint-soft:0%; --tint-strong:0%;
 }}
 /* ── ДС УрФУ: токены из Figma «Дизайн-система УрФУ» (DIZ-77, 05.12.2026). Генерация: claude/ds-gen.py. Не править руками. */
 :root{
@@ -321,8 +321,8 @@ html:not([data-st51=T]) .st{display:none}
 .k25h .pl51{margin-left:auto;margin-right:var(--spacing-4)}
 .pl51t{margin-top:var(--spacing-8)}
 .y51{color:var(--color-text-primary)}
-.c20.y51{background:color-mix(in srgb,var(--pc) 34%,var(--_surface))!important;color:var(--color-text-primary);padding-left:7px}
-.o51.y51{background:color-mix(in srgb,var(--pc) 34%,var(--_surface));padding:var(--spacing-4) var(--spacing-10) var(--spacing-4) 7px;border-radius:var(--radius-8);font-size:12px;line-height:16px;font-weight:400;color:var(--color-text-primary)!important}
+.c20.y51{background:color-mix(in srgb,var(--pc) var(--tint-ds-hover),var(--_surface))!important;color:var(--color-text-primary);padding-left:7px}
+.o51.y51{background:color-mix(in srgb,var(--pc) var(--tint-ds-hover),var(--_surface));padding:var(--spacing-4) var(--spacing-10) var(--spacing-4) 7px;border-radius:var(--radius-8);font-size:12px;line-height:16px;font-weight:400;color:var(--color-text-primary)!important}
 .c51 svg{margin-top:-1px}
 .o51 svg{flex:none;margin-top:-1px}
 .c51{cursor:default;gap:var(--spacing-2)}
@@ -392,11 +392,11 @@ a{color:inherit;text-decoration:none}
 .tile .lr i{display:none}
 .tile .lr::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--color-text-tertiary);transition:background .2s}
 .tile .lr em{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
-.tile.on .lr{background:color-mix(in srgb,var(--pc) 18%,var(--color-surface-elevated));color:var(--color-text-primary)}
+.tile.on .lr{background:color-mix(in srgb,var(--pc) var(--tint-ds),var(--color-surface-elevated));color:var(--color-text-primary)}
 .tile.on .lr::before{background:var(--pc)}
 .tile.on .lr.off{background:transparent;box-shadow:inset 0 0 0 1px var(--color-border-primary);color:var(--color-text-tertiary)}
 .tile.on .lr.off::before{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
-.tile.on .lr:hover{background:color-mix(in srgb,var(--pc) 30%,var(--color-surface-elevated))}
+.tile.on .lr:hover{background:color-mix(in srgb,var(--pc) var(--tint-ds-hover),var(--color-surface-elevated))}
 .tile .sp,
 .tile .wr{display:none}
 .tweak{margin-top:14px;background:var(--color-surface-elevated);border-radius:var(--radius-16);padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--spacing-8) var(--spacing-24);font-size:14px;color:var(--color-text-secondary);line-height:20px}
@@ -626,7 +626,7 @@ label.bsearch{cursor:text}
 .tn small{font-size:14px;color:var(--color-text-tertiary);line-height:20px}
 .dim3 .tn b,
 .dim3 .ti{opacity:.5}
-mark{background:color-mix(in srgb,var(--pc) 34%,transparent)}
+mark{background:color-mix(in srgb,var(--pc) var(--tint-ds-hover),transparent)}
 .st{font-size:14px;font-weight:500;margin-top:var(--spacing-4);line-height:20px}
 .st-ok{color:var(--color-text-success)}
 .st-warn{color:var(--color-text-warning)}
