@@ -601,7 +601,7 @@ label.bsearch{cursor:text}
 .fpop{position:absolute;z-index:7;top:calc(100% + 8px);left:0;width:340px;max-height:380px;overflow:auto;background:var(--color-surface-elevated);border-radius:var(--radius-16);padding:var(--spacing-10) 18px var(--spacing-12);box-shadow:var(--effect-shadow-m),0 0 0 1px var(--color-border-primary);animation:up .3s cubic-bezier(.2,.7,.2,1);scrollbar-width:thin;scrollbar-color:var(--color-border-primary) transparent}
 .fpop .gi{overflow:visible}
 .dws{position:fixed;inset:0;z-index:40;background:var(--color-overlay-primary);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fd .3s both}
-.drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:var(--color-surface-glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--effect-shadow-l);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);animation:dr .45s cubic-bezier(.2,.8,.2,1) both;--pc:var(--color-path-first);--tc:var(--color-text-on-accent);--_surface:var(--color-surface-elevated)}
+.drawer{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:var(--color-surface-glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--effect-shadow-l);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);animation:dr .45s cubic-bezier(.2,.8,.2,1) both;--pc:var(--color-track-first);--tc:var(--color-text-on-accent);--_surface:var(--color-surface-elevated)}
 @keyframes dr{from{transform:translateX(40px);opacity:0}}
 @keyframes fd{from{opacity:0}}
 .dwh{display:flex;align-items:center;justify-content:space-between;padding:var(--spacing-20) var(--spacing-16) var(--spacing-12) var(--spacing-28)}
@@ -720,7 +720,7 @@ body{margin:0;min-height:100%;background:var(--color-bg-primary)}
 .frame .sp{max-width:1440px}
 .f3 .k2{position:relative;inset:auto;margin-top:0;padding:var(--spacing-72) var(--spacing-40) var(--spacing-96);overflow:visible;padding-top:var(--spacing-72)}
 .h16{position:relative;height:498px;overflow:visible;margin-bottom:0}
-.cat{--pc:var(--color-path-first);--tc:var(--color-text-on-accent);z-index:1}
+.cat{--pc:var(--color-track-first);--tc:var(--color-text-on-accent);z-index:1}
 .fig16{position:absolute;left:395px;top:42px;width:515px;height:515px;transform:rotate(-18deg);pointer-events:none;z-index:0}
 .fig16 svg{width:100%;height:100%;overflow:visible;transform-origin:50% 50%}
 .h16 .yr3{position:absolute;left:5px;top:68px;height:30px;padding:0 var(--spacing-12);display:flex;align-items:center;border-radius:var(--radius-6);background:var(--pc);color:var(--tc);font:600 12px/1 var(--font-family-base);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-4deg);transform-origin:left center;z-index:1;transition:background .5s,color .5s}
@@ -874,7 +874,7 @@ html[data-hv] .rp{transition:none!important}
 .k2.p5on .p5{display:block}
 .p5r{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:var(--spacing-12);align-items:stretch}
 .p5w{position:relative;min-height:506px;border-radius:var(--radius-24);overflow:hidden;background:var(--color-path-first-hero);color:var(--w-ink,var(--color-text-on-accent));padding:var(--spacing-32) var(--spacing-36) var(--spacing-36);display:flex;flex-direction:column}
-.p5w.p5ok{--w-ink:#fff!important;--w-dim:#fff!important;--w-ln:rgba(255,255,255,.3)!important;--w-pl:rgba(255,255,255,.4)!important;color:#fff}
+.p5w.p5ok{--w-ink:var(--color-text-on-media)!important;--w-dim:var(--color-text-on-media)!important;--w-ln:rgba(255,255,255,.3)!important;--w-pl:rgba(255,255,255,.4)!important;color:var(--color-text-on-media)}
 .p5w svg.p5g{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .p5w > *:not(svg){position:relative}
 .p5w > .p5sc{position:absolute;inset:0;pointer-events:none;background:var(--sc)}
@@ -966,16 +966,16 @@ html[data-hv] .rp{transition:none!important}
 .p5k .p5ai{color:var(--lv);transition:transform .2s}
 .p5k:hover{text-decoration:underline dotted;text-underline-offset:4px}
 .p5k:hover .p5ai{transform:translateX(3px)}
-.p5b{height:52px;padding:0 var(--spacing-24);border-radius:var(--radius-12);border:0;cursor:pointer;font:600 14px/1 var(--font-family-base);background:var(--color-path-first);color:var(--color-text-on-accent);transition:filter .2s}
+.p5b{height:52px;padding:0 var(--spacing-24);border-radius:var(--radius-12);border:0;cursor:pointer;font:600 14px/1 var(--font-family-base);background:var(--color-track-first);color:var(--color-text-on-accent);transition:filter .2s}
 .p5b:hover{filter:brightness(.95)}
 .p5b2{height:52px;padding:0 var(--spacing-24);border-radius:var(--radius-12);cursor:pointer;font:600 14px/1 var(--font-family-base);background:transparent;color:var(--color-text-primary);border:1px solid var(--color-border-primary);transition:border-color .2s}
 .p5b2:hover{border-color:var(--color-text-secondary)}
 .p5t{display:flex;gap:var(--spacing-36);margin-top:var(--spacing-40);border:0}
 .p5t button{background:none;border:0;padding:0 0 var(--spacing-12);cursor:pointer;font:500 16px/24px var(--font-family-base);color:var(--color-text-tertiary);border-bottom:2px solid transparent;transition:color .2s}
 .p5t button:hover{color:var(--color-text-primary)}
-.p5{--lv:var(--color-path-first-link)}
-.p5[data-g="1"]{--lv:var(--color-path-diploma-link)}
-.p5[data-g="2"]{--lv:var(--color-path-science-link)}
+.p5{--lv:var(--color-track-first-link)}
+.p5[data-g="1"]{--lv:var(--color-track-diploma-link)}
+.p5[data-g="2"]{--lv:var(--color-track-science-link)}
 .p5t button.on{color:var(--color-text-primary);border-color:var(--lv)}
 .p5m{margin-top:var(--spacing-16);font:400 14px/20px var(--font-family-base);color:var(--color-text-tertiary)}
 #ls .tr.p5go,
@@ -1492,7 +1492,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key=
 drawNav();
 
 // ——— шаг 2 ———
-const PATHS=[{n:'Первое высшее',c:'var(--color-path-first)',tc:'var(--color-text-on-accent)',lv:[['Бакалавриат',81],['Специалитет',17],['Базовое высшее',90]]},{n:'Есть диплом',c:'var(--color-path-diploma)',tc:'var(--color-text-on-media)',lv:[['Магистратура',92],['Специализированное высшее',85]]},{n:'Хочу в науку',c:'var(--color-path-science)',tc:'var(--color-text-on-media)',lv:[['Аспирантура',142]]}];
+const PATHS=[{n:'Первое высшее',c:'var(--color-track-first)',tc:'var(--color-text-on-accent)',lv:[['Бакалавриат',81],['Специалитет',17],['Базовое высшее',90]]},{n:'Есть диплом',c:'var(--color-track-diploma)',tc:'var(--color-text-on-media)',lv:[['Магистратура',92],['Специализированное высшее',85]]},{n:'Хочу в науку',c:'var(--color-track-science)',tc:'var(--color-text-on-media)',lv:[['Аспирантура',142]]}];
 const f2=document.querySelector('.f2');let cp=0,offs=new Set();
 const FIGMAP=[0,1,2];
 // показ v16: фигура пути — 9 эллипсов из макета «Каталог · шапка (эскиз)»; при смене пути — морфинг формы и цвета; в покое — «дыхание» волной по кольцам
