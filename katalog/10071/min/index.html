@@ -1299,7 +1299,7 @@ const PQ=(()=>{const A=[{y:'2025',b:{n:'18',s:'283'},p:{n:'110',s:'240',c:'370 0
 const V=(v,c)=>v==null||v===''?'<div></div>':`<div class="${c||''}">${v}</div>`;
 const card=()=>!A.length?'':`<section class="sec pqSec" id="priem"><h2 class="pqT">Приём прошлых лет</h2><div class="pqRow pqHd" aria-hidden="true"><div></div><div class="pqD"><b>Бюджет</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div class="pqD"><b>Платное</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div><b>&nbsp;</b><span>Стоимость</span></div></div><div class="pqL">${A.map(a=>`<div class="pqRow pqK"><div class="pqY">${a.y}</div>${a.b?`<div class="pqD pqS" data-l="Бюджет, проходной балл">${a.b.s||'—'}</div><div class="pqV" data-l="Бюджет, мест">${a.b.n}</div>`:'<div class="pqD pqN">Бюджетных мест не было</div>'}${a.p?`<div class="pqD pqS" data-l="Платное, проходной балл">${a.p.s||'—'}</div><div class="pqV" data-l="Платное, мест">${a.p.n}</div><div class="pqV pqC" data-l="Стоимость">${a.p.c||'—'}</div>`:''}</div>`).join('')}</div></section>`;
 return {card}})();
-const _pqOv=P.overview;P.overview=()=>{const h=_pqOv();const i=h.indexOf('</section>');return i<0?h+PQ.card():h.slice(0,i+10)+PQ.card()+h.slice(i+10)};
+const _pqOv=P.overview;P.overview=()=>{const h=_pqOv();const i=h.indexOf('</section>');return h+PQ.card()};
 P.docs=()=>`<section class="sec dkSec"><div id="dyw">${docsBody(D.doc_years[0])}</div></section>`;
 
 
