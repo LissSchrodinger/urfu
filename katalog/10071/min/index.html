@@ -1281,7 +1281,7 @@ const init=()=>{document.addEventListener('pointerover',e=>{const n=e.target.clo
  const mq=$('#mq');if(mq)mq.addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();$$('.dkList .dkR').forEach(r=>{r.hidden=!!v&&!r.textContent.toLowerCase().includes(v)});$$('.dkG').forEach(m=>{m.hidden=!!v&&!m.dataset.n.includes(v)});$$('#dyw .dkRow').forEach(w=>{const it=$$('.dkR,.dkG',w).filter(x=>!x.closest('.dkSheet'));const n=it.filter(x=>!x.hidden).length;const box=w.querySelector('.dkList,.dkGrid');if(box)box.hidden=!n;const no=w.querySelector('.dkNo');if(no)no.hidden=!!n})})};
 return {body,init,open}})();
 /* ── «Приём прошлых лет»: карточки по годам (08.12, priem-kartochki.py) */
-const PQ=(()=>{const A=[{y:'2026',b:{n:'18',s:'283'},p:{n:'118',s:'245',c:'390 000 ₽'}}];
+const PQ=(()=>{const A=[{y:'2025',b:{n:'18',s:'283'},p:{n:'110',s:'240',c:'370 000 ₽'}}];
 const R=(a,b)=>b==null||b===''?'':`<div class="qr"><span>${a}</span><i></i><b>${b}</b></div>`;
 const col=(t,rows)=>`<div><div class="pqH">${t}</div><div class="qt">${rows}</div></div>`;
 const card=()=>!A.length?'':`<div class="dkRow"><div class="dkL"><div class="dkH" role="heading" aria-level="2">Приём прошлых лет</div></div><div class="pqL">${A.map(a=>`<div class="pqK"><b class="pqY">${a.y}</b><div class="pqC">${a.b?col('Бюджет',R('Мест',a.b.n)+R('Проходной балл',a.b.s)):'<div><div class="pqH">Бюджет</div><p class="pqN">Бюджетных мест не было</p></div>'}${a.p?col('Платное',R('Мест',a.p.n)+R('Проходной балл',a.p.s)+R('Стоимость',a.p.c)):'<div></div>'}</div></div>`).join('')}</div></div>`;
