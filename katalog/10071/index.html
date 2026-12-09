@@ -1080,13 +1080,46 @@ button.kcS[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--color-border-foc
 .opT ul,.opT ol{margin:0 0 var(--spacing-16);padding-left:var(--spacing-24)}.opT ul{list-style:none;padding-left:var(--spacing-20)}
 .opT ul>li{position:relative}.opT ul>li::before{content:"";position:absolute;left:-18px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--color-accent)}
 .opT li{margin-bottom:var(--spacing-8)}
-.opT a{color:inherit;text-decoration:underline;text-decoration-color:var(--color-accent);text-underline-offset:3px}
+.opT a{color:var(--color-text-link);text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}.opT a:hover{text-decoration-style:solid}
 .opT.cut{max-height:168px;overflow:hidden}
 .opT.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--color-bg-primary));pointer-events:none}
 .opMore{margin:var(--spacing-8) 0 0 calc(-1*var(--spacing-12));height:48px;padding:0 var(--spacing-12);border:0;border-radius:var(--radius-12);background:none;font:var(--text-body-m);font-weight:600;color:var(--color-accent);display:inline-flex;align-items:center;gap:var(--spacing-8);cursor:pointer;transition:background .15s}
 .opMore:hover{background:var(--color-surface-hover)}.opMore:focus-visible{outline:2px solid var(--color-border-focus);outline-offset:2px}
 .opMore svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}.opMore[aria-expanded=true] svg{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.opMore svg{transition:none}}
+
+/* ── «Своя страница» (10.12): стили текста конструктора страниц, справка /katalog/samodelnye/ */
+.svT{max-width:760px;font:var(--text-body-m);color:var(--color-text-primary)}
+.svT>*:first-child{margin-top:0}.svT>*:last-child{margin-bottom:0}
+.svT p{margin:0 0 var(--spacing-16);text-wrap:pretty}
+.svT h3{margin:var(--spacing-64) 0 var(--spacing-16);font:var(--text-heading-s);letter-spacing:-.01em}
+.svT h4{margin:var(--spacing-64) 0 var(--spacing-16);font:var(--text-title-l);letter-spacing:-.01em}
+.svT h5{margin:var(--spacing-32) 0 var(--spacing-16);font:var(--text-title-m)}
+.svT h3,.svT h4,.svT h5{font-weight:600;text-wrap:balance}
+.svT :is(h3,h4)+:is(h4,h5){margin-top:0}
+.svT .svS{margin-top:var(--spacing-64)}
+.svT strong{font-weight:600}
+.svT a{color:var(--color-text-link);text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}.svT a:hover{text-decoration-style:solid}
+.svT ul,.svT ol{margin:0 0 var(--spacing-16);padding:0;list-style:none}
+.svT li{position:relative;padding-left:var(--spacing-20);margin-bottom:var(--spacing-8)}
+.svT ul>li::before{content:"";position:absolute;left:var(--spacing-2);top:9px;width:6px;height:6px;border-radius:50%;background:var(--color-accent)}
+.svT ol{counter-reset:sv}.svT ol>li{counter-increment:sv;padding-left:var(--spacing-32)}
+.svT ol>li::before{content:counter(sv);position:absolute;left:0;top:0;min-width:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-text-link)}
+.svT p+ul,.svT p+ol{margin-top:calc(-1*var(--spacing-8))}
+.svQ{position:relative;margin:var(--spacing-32) 0;padding-left:var(--spacing-56)}
+.svQ::before{content:"“";position:absolute;left:-4px;top:4px;font:600 96px/72px var(--font-family-base);color:var(--color-accent)}
+.svQ p{margin:0;font:var(--text-title-m);font-weight:500}
+.svQ footer{margin-top:var(--spacing-12);font:var(--text-body-s);color:var(--color-text-tertiary)}
+.svI{display:block;margin:var(--spacing-32) 0;max-width:100%;border-radius:var(--radius-20)}
+.svG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-12);margin:var(--spacing-32) 0}
+.svG img{width:100%;aspect-ratio:4/3;border-radius:var(--radius-20);object-fit:cover;background:var(--color-surface-primary)}
+.svG img.c{object-fit:contain}
+.svTb{margin:var(--spacing-24) 0 var(--spacing-32);border-radius:var(--radius-20);background:var(--color-surface-primary);overflow-x:auto}
+.svTb table{width:100%;border-collapse:collapse;font:var(--text-body-s)}
+.svTb td{padding:var(--spacing-12) var(--spacing-20);vertical-align:top;text-align:left;box-shadow:inset 0 -1px 0 var(--color-border-primary);width:50%}
+.svTb tr:last-child td{box-shadow:none}
+.svTb td p{margin:0}
+@media (max-width:767px){.svG{grid-template-columns:1fr}.svT h3,.svT h4{margin-top:var(--spacing-48)}}
 
 /* ── Подвал (05.12, содержание — подвал programms.edu.urfu.ru) */
 .page{padding-bottom:0}
@@ -1547,7 +1580,45 @@ function pjFit(){document.querySelectorAll('.pjC .pjD').forEach(d=>{const c=d.cl
 addEventListener('resize',pjFit);document.fonts&&document.fonts.ready.then(pjFit);
 P.docs=()=>`<section class="sec dkSec"><div id="dyw">${docsBody(D.doc_years[0])}</div></section>`;
 
-const TABS=[['overview','Обзор'],['trajectories','Траектории'],['career','Карьера'],['projects','Проекты'],['teachers','Преподаватели'],['people','Отзывы'],['events','События'],['docs','Документы']];
+/* «Своя страница» (10.12): сборный образ самодельной страницы; тексты и картинки — самодельные страницы этой программы на programms.edu.urfu.ru */
+const SV=[
+['',`<p><strong>Образовательная программа бакалавриата «Мировая экономика и международный бизнес» получила в 2015 году международную аккредитацию EPAS (EFMD European Programme Accreditation System), подтверждающую соответствие уровня подготовки бакалавриата стандартам европейского фонда развития менеджмента (<a href="https://www.efmdglobal.org/" target="_blank" rel="noopener">European Foundation for Management Development</a>).</strong> Подобную высокую оценку имеют около 1 % бизнес-школ мира и всего 2 образовательные программы в России.</p>
+<p>В 2018 году программа «Мировая экономика и международный бизнес» успешно прошла аудит Европейского фонда развития менеджмента (EFMD) и вновь получила престижную аккредитацию EPAS сроком на три года. Решение было принято аккредитационным советом EFMD, члены которого единогласно проголосовали за присвоение программе данного статуса.</p>`],
+['Отзывы о программе','',1],
+['Почему выбирают программу Мировая экономика и международный бизнес?',`<p>Выпускники отмечали, что выбирали программу по репутации на образовательном рынке и получили</p>
+<ul><li>«широкий кругозор, отличные управленческие навыки»;</li><li>«сбалансированное сочетание глубокой теоретической подготовки и практических занятий позволяет студенту самостоятельно определиться с конкретной профессиональной специализацией и последующим трудоустройством. Привлечение корпоративных партнеров, практикоориентированность»,</li><li>«лучшие практики. Фундаментальное базовое экономическое образование»;</li><li>«обсуждение социально-экономических процессов с использование реальных примеров (кейсов), заинтересованность ППС в совершенствовании курсов, стремление сделать их интересными»;</li><li>«баланс между экономической теорией и менеджериальными дисциплинами»;</li><li>«учили структурированному мышлению»;</li><li>«получение опыта от зарубежных лекторов»;</li><li>«опыт обучения в интернациональной среде»;</li><li>«интересная студенческая жизнь помимо учебы»;</li><li>«возможность прохождения семестра за рубежом, преподавательский состав».</li></ul>`],
+['Где работают выпускники МЭиМБ?',`<p>В июне 2018 программа «Мировая экономика и международный бизнес» отпраздновала 20-летие с первого выпуска программы экономистов-международников. За 20 лет программу окончили около 1000 экономистов по мировой экономике. В феврале 2018 года офисом программы начато исследование, направленное на выявление карьерных треков выпускников и развитие преемственности экономистов-международников, <a href="https://gsem.urfu.ru/fileadmin/user_upload/site_15921/docs3/Portret_MEHiMB.pdf" target="_blank" rel="noopener">к июню 2018</a> опрошено более 10% выпускников, которые закончили университет в разные годы (1998-2017 годы).</p>
+<p>В целом выпускники мировой экономики и международного бизнеса работают по всему миру, в настоящее время мы нашли выпускников в 22 странах мира. Конечно, подавляющее большинство занято в национальной Российской экономике (75%). Остальные работают в <a href="https://www.youtube.com/watch?v=A3wTy6qvJgE&amp;feature=youtu.be" target="_blank" rel="noopener">США</a>, <a href="https://www.youtube.com/watch?v=TiTnZGBxjqo&amp;feature=youtu.be" target="_blank" rel="noopener">Нидерландах</a>, Италии, Англии, Германии, Франции, Чешской Республике, Китае, Латинской Америке, Швеции и других странах</p>
+<div class="svG"><img class="c" src="sv/al1.jpg" alt="" loading="lazy"><img class="c" src="sv/al2.jpg" alt="" loading="lazy"><img class="c" src="sv/al3.jpg" alt="" loading="lazy"><img src="sv/al4.jpg" alt="" loading="lazy"></div>`],
+['Совет программы','',1],
+['Состав международного совета программы',`<p>Заседания международного совета программы "Мировая экономика и международный бизнес" проходят 2 раза в год, в рамках которых обсуждаются и принимаются решения по дальнейшему развитию программы.</p>
+<h5>Корпоративные партнеры</h5><p><strong>Основной состав:</strong></p>
+<ol><li>ОЭЗ «Титановая долина»</li><li>СКБ-Контур</li><li>Технологии Доверия</li><li>Альфа-Банк</li><li>ПАО «Сбербанк»</li><li>Арнест ЮниРусь</li></ol>
+<p><strong>Экспертный состав и выпускники:</strong></p>
+<ol><li>Агентство по привлечению инвестиций Свердловской области</li><li>АО «Деловые Решения и Технологии»</li><li>Аналитический центр «Эксперт»</li><li>ПАО «Ростелеком»</li><li>Haensch Group</li><li>Группа компаний Б1</li><li>Золотое яблоко</li><li>СИМА-ЛЕНД</li><li>МГМ-Групп</li><li>Группа компаний «МКЕ»</li><li>Группа «Черкизово»</li><li>Уральское конгресс-бюро</li></ol>
+<p><a href="https://gsem.urfu.ru/ru/news/55720/" target="_blank" rel="noopener"><strong>Лидеры бизнеса вновь подтвердили востребованность и квалификации студентов «Мировой экономики» (новость от 03.07.2025)</strong></a></p>
+<div class="svG"><img src="sv/bd1.jpg" alt="" loading="lazy"><img src="sv/bd2.jpg" alt="" loading="lazy"></div>`],
+['Курсы 2026-2027',`<p><strong>В этом разделе размещены ссылки на электронные образовательные ресурсы на 2026-2027 учебный год.</strong></p>
+<div class="svTb"><table><tbody>${[['<strong>1 year (Curriculum 2024+)</strong>'],['<strong>Fall semester</strong>','<strong>Spring semester</strong>'],
+[['Principles of Economics (in Russian)','https://elearn.urfu.ru/enrol/index.php?id=551'],['World Economy and International Relations','https://elearn.urfu.ru/course/view.php?id=5956']],
+[['Mathematics I (in Russian)','https://elearn.urfu.ru/course/view.php?id=4524'],['Mathematics II (in Russian)','https://elearn.urfu.ru/enrol/index.php?id=6051']],
+[['Management and Organisations (in Russian)','https://elearn.urfu.ru/enrol/index.php?id=741'],['Argumentation Theory and Logic (in Russian)','https://openedu.ru/course/urfu/Crithink/']],
+[['Introduction to International Economics and Business (in Russian)'],['HR Management (in Russian)','https://elearn.urfu.ru/course/view.php?id=2094']],
+[['Communication Techniques (in Russian)','https://openedu.ru/course/urfu/SoftSkills/'],['Project Management Fundamentals (in Russian)']],
+[['Principles of Marketing (in Russian)','https://elearn.urfu.ru/enrol/index.php?id=5955'],['Law Studies (in Russian)']],
+[['Information Technologies and Services (in Russian)','https://openedu.ru/course/urfu/ITS/'],['Information Technologies for Economic Data Analysis (in Russian)','https://elearn.urfu.ru/enrol/index.php?id=1648']],
+[['Philosophy (in Russian)','https://openedu.ru/course/urfu/PHILOSOPHY/'],['History (in Russian)','https://openedu.ru/course/urfu/HIST/']],
+[['Russian State Foundations (in Russian)'],['Natural Science Theory (in Russian)','https://openedu.ru/course/urfu/MCS']],
+[['Professional Orientation -1','https://elearn.urfu.ru/course/view.php?id=5067'],['Professional Orientation -2','https://elearn.urfu.ru/course/view.php?id=5067']]
+].map(r=>`<tr>${r.map(c=>`<td${r.length<2?' colspan="2"':''}>${Array.isArray(c)?(c[1]?`<a href="${c[1]}" target="_blank" rel="noopener">${c[0]}</a>`:c[0]):c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,1],
+['',`<p class="svS"><strong>УСПЕХИ СТУДЕНТОВ 2026</strong></p>
+<p><strong>Поздравляем получателей стипендии губернатора Свердловской области среди наших студентов:</strong><br>✨ Ксения Милкова<br>✨ Татьяна Буторина<br>✨ Максим Светлаков<br>✨ Виктория Лусникова<br>✨ Елена Крокодилова<br>✨ Дарья Колпакова</p>
+<p><em><strong>МЕЖДУНАРОДНЫЕ ПРОГРАММЫ:</strong></em> Студенты программы прошли <a href="https://programms.edu.urfu.ru/ru/10071/pages/exchange/" target="_blank" rel="noopener">обучение за границей на международных программах</a> в Китае, Южной Кореи, Франции и Германии.</p>
+<img class="svI" src="sv/lar.jpg" alt="" loading="lazy">
+<p>Студентка 4 курса программы «Мировая экономика и международный бизнес» <strong>Елизавета Ларикова</strong> стала победительницей престижного стипендиального конкурса фонда «Система». В конкурсе приняли участие 18 000 студентов со всей России, а стипендиатами стали всего 60 человек. Елизавета участвовала в направлении «Технологии в креативных индустриях и народных промыслах». Её проект посвящён созданию нейронной сети для генерации QR-кодов в стиле российских региональных орнаментов.</p>
+<blockquote class="svQ"><p>«Мне было особенно интересно исследовать, как AI может помогать сохранять и переосмыслять культурное наследие России. В проекте я работала не только с технической частью, но и просчитывала KPI и устойчивость решения. Хотелось показать, что технологии могут быть одновременно культурно значимыми и экономически эффективными».</p><footer>Елизавета Ларикова, студентка 4 курса программы</footer></blockquote>`]];
+P.own=()=>`<section class="sec dkSec"><div class="svT">${SV.map(([h,b,l=2])=>(h?`<h${l+2}>${h}</h${l+2}>`:'')+b).join('')}</div></section>`;
+const TABS=[['overview','Обзор'],['trajectories','Траектории'],['career','Карьера'],['projects','Проекты'],['teachers','Преподаватели'],['people','Отзывы'],['events','События'],['own','Своя страница'],['docs','Документы']];
 const MINE=new Set(['career','people','events']);
 $('#tabs').innerHTML=TABS.map(([id,t])=>`<a class="tab" role="tab" href="#${id}" data-go="${id}" aria-selected="false"><span>${t}</span></a>`).join('');
 $('#pages').innerHTML=TABS.map(([id])=>`<div class="page" id="pg-${id}" role="tabpanel"></div>`).join('');
