@@ -1207,7 +1207,7 @@ html[data-head=old] .nhP{display:none}
 .pjF{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pjL{font:var(--text-body-s);font-weight:500;color:var(--color-text-link)}
 .pjV{font:var(--text-body-s);color:var(--color-text-secondary)}
-.pjD{font:var(--text-body-s);color:var(--color-text-secondary)}
+.pjD{font:var(--text-body-s);color:var(--color-text-secondary);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--pjn,4);overflow:hidden;overflow-wrap:anywhere}
 /* шторка */
 .pjSh{padding:0;display:block}
 .pjShP{position:relative;height:180px;overflow:hidden;border-radius:var(--radius-24) var(--radius-24) 0 0}
@@ -1525,7 +1525,7 @@ const lnk=s=>s.replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" 
 const pjTags=(t,m)=>t.length?`<div class="pjT${m?' m':''}">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'';
 const pjF=(l,v)=>v?`<div class="pjF"><div class="pjL">${l}</div><div class="pjV">${esc(v)}</div></div>`:'';
 const pjV=(p,n)=>((p.s||[]).find(x=>x[0]===n)||[0,[]])[1];
-const pjCard=(p,k,i)=>`<button class="pjC" data-k="${k}" data-i="${i}"><div class="pjP"><img src="${p.img}" alt="" loading="lazy">${pjTags(p.tags||[])}</div><div class="pjB"><div class="pjN">${esc(p.t)}</div>${k==='best'?pjF('Заказчик',pjV(p,'Заказчик')[0])+(p.ex?pjF('Экспертиза',p.ex[0]):''):((d=>d?`<p class="pjD">${esc(d[1])}</p>`:'')(p.b.find(x=>x[0]==='p'&&!/^https?:/.test(x[1]))))+pjF('Партнёры',p.p)}</div></button>`;
+const pjCard=(p,k,i)=>`<button class="pjC" data-k="${k}" data-i="${i}"><div class="pjP"><img src="${p.img}" alt="" loading="lazy">${pjTags(p.tags||[])}</div><div class="pjB"><div class="pjN">${esc(p.t)}</div>${k==='best'?pjF('Заказчик',pjV(p,'Заказчик')[0])+(p.ex?pjF('Экспертиза',p.ex[0]):''):(p.b.length?`<div class="pjD">${p.b.map(([t,v])=>t==='ul'?v.map(x=>'• '+esc(x)).join('<br>'):esc(v)).join('<br>')}</div>`:'')+pjF('Партнёры',p.p)}</div></button>`;
 const pjRow=(t,k)=>PJX[k].length?`<div class="dkRow pjRow"><div class="dkL"><div class="dkH" role="heading" aria-level="2">${t}</div><div class="pjA">${L(SRC+'projects/','Все проекты')}</div></div><div class="pjList">${PJX[k].map((p,i)=>pjCard(p,k,i)).join('')}</div></div>`:'';
 P.projects=()=>`<section class="sec dkSec pjSec">${pjRow('Лучшие проекты','best')}${pjRow('Будущие проекты','fut')}${pjRow('Реализованные<br>проекты','done')}${pjRow('Проекты<br>с работодателем','emp')}</section>`;
 const pjBlk=a=>a.map(([t,v])=>t==='ul'?`<ul class="pjUl">${v.map(x=>`<li>${lnk(esc(x))}</li>`).join('')}</ul>`:`<p>${lnk(esc(v))}</p>`).join('');
@@ -1543,6 +1543,8 @@ function pjOpen(k,i,b){const p=PJX[k][i];document.querySelectorAll('.tOv,.tSh').
  </aside>`);
  $('.tOv').onclick=tClose;$('.tSh .pjX').onclick=tClose;requestAnimationFrame(()=>{$('.tOv').classList.add('on');$('.tSh').classList.add('on');$('.tSh').focus({preventScroll:true})})}
 document.addEventListener('click',e=>{const c=e.target.closest('.pjC');if(c)pjOpen(c.dataset.k,+c.dataset.i,c)});
+function pjFit(){document.querySelectorAll('.pjC .pjD').forEach(d=>{const c=d.closest('.pjC'),b=d.parentNode,ph=c.querySelector('.pjP');if(!c.offsetParent)return;if(getComputedStyle(c).gridTemplateColumns.trim().split(/\s+/).length<2){d.style.removeProperty('--pjn');return}const g=parseFloat(getComputedStyle(b).rowGap)||0,lh=parseFloat(getComputedStyle(d).lineHeight)||20;let u=0;[...b.children].forEach(x=>{if(x!==d)u+=x.offsetHeight+g});d.style.setProperty('--pjn',Math.max(2,Math.floor((ph.offsetHeight-u)/lh)))})}
+addEventListener('resize',pjFit);document.fonts&&document.fonts.ready.then(pjFit);
 P.docs=()=>`<section class="sec dkSec"><div id="dyw">${docsBody(D.doc_years[0])}</div></section>`;
 
 const TABS=[['overview','Обзор'],['trajectories','Траектории'],['career','Карьера'],['projects','Проекты'],['teachers','Преподаватели'],['people','Отзывы'],['events','События'],['docs','Документы']];
@@ -1558,6 +1560,7 @@ function go(id,scroll){if(!P[id])id='overview';
  history.replaceState(null,'','#'+id)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go,1)}});
 function init(id){
+ if(id==='projects'){pjFit()}
  if(id==='teachers'){drawTeachers()}
  if(id==='people'){TSS.y=$('#tsy button').dataset.y;drawTS();
   const seg=(sel,f)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b);drawTS()});
