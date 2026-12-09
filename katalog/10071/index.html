@@ -1193,20 +1193,21 @@ html[data-head=old] .nhP{display:none}
 .pjSec>.dkRow:first-child{padding-top:0;margin-top:0}
 .pjA{margin-top:var(--spacing-16)}
 .pjList{display:flex;flex-direction:column;gap:var(--spacing-12);min-width:0}
-.pjC{display:grid;grid-template-columns:388px minmax(0,1fr);gap:var(--spacing-20);padding:var(--spacing-20);border-radius:var(--radius-24);background:var(--color-surface-primary);text-align:left;font:inherit;color:inherit;border:0;cursor:pointer;transition:box-shadow .25s}
-.pjC:hover{box-shadow:var(--effect-shadow-hover)}
+.pjC{display:grid;grid-template-columns:388px minmax(0,1fr);gap:var(--spacing-20);padding:var(--spacing-20);border-radius:var(--radius-24);background:var(--color-surface-primary);text-align:left;font:inherit;color:inherit;border:0;cursor:pointer}
+.pjN{transition:color .2s}
+.pjC:hover .pjN{color:var(--color-text-link)}
 .pjC:focus-visible{outline:2px solid var(--color-border-focus,currentColor);outline-offset:2px}
 .pjP{position:relative;aspect-ratio:388/220;border-radius:var(--radius-12);overflow:hidden;background:var(--color-surface-secondary)}
 .pjP img{width:100%;height:100%;object-fit:cover;display:block}
-.pjT{position:absolute;top:var(--spacing-12);left:var(--spacing-12);display:flex;flex-wrap:wrap;gap:2px}
+.pjT{position:absolute;top:var(--spacing-10);left:var(--spacing-10);display:flex;flex-wrap:wrap;gap:2px}
 .pjT span{height:24px;padding:4px var(--spacing-8);border-radius:var(--radius-6);background:var(--color-surface-glass-on-media);-webkit-backdrop-filter:blur(var(--blur-12));backdrop-filter:blur(var(--blur-12));color:var(--color-text-on-media);font:var(--text-caption-s);font-weight:600}
 .pjT.m span{height:32px;padding:6px var(--spacing-12);border-radius:var(--radius-8);font:var(--text-body-s);font-weight:600}
 .pjB{display:flex;flex-direction:column;gap:var(--spacing-16);min-width:0}
-.pjN{font:var(--text-title-m);font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pjN{font:var(--text-title-m);font-weight:600}
 .pjF{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pjL{font:var(--text-body-s);font-weight:500;color:var(--color-text-link)}
 .pjV{font:var(--text-body-s);color:var(--color-text-secondary)}
-.pjD{font:var(--text-body-s);color:var(--color-text-secondary);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pjD{font:var(--text-body-s);color:var(--color-text-secondary)}
 /* шторка */
 .pjSh{padding:0;display:block}
 .pjShP{position:relative;height:180px;overflow:hidden;border-radius:var(--radius-24) var(--radius-24) 0 0}
@@ -1216,22 +1217,25 @@ html[data-head=old] .nhP{display:none}
 .pjX .i{width:20px;height:20px}
 .pjShB{padding:var(--spacing-28);display:flex;flex-direction:column;gap:var(--spacing-20)}
 .pjHd{display:flex;flex-direction:column;gap:6px}
-.pjShN{font:var(--text-title-m);font-weight:600;padding-bottom:var(--spacing-20)}
+.pjShN{font:var(--text-title-m);font-weight:600;padding-bottom:var(--spacing-20);box-shadow:inset 0 -1px 0 var(--color-border-primary)}
 .pjRs{display:flex;flex-direction:column}
-.pjR{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--spacing-16);padding:var(--spacing-8) 0}
+.pjR{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--spacing-16);padding:var(--spacing-8) 0;box-shadow:inset 0 -1px 0 var(--color-border-primary)}
 .pjR .pjF{gap:var(--spacing-4)}
 .pjR .pjL{font-weight:600}
 .pjR .pjV{color:var(--color-text-primary)}
-.pjLogo{height:40px;width:auto;flex:none;display:block}
+.pjLogo{box-sizing:content-box;height:40px;width:auto;max-width:139px;padding:var(--spacing-4) var(--spacing-12);flex:none;display:block;object-fit:contain}
 .pjLogo svg{height:40px;width:auto;display:block;color:var(--color-text-primary)}
+.pjLogo svg path:first-of-type{fill:var(--pr-red-60)}
 .pjS{display:flex;flex-direction:column;gap:var(--spacing-12)}
 .pjS h3{font:var(--text-title-s);font-weight:600}
 .pjS p{font:var(--text-body-s);color:var(--color-text-primary)}
+.pjS p+p{margin-top:var(--spacing-8)}
 .pjUl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--spacing-12)}
 .pjUl li{position:relative;padding-left:26px;font:var(--text-body-s);color:var(--color-text-primary)}
 .pjUl li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--color-accent)}
 .pjS a{color:var(--color-text-link);word-break:break-all}
 .pjBtn{width:100%;height:48px}
+@media (max-width:1023px){.pjRow{grid-template-columns:1fr;gap:var(--spacing-24)}.pjRow>.dkL{position:static}}
 @media (max-width:767px){.pjC{grid-template-columns:1fr;padding:var(--spacing-16)}.pjSh{width:auto;left:12px}}
 </style></head><body>
 <header class="top pad">
@@ -1529,7 +1533,7 @@ const pjRowS=(l,v,logo)=>v?`<div class="pjR"><div class="pjF"><div class="pjL">$
 function pjOpen(k,i,b){const p=PJX[k][i];document.querySelectorAll('.tOv,.tSh').forEach(x=>x.remove());tClose.b=b;
  const best=k==='best',v=n=>pjV(p,n);
  const urfu=(document.querySelector('svg.logo')||{}).outerHTML||'';
- const rows=best?pjRowS('Заказчик',v('Заказчик')[0])+(p.ex?pjRowS('Экспертиза',p.ex[0],`<img class="pjLogo" src="${p.ex[1]}" alt="">`):'')+pjRowS('Куратор',v('Куратор проекта')[0],p.ex&&urfu?`<span class="pjLogo">${urfu}</span>`:''):'';
+ const rows=best?pjRowS('Заказчик',v('Заказчик')[0])+(p.ex?pjRowS('Экспертиза',p.ex[0],`<img class="pjLogo" src="${p.ex[1]}" alt="">`):'')+pjRowS('Куратор',v('Куратор проекта')[0],p.ex&&urfu?`<div class="pjLogo">${urfu.replace('class="logo"','class="pjUrfu"')}</div>`:''):'';
  const sec=(h,a)=>a&&a.length?`<div class="pjS">${h?`<h3>${h}</h3>`:''}${pjBlk(a)}</div>`:'';
  document.body.insertAdjacentHTML('beforeend',`<div class="dkOv tOv"></div><aside class="dkSheet tSh pjSh" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="pjShN">
  <div class="pjShP"><img src="${p.img}" alt="">${pjTags(p.tags||[],1)}<button class="pjX" aria-label="Закрыть"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
