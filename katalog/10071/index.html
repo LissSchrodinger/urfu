@@ -1315,6 +1315,8 @@ html:has(.dkSheet.on){overflow:hidden;padding-right:var(--sbw,0px)}
 
 /* «Читать полностью» — вид TextLink с шевроном: без полей и плашки, наведение цветом; зона нажатия расширена невидимым полем (11.12) */
 .opMore{margin:var(--spacing-16) 0 0;height:auto;padding:0;border-radius:var(--radius-2);font:var(--text-body-s);font-weight:600;color:var(--color-text-link);gap:var(--spacing-4);position:relative;transition:color .2s}.opMore::before{content:"";position:absolute;inset:-12px -8px}.opMore:hover{background:none;color:var(--color-track-accent-hover)}.opT>:last-child,.opT>:last-child>li:last-child{margin-bottom:0}.opT.anim{overflow:hidden;transition:max-height .45s cubic-bezier(.65,0,.35,1)}
+/* Шторка преподавателя: от шапки до первого раздела 40, как между разделами (11.12; было 36) */
+.tShH+.tS{margin-top:var(--spacing-40)}
 
 /* Списки по компоненту ДС Marker / ListItem (11.12): маркер в боксе по высоте строки (24 для 16/24, 20 для 14/20), до текста 6;
    форма по треку — круг, ромб, звезда; номер без точки, по правому краю бокса, цифры табличные */
@@ -1485,7 +1487,7 @@ P.overview=()=>{const ct=[H.tel?`<a href="${telHref(H.tel)}"><svg class="i s" vi
 </ul></div><button type="button" class="opMore" aria-expanded="false"><span>Читать полностью</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></section>`+OV2()};
 
 P.trajectories=()=>{const Y=[0,1,2,3];
- const disc=d=>`<div class="dis" data-k="${d[2]}" data-e="${d[3]}" style="--c:var(--color-track-${d[2]})"><i class="k"></i><span>${d[0]}${d[4]?` <span class="o">· по выбору</span>`:''}</span><span class="e ${d[3]?'on':''}" ${d[3]?'data-tip="Читается на английском"':''}>EN</span><span class="z">${d[1]??'—'}</span></div>`;
+ const disc=d=>`<div class="dis" data-k="${d[2]}" data-e="${d[3]}" style="--c:var(--color-track-${d[2]})"><i class="k"></i><span>${d[0]}${d[4]?`<span class="o">, по выбору</span>`:''}</span><span class="e ${d[3]?'on':''}" ${d[3]?'data-tip="Читается на английском"':''}>EN</span><span class="z">${d[1]??'—'}</span></div>`;
  const sem=i=>`<div class="sem"><div class="hd"><b>${i+1} семестр</b><span class="cap">${D.plan[i][0]} з.е.</span></div>${D.plan[i][1].map(disc).join('')}<div class="pe">+ Физическая культура</div></div>`;
  return `
 <section class="sec">${SH('Учебный план 2024+','Дисциплины по семестрам, в з.е.',T('docs','УП в документах'))}
@@ -1536,7 +1538,7 @@ function awTab(L){const R=L.map(a=>{a=a.replace(/ /g,' ');const y=(a.match(/в 
 function tOpen(i,b){const t=D.teachers[i],p=(window.PH||{})[t.name];document.querySelectorAll('.tOv,.tSh').forEach(x=>x.remove());tClose.b=b;
  const L=(h,body)=>body?`<div class="tS"><div class="tSl">${h}</div>${body}</div>`:'';
  document.body.insertAdjacentHTML('beforeend',`<div class="dkOv tOv"></div><aside class="dkSheet tSh" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="tShN">
- <div class="tShH"><div class="tShP">${p?`<img src="${p}" alt="">`:`<span>${ini(t.name)}</span>`}</div><div class="tShT"><div class="tShN" id="tShN">${esc(t.name)}</div>${t.st?`<div class="tM">${esc(t.st)}</div>`:''}${t.jobs.length?`<div class="tShJ">${t.jobs.map(j=>esc(cap(j))).join(' · ')}</div>`:''}
+ <div class="tShH"><div class="tShP">${p?`<img src="${p}" alt="">`:`<span>${ini(t.name)}</span>`}</div><div class="tShT"><div class="tShN" id="tShN">${esc(t.name)}</div>${t.st?`<div class="tM">${esc(t.st)}</div>`:''}${t.jobs.length?`<div class="tShJ">${esc(cap(t.jobs.map(j=>j.charAt(0).toLowerCase()+j.slice(1)).join(', ')))}</div>`:''}
  <a class="tShA" href="${t.url}" target="_blank" rel="noopener">Личная страница<svg class="i s" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
  <button class="dkX" aria-label="Закрыть"><svg class="i" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
  ${L(`Дисциплины`,t.disc.length?`<ul class="tDs">${t.disc.map(j=>`<li>${esc(cap(j))}</li>`).join('')}</ul>`:'')}
