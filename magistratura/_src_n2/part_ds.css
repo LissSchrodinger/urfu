@@ -202,3 +202,34 @@ main.n2 .fi .fq{padding:6px 0 0!important}
 .pki:hover{background:rgb(255 255 255/.22)!important}
 .pki:active{background:rgb(255 255 255/.3)!important}
 @media (max-width:767px){.pkb{box-shadow:none!important}}
+/* 10.12 вечер, сверка FAQ с Figma: открытый пункт. Вопрос → ответ 8, ответ без отступов между строками, справа 64 (кнопка 40 + 24), низ 24 */
+main.n2 .fi.op button{padding-bottom:0!important}
+main.n2 .fi.op .fq{padding-bottom:8px!important}
+main.n2 .fi.op{padding-bottom:24px!important}
+main.n2 .fi .ans>div{padding-right:64px}
+main.n2 .fi .ans p{margin:0!important;max-width:none}
+main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>:first-child{margin-top:0!important;margin-bottom:0!important}
+/* 1440: колонка заголовка 540, как в макете */
+@media (min-width:1280px){main.n2 .fqg{grid-template-columns:540px minmax(0,1fr)}}
+/* 10.12 вечер: запас под хвост «у» у градиентной строки не двигает раскладку (было +2–3 px на 768 и 375) */
+.zh .slz span+span{margin-bottom:-.08em}
+/* 10.12 вечер, 768 и 375: у первой строки сравнения нет своей линии (её закрывает линия шапки), как в Figma — значения и примечание на 1 px выше */
+@media (max-width:1023px){#compare .cg dl>div:first-child>dt{border-top-width:0}}
+/* 10.12 вечер, 768–1023: строка «191 программа» высотой 28 без отступа сверху, как в Figma (было 38 → карточки на 10 px ниже) */
+@media (min-width:768px) and (max-width:1023px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}}
+/* 10.12 вечер, «Как поступить» до 1023: цифра на 1 px ниже (верх цифры = 16 на 768, 8 на 375, как в Figma); 768–1023: сроки → ссылки 24, как в Figma */
+@media (max-width:1023px){.zh2 .sp4 .k{margin-top:-8px!important}}
+@media (min-width:768px) and (max-width:1023px){.zh2 .sp4 dl{margin-bottom:24px!important}}
+/* 10.12 вечер, шапка сравнения от 768: косая как в Figma — рамка 12×24, внутри планка 5×20 с поворотом 18° от (4,2), без скругления; до заголовка 8 */
+@media (min-width:768px){
+.zc .cg h3 .sl{width:12px!important;height:24px!important;margin:0!important;transform:none!important;background:none!important;border-radius:0!important;position:relative;flex:none;align-self:flex-start}
+.zc .cg h3 .sl::before{content:"";position:absolute;left:4px;top:2px;width:5px;height:20px;background:var(--co);transform:rotate(18deg);transform-origin:0 0}
+}
+/* 768–1023: финальный блок, сверху 120 */
+@media (min-width:768px) and (max-width:1023px){#apply.fin{padding-top:120px!important}}
+/* 10.12 вечер: «1–10 из 191» обычными цифрами, как в Figma (моноширинные давали +7 px) */
+.more .pgc{font-variant-numeric:normal}
+/* 1440: два отзыва справа делят высоту колонки поровну, как в Figma */
+@media (min-width:1280px){#reviews .rside{display:flex;flex-direction:column}#reviews .rside .rs{flex:1 1 0}}
+/* 10.12 вечер, решение Василисы: вопрос → ответ 16 (решение 20.11), Figma правится под код */
+main.n2 .fi.op .fq{padding-bottom:16px!important}
