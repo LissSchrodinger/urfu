@@ -238,3 +238,9 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 /* 10.12 ночь: звезда у «магистратуры» как Decor/spark в Figma — 36 на 1440 (от 1024 тянется с кеглем), 24 на 768–1023; положение по макету */
 .hM .spark{width:.375em!important;height:.375em!important;top:-.665em!important}
 @media (max-width:1023px){.hM .spark{width:24px!important;height:24px!important;top:-.695em!important;margin-left:.292em!important}}
+
+/* «Сбросить всё» в «Ничего не нашлось» — TextLink без стрелки, как в ДС (11.12): без плашки и отступов, наведение цветом */
+#ls .e10 .ebt{height:auto;padding:0;border-radius:6px;transition:color .2s}
+:root{--color-text-accent-hover:var(--p-violet-90)} /* = track/diploma-link-hover ДС */
+#ls .e10 .ebt:hover{background:none;color:var(--color-text-accent-hover)}
+#ls .e10 .ebt:focus-visible{outline-offset:4px}
