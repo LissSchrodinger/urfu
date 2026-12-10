@@ -110,3 +110,95 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 @media (max-width:767px){.lcnt{flex-direction:column;gap:8px;padding-top:0}.pl .lbar{gap:16px}}
 @media (min-width:768px){.pl .lbar{margin-bottom:12px}}  /* строка числа ближе к таблице (12), чем к фильтрам (24) */
 .ddc{margin-right:auto}  /* в кнопке на всю ширину (шторка) счётчик — сразу за названием, шеврон справа */
+
+/* ===== 10.12 сверка с Figma, п. 4: пустой результат — иконка, заголовок, текст, кнопка «Сбросить всё» ===== */
+#ls .empty.e10{display:flex;flex-direction:column;align-items:center;gap:16px;padding:64px 0;background:none!important;border-radius:0;text-align:center;color:var(--color-text-primary)}
+#ls .e10 .eic{color:var(--color-text-hint);display:block}
+#ls .e10 .et{display:flex;flex-direction:column;gap:4px}
+#ls .e10 .et b{font:500 24px/32px Golos,sans-serif;color:var(--color-text-primary)}
+#ls .e10 .et span{font:400 16px/24px Golos,sans-serif;color:var(--color-text-secondary)}
+#ls .e10 .ebt{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 12px;border-radius:12px;font:600 14px/20px Golos,sans-serif;color:var(--color-text-accent);display:inline-flex;align-items:center;transition:background .2s}
+#ls .e10 .ebt:hover{background:var(--color-surface-hover)}
+#ls .e10 .ebt:active{background:var(--color-surface-sunken)}
+#ls .e10 .ebt:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+#ls .empty.e10{min-height:328px;justify-content:center;box-sizing:border-box}
+@media (max-width:767px){#ls .empty.e10{min-height:448px}}
+/* ===== 10.12 сверка с Figma, п. 6: названия колонок сравнения — Golos SemiBold 24/32 (title/l/semibold), не Bounded ===== */
+@media (min-width:1024px){.zc .cg h3{font:600 24px/32px Golos,sans-serif;letter-spacing:0}}
+/* ===== 10.12 сверка с Figma, п. 8, 56: кадр «новые знания» — подпись Golos Medium (title/xl/medium, ≤1023 title/m/medium), заголовок → подпись 32 / 24, низ блока 72 на ≤1023 ===== */
+.kt p{font:500 28px/36px Golos,sans-serif;margin-top:32px}
+@media (max-width:1023px){.kt{bottom:70px}.kt p{font:500 20px/28px Golos,sans-serif!important;margin-top:24px!important}}
+/* ===== 10.12 сверка с Figma, п. 10, 51–54: первый экран — display/l 96/88, s 56/60, xs 40/48; позиции как в Figma (1440: 176 / 416 / 696, кнопки и даты по верху) ===== */
+@media (min-width:1024px){
+.hM .h1{font-size:calc(var(--u)*96);line-height:calc(var(--u)*88)}
+.hM .t1{top:calc(var(--u)*176)}
+.hM .t2{top:calc(var(--u)*416)}
+.hM .bar{top:calc(var(--u)*696)!important;align-items:flex-start;padding-top:0}.hM .bar .dates{margin-top:0}
+}
+@media (max-width:1023px){.hM .h1{line-height:60px}.hM .t2{margin-top:24px}.hM .bar{margin-top:40px}}
+@media (max-width:767px){.hM .h1{line-height:48px}.hM .t2{margin-top:16px}.hM .bar{margin-top:32px}}
+/* ===== 10.12 сверка с Figma, п. 11–13: трекинг по стилям ДС (display/m −3 %, остальные 0); слоган сравнения на 768 — title/xl/medium 28/36 ===== */
+.st{letter-spacing:0!important}
+@media (min-width:1280px){.st{letter-spacing:-.03em!important}}
+.kt .h1,main.n2 .fin .h1,.fin .h1{letter-spacing:0!important}
+@media (min-width:768px) and (max-width:1023px){#compare .zh .slz{font-size:28px!important;line-height:36px!important}}
+/* ===== 10.12 сверка с Figma, п. 14, 63: отзывы — полный текст 18/24 text/secondary (ширина 760); цитата → «Читать полностью» 24; подпись автора строками 20; аватар по верху имени ===== */
+main.n2 .zr .rmain .full{font:400 18px/24px Golos,sans-serif;color:var(--color-text-secondary)}
+main.n2 .zr .rmain>button{margin-top:24px}
+main.n2 .zr .who span{display:block;line-height:20px}
+main.n2 .zr .rmain .who{align-items:flex-start}
+main.n2 .zr .rmain>button{display:block}
+@media (max-width:767px){main.n2 .zr .rmain{padding-bottom:40px!important}}
+/* ===== 10.12 сверка с Figma, п. 15, 26, 27: Checkbox ДС 20×20 (рамка 2 border/secondary, наведение — track/accent, выбранный — заливка track/accent, галочка белая 16), выбранный пункт списка — Medium, стрелка фильтра 20 ===== */
+.pl .chk i,.fsh-b .chk i,.ddp .cbx{flex:none;box-sizing:border-box;width:20px!important;height:20px!important;border:0!important;border-radius:6px!important;background:var(--color-surface-primary)!important;box-shadow:inset 0 0 0 2px var(--color-border-field-hover)!important;display:grid;place-items:center}
+.pl .chk:hover i,.fsh-b .chk:hover i,.ddp button:hover .cbx{box-shadow:inset 0 0 0 2px var(--color-text-accent)!important}
+.pl .chk.on i,.fsh-b .chk.on i,.ddp button[aria-selected=true] .cbx{background:var(--color-text-accent)!important;box-shadow:none!important}
+.pl .chk i svg,.fsh-b .chk i svg,.ddp .cbx svg{width:16px;height:16px;stroke:#fff!important;stroke-width:1.125;opacity:0}
+.pl .chk.on i svg,.fsh-b .chk.on i svg,.ddp button[aria-selected=true] .cbx svg{opacity:1}
+.ddp button[aria-selected=true]{font-weight:500!important}
+/* 10.12 сверка: линия над отзывами 2 px везде, нижняя — только на телефоне */
+@media (min-width:768px){#reviews .rvg{border-bottom:0!important}}
+/* ===== 10.12 сверка с Figma, п. 16, 17, 21, 28, 67: ярлык уровня — текст цветом уровня, поля 8 (LevelTag); «—» нет мест — text/tertiary, обычный; фильтры и поиск 48 и на планшете ===== */
+.k25l{padding:0 8px!important}
+.k25l.lvm{color:var(--color-level-master-text)!important}
+.k25l.lvs{color:var(--color-level-spvo-text)!important}
+.z0{font-weight:400!important;color:var(--color-text-tertiary)!important}
+@media (max-width:1023px){.pl .ddb,.pl .chk,.pl .srch input,.pl .fbn{height:48px!important}}
+/* ===== 10.12 сверка с Figma, п. 19, 20, 22, 30: подписи сравнения, шапка таблицы и код — text/secondary; институт в строках, плитке и карточках — text/primary; колонка «Уровень» от края колонки ===== */
+.zc .cg dt,.zc .cft{color:var(--color-text-secondary)!important}
+.pl .t51 th,.pl .cd64{color:var(--color-text-secondary)!important}
+.pl .fx dd.fi{color:var(--color-text-primary)!important}
+.pl .t51 td.t51l,.pl .t51 th:nth-child(2){padding-left:0!important}
+/* ===== 10.12 сверка с Figma, п. 23, 25: «Показать N программ» в шторке — Button track (коралл, текст violet/100, SemiBold); рамка поля с ошибкой — border/danger ===== */
+:root{--p-red-60:#E50046;--color-border-danger:var(--p-red-60)}
+.fsh-go{background:var(--color-fill-cta)!important;color:var(--color-text-primary)!important;font:600 14px/20px Golos,sans-serif!important}
+.fsh-go:hover{background:var(--color-fill-cta-hover)!important}
+.fsh-go:active{background:var(--color-fill-cta-pressed)!important}
+.cbox .cfl.bad :is(input,textarea),.cbox .cfl.bad :is(input,textarea):hover{box-shadow:inset 0 0 0 1px var(--color-border-danger)!important}
+/* ===== 10.12 сверка с Figma, п. 41, 49, 58, 59: поля консультации через 12; рамка «Получить консультацию» при наведении не меняется (border/on-contrast 55 %); строка «N программ» на телефоне 28; список → страницы 24 ===== */
+.cbox .cfl{margin-bottom:12px!important}
+.top .hM .btn.o,.top .hM .btn.o:hover,main.n2 .fin .btn.o,main.n2 .fin .btn.o:hover{border-color:var(--color-border-on-media)!important}
+@media (max-width:767px){.lcnt .cnt{height:28px}}
+#more{margin-top:24px!important}
+/* ===== 10.12 сверка с Figma, п. 35: закрытый вопрос FAQ — поля 24 / 24 (было 19 / 3 + 21); у открытого низ прежний ===== */
+main.n2 .fi button{padding:24px 0!important}
+main.n2 .fi{padding-bottom:0!important}
+main.n2 .fi.op button{padding-bottom:3px!important}
+main.n2 .fi.op{padding-bottom:21px!important}
+main.n2 .fi .fq{padding:6px 0 0!important}
+/* ===== 10.12 сверка с Figma, п. 38–39: кнопка меню — IconButton l 48 по правому полю, Icon/menu с линиями 16 ===== */
+.ahb{width:48px!important;height:48px!important;margin-right:0!important}
+.ahb i,.ahb i::before,.ahb i::after{width:16px!important}
+/* ===== 10.12 сверка с Figma, п. 40, 45/69, 60–62, 64: меню шапки через 28; затемнение под окнами — overlay/primary + размытие 12, без приглушения; сроки шагов через 12 (без хвоста у скрытого срока), до ссылок не меньше 40 (телефон 28); соцсети подвала через 20 ===== */
+.anv{gap:28px!important}
+#pk,.pk,.cons{backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.zh2 .sp4 dd{margin-bottom:0!important}
+.zh2 .sp4 dt~dt{margin-top:12px}
+.zh2 .sp4 dl{margin-bottom:40px!important}
+@media (max-width:767px){.zh2 .sp4 dl{margin-bottom:28px!important}}
+.so{gap:20px!important}
+/* ===== 10.12 сверка с Figma, п. 44, 48: окно подбора — тень l из ДС без белой обводки; «назад» и «закрыть» — IconButton ghost inverse: наведение 22 %, нажатие 30 % ===== */
+.pkb{box-shadow:0 28px 70px -12px rgb(20 20 22/.3),0 6px 18px -6px rgb(20 20 22/.12)!important}
+.pki:hover{background:rgb(255 255 255/.22)!important}
+.pki:active{background:rgb(255 255 255/.3)!important}
+@media (max-width:767px){.pkb{box-shadow:none!important}}

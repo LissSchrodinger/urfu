@@ -1,7 +1,7 @@
 /* v11: свои выпадающие списки с чекбоксами (множественный выбор) поверх select.
    Первый option — подпись «Все …». Выбранные значения — Set в sel._v; при изменении — событие change у select. */
-(()=>{const CH='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>';
-const OK='<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5"/></svg>';
+(()=>{const CH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const OK='<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 4.5 8.5 2 6"/></svg>';
 const all=[];let open=null;
 function close(){if(!open)return;open.w.classList.remove('on');open.b.setAttribute('aria-expanded','false');open=null}
 document.querySelectorAll('.sel select').forEach(sel=>{const w=sel.parentNode;w.classList.add('dd');sel._v=new Set();

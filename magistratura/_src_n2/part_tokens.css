@@ -57,7 +57,7 @@
   --color-text-on-media-tertiary:var(--p-white-a60);
   /* линии */
   --color-border-primary:var(--p-lilac-30);
-  --color-border-hover:var(--p-lilac-35);         /* наведение на фильтр (решение 16.11) */
+  --color-border-hover:var(--p-violet-40-ds);     /* наведение на фильтр = border/secondary ДС (10.12, сверка п. 50; было lilac-35, решение 16.11) */
   --color-border-control:var(--p-lilac-40);       /* рамка чекбокса, поля — 3 : 1 */
   --color-border-on-contrast:var(--p-white-a14);
   --color-border-on-contrast-subtle:rgb(255 255 255/.12); /* 02.12 ДС: линия над контактами подвала */
