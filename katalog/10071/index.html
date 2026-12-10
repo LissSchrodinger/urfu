@@ -262,10 +262,10 @@
   --color-text-link:var(--p-apricot-70);                         /* ссылки и акценты текста — цвет уровня */
   --p-apricot-50-a20:rgb(255 154 60/.20);
   --color-step-1:var(--color-surface-primary); --color-step-2:var(--p-apricot-50-a10); --color-step-3:var(--p-apricot-50-a20); --color-step-4:var(--p-apricot-50-a30);
-  --effect-shadow-sticky-soft:0 12px 24px -20px var(--p-navy-a30);   /* слабее sticky (ревью 20.11) */
+  --effect-shadow-sticky-soft:0 12px 24px -20px var(--p-navy-a30);--effect-shadow-sticky-up-soft:0 -12px 24px -20px var(--p-navy-a30);   /* слабее sticky (ревью 20.11) */
 }
-:root[data-theme=dark]{--color-text-link:var(--p-apricot-50);--effect-shadow-sticky-soft:0 12px 24px -20px var(--p-black-a70)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-text-link:var(--p-apricot-50);--effect-shadow-sticky-soft:0 12px 24px -20px var(--p-black-a70)}}
+:root[data-theme=dark]{--color-text-link:var(--p-apricot-50);--effect-shadow-sticky-soft:0 12px 24px -20px var(--p-black-a70);--effect-shadow-sticky-up-soft:0 -12px 24px -20px var(--p-black-a70)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-text-link:var(--p-apricot-50);--effect-shadow-sticky-soft:0 12px 24px -20px var(--p-black-a70);--effect-shadow-sticky-up-soft:0 -12px 24px -20px var(--p-black-a70)}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--color-bg-primary);color:var(--color-text-primary);font:var(--text-body-s);font-weight:500;-webkit-font-smoothing:antialiased}
@@ -1271,7 +1271,7 @@ html[data-head=old] .nhP{display:none}
 /* 10.12 ночь, «Проекты» по созвону с Ксенией */
 /* кнопка шторки лучшего проекта закреплена снизу; тень sticky-up — только когда текст уходит под неё */
 .pjFt{position:sticky;bottom:0;padding:var(--spacing-20) var(--spacing-28) var(--spacing-28);background:var(--color-surface-primary);border-radius:0 0 var(--radius-24) var(--radius-24);transition:box-shadow .2s}
-.pjFt.sh{box-shadow:var(--effect-shadow-sticky-up)}
+.pjFt.sh{box-shadow:var(--effect-shadow-sticky-up-soft)}
 .pjShB:has(+.pjFt){padding-bottom:0}
 /* ссылка в тексте проекта — как в тексте редактора: пунктир, при наведении сплошная */
 .pjS a{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -1610,7 +1610,7 @@ function pjOpen(k,i,b){const p=PJX[k][i];document.querySelectorAll('.tOv,.tSh').
  ${best?sec('Цель',v('Цель'))+sec('Результат',v('Результат')):sec('',p.b)+(p.p&&k!=='emp'?`<div class="pjRs">${pjRowS('Партнёры',p.p)}</div>`:'')}</div>
  ${best?`<div class="pjFt"><a class="btn p pjBtn" href="${p.u||SRC+'projects/'}" target="_blank" rel="noopener">Перейти к полному описанию проекта</a></div>`:''}
  </aside>`);
- {const sh=$('.tSh'),ft=sh.querySelector('.pjFt');if(ft){const u=()=>ft.classList.toggle('sh',sh.scrollTop+sh.clientHeight<sh.scrollHeight-1);sh.addEventListener('scroll',u,{passive:true});requestAnimationFrame(u)}}
+ {const sh=$('.tSh'),ft=sh.querySelector('.pjFt');if(ft){const u=()=>ft.classList.toggle('sh',sh.scrollTop+sh.clientHeight<sh.scrollHeight-1);sh.addEventListener('scroll',u,{passive:true});addEventListener('resize',u,{passive:true});requestAnimationFrame(u)}}
  $('.tOv').onclick=tClose;$('.tSh .pjX').onclick=tClose;requestAnimationFrame(()=>{$('.tOv').classList.add('on');$('.tSh').classList.add('on');$('.tSh').focus({preventScroll:true})})}
 document.addEventListener('click',e=>{const c=e.target.closest('.pjC');if(c)pjOpen(c.dataset.k,+c.dataset.i,c)});
 function pjFit(){document.querySelectorAll('.pjC .pjD').forEach(d=>{const c=d.closest('.pjC'),b=d.parentNode,ph=c.querySelector('.pjP');if(!c.offsetParent)return;if(getComputedStyle(c).gridTemplateColumns.trim().split(/\s+/).length<2){d.style.removeProperty('--pjn');return}const g=parseFloat(getComputedStyle(b).rowGap)||0,lh=parseFloat(getComputedStyle(d).lineHeight)||20;let u=0;[...b.children].forEach(x=>{if(x!==d)u+=x.offsetHeight+g});d.style.setProperty('--pjn',Math.max(2,Math.floor((ph.offsetHeight-u)/lh)))})}
