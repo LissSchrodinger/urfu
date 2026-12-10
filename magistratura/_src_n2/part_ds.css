@@ -1,12 +1,10 @@
 /* 02.12 — решения дизайн-системы (Figma «Дизайн-система УрФУ», DIZ-67): код догоняет макет.
    Подключается последним (build.py). Значения — роли ДС режима Landing. */
 :root{
-  --p-gray-10:#F5F5F7; --p-gray-20:#E3E3E7; --p-peach-cta-hover:#EB7A51; --p-peach-cta-pressed:#CA6540;
+  --p-gray-10:#F5F5F7; --p-gray-20:#E3E3E7; --p-peach-cta-hover:#EB7A51;
   --p-violet-30:#D3CDFA; --p-violet-40-ds:#B7AEE9; --p-red-80:#B8003A;
   --color-fill-cta-on-media-hover:var(--p-gray-10);   /* белая кнопка: наведение — ступень краски */
-  --color-fill-cta-on-media-pressed:var(--p-gray-20);
   --color-fill-cta-hover:var(--p-peach-cta-hover);     /* коралл: наведение и нажатие темнее, а не светлее */
-  --color-fill-cta-pressed:var(--p-peach-cta-pressed);
   --color-border-field:var(--p-violet-30);             /* рамка поля (border/primary) */
   --color-border-field-hover:var(--p-violet-40-ds);    /* наведение (border/secondary) */
   --color-text-danger:var(--p-red-80);
@@ -14,8 +12,6 @@
 
 /* Кнопки первого экрана и финала — Button large: 56, 18/24, поля 24 */
 .top .acts .btn,main.n2 .fin .acts .btn{height:56px;padding:0 24px;font:600 18px/24px Golos,sans-serif}
-.top .acts .btn.c:active,main.n2 .fin .acts .btn.c:active{background:var(--color-fill-cta-on-media-pressed)}
-.btn.c:active{background:var(--color-fill-cta-pressed)}
 
 /* 1440: финал 96/88 */
 @media (min-width:1280px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
@@ -119,7 +115,6 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 #ls .e10 .et span{font:400 16px/24px Golos,sans-serif;color:var(--color-text-secondary)}
 #ls .e10 .ebt{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 12px;border-radius:12px;font:600 14px/20px Golos,sans-serif;color:var(--color-text-accent);display:inline-flex;align-items:center;transition:background .2s}
 #ls .e10 .ebt:hover{background:var(--color-surface-hover)}
-#ls .e10 .ebt:active{background:var(--color-surface-sunken)}
 #ls .e10 .ebt:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
 #ls .empty.e10{min-height:328px;justify-content:center;box-sizing:border-box}
 @media (max-width:767px){#ls .empty.e10{min-height:448px}}
@@ -173,7 +168,6 @@ main.n2 .zr .rmain>button{display:block}
 :root{--p-red-60:#E50046;--color-border-danger:var(--p-red-60)}
 .fsh-go{background:var(--color-fill-cta)!important;color:var(--color-text-primary)!important;font:600 14px/20px Golos,sans-serif!important}
 .fsh-go:hover{background:var(--color-fill-cta-hover)!important}
-.fsh-go:active{background:var(--color-fill-cta-pressed)!important}
 .cbox .cfl.bad :is(input,textarea),.cbox .cfl.bad :is(input,textarea):hover{box-shadow:inset 0 0 0 1px var(--color-border-danger)!important}
 /* ===== 10.12 сверка с Figma, п. 41, 49, 58, 59: поля консультации через 12; рамка «Получить консультацию» при наведении не меняется (border/on-contrast 55 %); строка «N программ» на телефоне 28; список → страницы 24 ===== */
 .cbox .cfl{margin-bottom:12px!important}
