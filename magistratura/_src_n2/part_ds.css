@@ -241,3 +241,6 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 .fsh-x{padding:0!important}
 /* 10.12 ночь: ячейка названия в таблице — без правого поля, как ProgramRow в Figma (name 732 до колонки «Уровень»); код не переносится раньше макета */
 .t51 td:first-child,.t51 th:first-child{padding-right:0!important}
+/* 10.12 ночь: звезда у «магистратуры» как Decor/spark в Figma — 36 на 1440 (от 1024 тянется с кеглем), 24 на 768–1023; положение по макету */
+.hM .spark{width:.375em!important;height:.375em!important;top:-.665em!important}
+@media (max-width:1023px){.hM .spark{width:24px!important;height:24px!important;top:-.695em!important;margin-left:.292em!important}}
