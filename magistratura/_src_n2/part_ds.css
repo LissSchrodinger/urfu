@@ -233,3 +233,11 @@ main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>
 @media (min-width:1280px){#reviews .rside{display:flex;flex-direction:column}#reviews .rside .rs{flex:1 1 0}}
 /* 10.12 вечер, решение Василисы: вопрос → ответ 16 (решение 20.11), Figma правится под код */
 main.n2 .fi.op .fq{padding-bottom:16px!important}
+/* 10.12 ночь: зазор 28 — только у пунктов в строке (от 1024); в меню телефона и планшета пункты вплотную, шаг 56, как в Figma */
+@media (max-width:1023px){.anv{gap:0!important}}
+/* 10.12 ночь, шторка фильтров как в Figma: крестик — IconButton ghost s 32 (r8, text/secondary), шапка 64; галочка → подпись 10 (FilterCheck) */
+.fsh-x{width:32px!important;height:32px!important;margin-right:0!important;border-radius:8px!important;color:var(--color-text-secondary)!important}
+.fsh-b .chk,.pl .chk{gap:10px!important}
+.fsh-x{padding:0!important}
+/* 10.12 ночь: ячейка названия в таблице — без правого поля, как ProgramRow в Figma (name 732 до колонки «Уровень»); код не переносится раньше макета */
+.t51 td:first-child,.t51 th:first-child{padding-right:0!important}
