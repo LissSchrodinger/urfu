@@ -1660,10 +1660,10 @@ main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>
 /* 10.12 вечер, «Как поступить» до 1023: цифра на 1 px ниже (верх цифры = 16 на 768, 8 на 375, как в Figma); 768–1023: сроки → ссылки 24, как в Figma */
 @media (max-width:1023px){.zh2 .sp4 .k{margin-top:-8px!important}}
 @media (min-width:768px) and (max-width:1023px){.zh2 .sp4 dl{margin-bottom:24px!important}}
-/* 10.12 вечер, шапка сравнения от 768: косая как в Figma — рамка 12×24, внутри планка 5×20 с поворотом 18° от (4,2), без скругления; до заголовка 8 */
+/* 10.12, шапка сравнения от 768: косая как в Figma — рамка 12×24, внутри по центру планка 5×20 с поворотом 18°, без скругления; до заголовка 8 */
 @media (min-width:768px){
-.zc .cg h3 .sl{width:12px!important;height:24px!important;margin:0!important;transform:none!important;background:none!important;border-radius:0!important;position:relative;flex:none;align-self:flex-start}
-.zc .cg h3 .sl::before{content:"";position:absolute;left:4px;top:2px;width:5px;height:20px;background:var(--co);transform:rotate(18deg);transform-origin:0 0}
+.zc .cg h3 .sl{width:12px!important;height:24px!important;margin:0!important;transform:none!important;background:none!important;border-radius:0!important;position:relative;flex:none;align-self:center}
+.zc .cg h3 .sl::before{content:"";position:absolute;left:3.5px;top:2px;width:5px;height:20px;background:var(--co);transform:rotate(18deg);transform-origin:50% 50%}   /* планка по центру рамки 12×24, рамка — по центру строки заголовка */
 }
 /* 768–1023: финальный блок, сверху 120 */
 @media (min-width:768px) and (max-width:1023px){#apply.fin{padding-top:120px!important}}
