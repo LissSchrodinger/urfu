@@ -210,7 +210,7 @@ main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>
 /* 10.12 вечер, 768 и 375: у первой строки сравнения нет своей линии (её закрывает линия шапки), как в Figma — значения и примечание на 1 px выше */
 @media (max-width:1023px){#compare .cg dl>div:first-child>dt{border-top-width:0}}
 /* 10.12 вечер, 768–1023: строка «191 программа» высотой 28 без отступа сверху, как в Figma (было 38 → карточки на 10 px ниже) */
-@media (min-width:768px) and (max-width:1023px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}}
+@media (min-width:768px) and (max-width:1279px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}} /* 11.12: и на 1024–1279 */
 /* 10.12 вечер, «Как поступить» до 1023: цифра на 1 px ниже (верх цифры = 16 на 768, 8 на 375, как в Figma); 768–1023: сроки → ссылки 24, как в Figma */
 @media (max-width:1023px){.zh2 .sp4 .k{margin-top:-8px!important}}
 @media (min-width:768px) and (max-width:1023px){.zh2 .sp4 dl{margin-bottom:24px!important}}
@@ -224,7 +224,7 @@ main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>
 /* 10.12 вечер: «1–10 из 191» обычными цифрами, как в Figma (моноширинные давали +7 px) */
 .more .pgc{font-variant-numeric:normal}
 /* 1440: два отзыва справа делят высоту колонки поровну, как в Figma */
-@media (min-width:1280px){#reviews .rside{display:flex;flex-direction:column}#reviews .rside .rs{flex:1 1 0}}
+@media (min-width:1024px){#reviews .rside{display:flex;flex-direction:column}#reviews .rside .rs{flex:1 1 0}}
 /* 10.12 вечер, решение Василисы: вопрос → ответ 16 (решение 20.11), Figma правится под код */
 main.n2 .fi.op .fq{padding-bottom:16px!important}
 /* 10.12 ночь: зазор 28 — только у пунктов в строке (от 1024); в меню телефона и планшета пункты вплотную, шаг 56, как в Figma */
