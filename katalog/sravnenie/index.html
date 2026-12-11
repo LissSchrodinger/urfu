@@ -370,6 +370,15 @@ h1{font:500 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
 .slot:hover{background:var(--color-surface-tertiary)}
 /* Т-2: лимит 5 программ — «+» неактивен, причина в подсказке (12.12) */
 .slw{position:relative;align-self:start}
+.pc small.in{color:var(--color-text-secondary);margin-top:calc(-1*var(--spacing-4))}
+.lv.phd{background:var(--color-level-phd-bg);color:var(--color-level-phd-text)}
+/* Т-3, Т-4: испытания документом, стоимость ссылкой (12.12) */
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:var(--spacing-12)}
+.docs a{display:flex;gap:var(--spacing-8);color:var(--color-text-primary);max-width:280px}
+.docs a svg{flex:none;margin-top:4px;color:var(--color-text-secondary)}
+.docs a:hover span{text-decoration:underline;text-underline-offset:4px}
+.docs small{display:block;font:var(--text-caption-s);color:var(--color-text-tertiary);margin-top:2px}
+a.xl{color:var(--color-text-primary);font-weight:500}a.xl:hover{text-decoration:underline;text-underline-offset:4px}
 .slot[aria-disabled=true]{cursor:default;color:var(--color-text-disabled);background:var(--color-surface-sunken)}
 .tip{position:absolute;right:0;top:calc(100% + var(--spacing-8));width:248px;padding:var(--spacing-8) var(--spacing-12);border-radius:var(--radius-8);background:var(--color-surface-inverse);color:var(--color-text-inverse);font:var(--text-body-s);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:6;pointer-events:none}
 .slw:hover .tip,.slw:focus-within .tip{opacity:1;visibility:visible}
@@ -429,9 +438,9 @@ h1{font:500 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
   <h1>Сравнение</h1>
   <div class="bar">
     <div class="seg" role="group" aria-label="Путь">
-      <button type="button" aria-pressed="true">Первое высшее <i id="cnt">3</i></button>
-      <button type="button" aria-pressed="false" disabled>Есть диплом <i>0</i></button>
-      <button type="button" aria-pressed="false" disabled>Хочу в науку <i>0</i></button>
+      <button type="button" data-path="first" aria-pressed="true">Первое высшее <i id="cnt">3</i></button>
+      <button type="button" data-path="diploma" aria-pressed="false" disabled>Есть диплом <i>0</i></button>
+      <button type="button" data-path="science" aria-pressed="false">Хочу в науку <i>3</i></button>
     </div>
   </div>
   <div id="tbl"></div>
@@ -462,13 +471,21 @@ const P=[
   must:[['Математика',40],['Русский язык',40]],opt:[['Информатика',46],['Физика',41]],lang:'Русский',pass:null,
   F:[{f:'Очная',t:'4 года',b:130,paid:80,cost:300000,disc:255000},{f:'Очно-заочная',t:'4,6 года',b:0,paid:50,cost:197000,disc:null},{f:'Заочная',t:'4,6 года',b:0,paid:55,cost:165000,disc:null}]}
 ];
+// «Хочу в науку» (Т-1, Т-3, Т-4): programs.edu.urfu.ru/ru/10419–10421, 12.12. Одинаковые код и название, разные институты;
+// испытания — документом, стоимость — ссылкой «Подробнее» на magister.urfu.ru; мест на странице нет.
+const COSTURL='https://magister.urfu.ru/ru/documents/stoimost-obuchenija/';
+[[10419,'Институт естественных наук и математики','ИЕНиМ','/media/documents/00104327.pdf','/media/documents/00104326.pdf'],
+ [10420,'Физико-технологический институт','ФТИ','/media/documents/00106136.pdf','/media/documents/00106134.pdf'],
+ [10421,'Химико-технологический институт','ХТИ','/media/documents/00104883.pdf','/media/documents/00104877.pdf']].forEach(([id,full,inst,d1,d2])=>P.push({id,path:'science',lv:'Аспирантура',n:'Аналитическая химия',c:'1.4.2 Аналитическая химия',inst,instFull:full,
+  docs:[{t:'Программа вступительных испытаний',s:'PDF, 2,5 МБ',u:d1},{t:'Программа вступительных испытаний по иностранным языкам',s:'PDF, 9,8 МБ',u:d2}],
+  costUrl:COSTURL,form:'Очная',term:'4 года',lang:'Русский',pass:null,href:'https://programs.edu.urfu.ru/ru/'+id+'/'}));
 // Несколько форм (Т-5, 12.12): в ячейке цифра, под ней форма; нет значения — серый прочерк
 const NA='<span class="na0">—</span>';
 const byF=(p,fn)=>'<div class="fs">'+p.F.map(x=>{const v=fn(x);return `<div>${v==null?NA:`<span class="big">${v}</span>`}<small>${x.f}</small></div>`}).join('')+'</div>';
 const rub=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
 const list=a=>'<ul>'+a.map(([s,m])=>`<li>${s}<span>${m}</span></li>`).join('')+'</ul>';
 const QN=['основные','особая квота','отдельная квота','целевая квота'];
-const G=[
+let G;const G1=[
  {t:'Поступление',r:[
   {k:'must',l:'Обязательные экзамены',e:'минимальный балл ЕГЭ',f:p=>list(p.must),q:p=>JSON.stringify(p.must)},
   {k:'opt',l:'Экзамен по выбору',e:'один из списка, минимальный балл ЕГЭ',f:p=>list(p.opt),q:p=>JSON.stringify(p.opt)},
@@ -483,9 +500,24 @@ const G=[
   {k:'lang',l:'Язык',f:p=>p.lang,q:p=>p.lang},
   {k:'inst',l:'Институт',f:p=>p.inst,q:p=>p.inst}]}
 ];
+const DOC='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>';
+const ARR='<span aria-hidden="true">↗</span>';
+const G2=[
+ {t:'Поступление',r:[
+  {k:'tests',l:'Вступительные испытания',f:p=>'<ul class="docs">'+p.docs.map(d=>`<li><a href="${d.u?'https://programs.edu.urfu.ru'+d.u:'https://programs.edu.urfu.ru/ru/'+p.id+'/documents/'}" target="_blank" rel="noopener">${DOC}<span>${d.t}<small>${d.s}</small></span></a></li>`).join('')+'</ul>',q:p=>1},
+  {k:'bud',l:'Бюджетные места',f:p=>null,q:p=>0},
+  {k:'paid',l:'Платные места',f:p=>null,q:p=>0}]},
+ {t:'Стоимость',r:[
+  {k:'cost',l:'В год',f:p=>`<a class="xl" href="${p.costUrl}" target="_blank" rel="noopener">Стоимость на сайте приёма ${ARR}</a>`,q:p=>p.costUrl}]},
+ {t:'Учёба',r:[
+  {k:'form',l:'Форма и срок',f:p=>`<div class="ft"><div>${p.form}, <span>${p.term}</span></div></div>`,q:p=>p.form+p.term},
+  {k:'lang',l:'Язык',f:p=>p.lang,q:p=>p.lang},
+  {k:'inst',l:'Институт',f:p=>p.instFull||p.inst,q:p=>p.inst}]}
+];
+G=G1;let path='first';const SEL={first:null,science:[10419,10420,10421]};
 const KEY='urfu-cmp-first-v1';
 let st={diff:false,off:[]},sel=[10071,9796,1,2],sx=0,adding=false,q='';
-const TOTAL=G.reduce((a,g)=>a+g.r.length,0);
+const TOT=()=>G.reduce((a,g)=>a+g.r.length,0);
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.off))st={diff:!!s.diff,off:s.off}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -493,13 +525,13 @@ const X='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="cur
 const CK='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg>';
 const mobile=()=>matchMedia('(max-width:1023px)').matches;
 function render(){
-  const ps=sel.map(i=>P.find(p=>p.id==i)),rest=P.filter(p=>!sel.includes(p.id)),many=ps.length>4;
-  $('cnt').textContent=ps.length;
+  const ps=sel.map(i=>P.find(p=>p.id==i)),rest=P.filter(p=>(p.path||'first')===path&&!sel.includes(p.id)),many=ps.length>4;
+  document.querySelectorAll('.seg button').forEach(b=>{const k=b.dataset.path;b.setAttribute('aria-pressed',k===path);const n=k===path?ps.length:(SEL[k]||[]).length;b.querySelector('i').textContent=n;b.disabled=!P.some(p=>(p.path||'first')===k)});
   const t=$('tbl'),full=ps.length>=5,slot=rest.length>0;
   t.style.setProperty('--tpl',`repeat(${Math.max(ps.length,1)},minmax(${many||mobile()?248:220}px,1fr))${slot?' 56px':''}`);
   t.classList.toggle('many',many);
   const open=!!document.querySelector('#pop:not([hidden])'),sp=slot?'<span></span>':'';
-  let same=0,h=`<div class="stick" id="stick"><div class="g head"><div class="ctl"><label class="sw"><input type="checkbox" id="diff" ${st.diff?'checked':''}><span></span>Только различия</label><div class="pop-wrap"><button type="button" class="btn" id="cfg" aria-expanded="${open}" aria-controls="pop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>Строки <b>${TOTAL-st.off.length} из ${TOTAL}</b></button><div class="pop" id="pop" ${open?'':'hidden'}></div></div></div><div class="cw"><div class="cols">${ps.map(p=>`<div class="pc"><span class="lv">Бакалавриат</span><small>${p.c}</small><b>${p.n}</b><a href="${p.href||'#'}">Открыть</a><button type="button" class="rm" data-rm="${p.id}" aria-label="Убрать из сравнения: ${p.n}">${X}</button></div>`).join('')}${slot?`<span class="slw">${full?'<span class="tip" role="tooltip" id="tipf">Сравнить можно до 5 программ. Убери одну, чтобы добавить другую</span>':''}<button type="button" class="slot" ${full?'aria-disabled="true" aria-describedby="tipf"':'data-add'} aria-label="Добавить программу" aria-expanded="${adding}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></span>`:''}</div></div><div class="pop add" id="add" ${adding&&slot?'':'hidden'}></div></div></div>`;
+  let same=0,h=`<div class="stick" id="stick"><div class="g head"><div class="ctl"><label class="sw"><input type="checkbox" id="diff" ${st.diff?'checked':''}><span></span>Только различия</label><div class="pop-wrap"><button type="button" class="btn" id="cfg" aria-expanded="${open}" aria-controls="pop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>Строки <b>${TOT()-st.off.filter(k=>G.some(g=>g.r.some(r=>r.k==k))).length} из ${TOT()}</b></button><div class="pop" id="pop" ${open?'':'hidden'}></div></div></div><div class="cw"><div class="cols">${ps.map(p=>`<div class="pc"><span class="lv${p.lv?' phd':''}">${p.lv||'Бакалавриат'}</span><small>${p.c}</small>${ps.some(o=>o!==p&&o.n===p.n&&o.c===p.c)?`<small class="in">${p.instFull||p.inst}</small>`:''}<b>${p.n}</b><a href="${p.href||'#'}">Открыть</a><button type="button" class="rm" data-rm="${p.id}" aria-label="Убрать из сравнения: ${p.n}">${X}</button></div>`).join('')}${slot?`<span class="slw">${full?'<span class="tip" role="tooltip" id="tipf">Сравнить можно до 5 программ. Убери одну, чтобы добавить другую</span>':''}<button type="button" class="slot" ${full?'aria-disabled="true" aria-describedby="tipf"':'data-add'} aria-label="Добавить программу" aria-expanded="${adding}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></span>`:''}</div></div><div class="pop add" id="add" ${adding&&slot?'':'hidden'}></div></div></div>`;
   if(!ps.length){t.innerHTML=h+'<div class="empty"><p>В этом пути пока нет программ для сравнения.</p><a href="../">Выбрать в каталоге<span>→</span></a></div>';after(open);return}
   for(const g of G){
     let rows='';
@@ -543,7 +575,7 @@ function pop(){
   $('pop').innerHTML=G.map(g=>`<h3>${g.t}</h3>`+g.r.map(r=>`<label class="ck"><input type="checkbox" data-k="${r.k}" ${st.off.includes(r.k)?'':'checked'}><span>${CK}</span>${r.l}</label>`).join('')).join('')+`<button type="button" class="reset" ${st.off.length?'':'disabled'}>Показать все строки</button>`;
 }
 function addList(){
-  const w=q.trim().toLowerCase(),r=P.filter(p=>!sel.includes(p.id)&&(!w||(p.n+' '+p.c).toLowerCase().includes(w)));
+  const w=q.trim().toLowerCase(),r=P.filter(p=>(p.path||'first')===path&&!sel.includes(p.id)&&(!w||(p.n+' '+p.c).toLowerCase().includes(w)));
   $('addl').innerHTML=r.length?'<ul>'+r.map(p=>`<li><button type="button" data-pick="${p.id}"><small>${p.c}</small><b>${p.n}</b><small class="in">${p.inst}</small></button></li>`).join('')+'</ul>':'<p>Ничего не нашлось</p>';
 }
 function addPop(){
@@ -559,6 +591,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-lang]')){const o=lgp.hidden;lgp.hidden=!o;lgb.setAttribute('aria-expanded',o);return}
   const lc=e.target.closest('[data-lc]');if(lc){lgp.querySelectorAll('[data-lc]').forEach(b=>b.setAttribute('aria-selected',b===lc));$('lgc').textContent=lc.dataset.lc==='中文'?'中文':lc.dataset.lc;closeLang();lgb.focus();return}
   if(!lgp.hidden&&!e.target.closest('.lang'))closeLang();
+  const pb=e.target.closest('.seg [data-path]');if(pb&&!pb.disabled&&pb.dataset.path!==path){SEL[path]=sel;path=pb.dataset.path;sel=SEL[path]||[];G=path==='science'?G2:G1;adding=false;q='';sx=0;render();return}
   const rm=e.target.closest('[data-rm]');if(rm){sel=sel.filter(i=>i!=rm.dataset.rm);render();return}
   const pk=e.target.closest('[data-pick]');if(pk){sel.push(+pk.dataset.pick);adding=false;q='';sx=1e6;render();return}
   if(e.target.closest('[data-add]')){adding=!adding;q='';render();if(adding)$('addq').focus();return}
