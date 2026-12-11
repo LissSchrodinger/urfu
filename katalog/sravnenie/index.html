@@ -410,11 +410,11 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
 .empty .et b{font:500 var(--text-title-l);color:var(--color-text-primary)}.empty .et span{font:var(--text-body-m);color:var(--color-text-secondary)}
 .empty a,.empty button{margin:0!important;font-weight:600;color:var(--color-track-accent)!important;transition:opacity .2s}.empty a:hover,.empty button:hover{opacity:.8}
 /* Испытания документом — плашки FileLink, как «Экзамены. Что сдавать» в паспорте магистратуры (12.12); название переносится, чтобы два файла различались */
-.fl{display:grid;gap:var(--spacing-8)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-width:0}
 .flk{display:flex;align-items:center;gap:var(--spacing-12);padding:var(--spacing-12);border-radius:var(--radius-12);background:var(--color-track-science-tint);font:var(--text-body-s);font-weight:500;color:var(--color-text-primary);transition:background .2s}
 .flk:hover{background:var(--color-track-science-tint-hover)}
 .flk svg{flex:none;color:var(--color-track-science)}
-.flk span{flex:1;min-width:0}
+.flk span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flk small{flex:none;font:var(--text-caption-s);font-weight:500;color:var(--color-text-tertiary)}
 /* «Открыть» цветом трека; высота названия — по самому длинному в ряду, до 3 строк (12.12) */
 #tbl.sci .pc a{color:var(--color-track-science-link)}
@@ -493,6 +493,8 @@ const COSTURL='https://magister.urfu.ru/ru/documents/stoimost-obuchenija/';
  [10421,'Химико-технологический институт','ХТИ','/media/documents/00104883.pdf','/media/documents/00104877.pdf']].forEach(([id,full,inst,d1,d2])=>P.push({id,path:'science',lv:'Аспирантура',n:'Аналитическая химия',c:'1.4.2 Аналитическая химия',inst,instFull:full,
   docs:[{t:'Программа вступительных испытаний',s:'PDF, 2,5 МБ',u:d1},{t:'Программа вступительных испытаний по иностранным языкам',s:'PDF, 9,8 МБ',u:d2}],
   costUrl:COSTURL,form:'Очная',term:'4 года',lang:'Русский',pass:null,href:'https://programs.edu.urfu.ru/ru/'+id+'/'}));
+// Т-3: испытания бывают ссылкой на внешний сайт. Текст и адрес ссылки условные (пример вида, не данные УрФУ)
+P.find(p=>p.id===10420).docs[1]={t:'Вступительные испытания на сайте института',l:'https://urfu.ru/'};
 // Несколько форм (Т-5, 12.12): в ячейке цифра, под ней форма; нет значения — серый прочерк
 const NA='<span class="na0">—</span>';
 const byF=(p,fn)=>'<div class="fs">'+p.F.map(x=>{const v=fn(x);return `<div>${v==null?NA:`<span class="big">${v}</span>`}<small>${x.f}</small></div>`}).join('')+'</div>';
@@ -518,7 +520,7 @@ const DOC='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="c
 const ARR='<span aria-hidden="true">↗</span>';
 const G2=[
  {t:'Поступление',r:[
-  {k:'tests',l:'Вступительные испытания',f:p=>'<div class="fl">'+p.docs.map(d=>{const u=d.u?'https://programs.edu.urfu.ru'+d.u:'https://programs.edu.urfu.ru/ru/'+p.id+'/documents/';return `<a class="flk" href="${u}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>${d.t}</span><small>PDF</small></a>`}).join('')+'</div>',q:p=>1},
+  {k:'tests',l:'Вступительные испытания',f:p=>'<div class="fl">'+p.docs.map(d=>{const u=d.u?'https://programs.edu.urfu.ru'+d.u:'https://programs.edu.urfu.ru/ru/'+p.id+'/documents/';const ic=d.l?'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>';return `<a class="flk" href="${d.l||u}" target="_blank" rel="noopener" title="${d.t}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${d.t}</span>${d.l?'':'<small>PDF</small>'}</a>`}).join('')+'</div>',q:p=>1},
   {k:'bud',l:'Бюджетные места',f:p=>null,q:p=>0},
   {k:'paid',l:'Платные места',f:p=>null,q:p=>0}]},
  {t:'Стоимость',r:[
