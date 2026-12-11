@@ -409,19 +409,13 @@ a.xl{color:var(--color-text-primary);font-weight:500}a.xl:hover{text-decoration:
 .empty svg{display:block}.empty .et{display:flex;flex-direction:column;gap:var(--spacing-4)}
 .empty .et b{font:500 var(--text-title-l);color:var(--color-text-primary)}.empty .et span{font:var(--text-body-m);color:var(--color-text-secondary)}
 .empty a,.empty button{margin:0!important;font-weight:600;color:var(--color-track-accent)!important;transition:opacity .2s}.empty a:hover,.empty button:hover{opacity:.8}
-/* Испытания документом — строки как в «Документах» паспорта программы (12.12): иконка файла 32, название, размер, «скачать» */
-.dkL{display:grid}
-.dkR{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:var(--spacing-12);align-items:center;padding-block:var(--spacing-12);box-shadow:inset 0 -1px 0 var(--color-border-primary)}
-.dkR:first-child{padding-top:0}.dkR:last-child{box-shadow:none;padding-bottom:0}
-.dkR .tx{display:flex;flex-direction:column;min-width:0;margin-left:-4px}
-.dkR .h{font:var(--text-body-s);font-weight:500;color:var(--color-text-primary);transition:color .2s}
-.dkR .h::after{content:"";position:absolute;inset:0}
-.dkR:hover .h{color:var(--color-track-science-link)}
-.dkR .t{font:var(--text-body-s);font-weight:500;color:var(--color-text-tertiary)}
-.dkF{width:32px;height:32px;display:block;fill:var(--color-level-phd-accent,var(--color-level-bachelor-accent))}
-.dkF .c{fill:none;stroke-width:.75}.dkF mask .c{stroke:#000;fill:none}.dkF mask .t,.dkF mask text{fill:#000}
-.dkDl{position:relative;z-index:1;width:32px;height:32px;border-radius:var(--radius-8);display:grid;place-items:center;color:var(--color-track-science-link);transition:background .2s}
-.dkDl:hover{background:var(--color-track-science-tint)}
+/* Испытания документом — плашки FileLink, как «Экзамены. Что сдавать» в паспорте магистратуры (12.12); название переносится, чтобы два файла различались */
+.fl{display:grid;gap:var(--spacing-8)}
+.flk{display:flex;align-items:center;gap:var(--spacing-12);padding:var(--spacing-12);border-radius:var(--radius-12);background:var(--color-track-science-tint);font:var(--text-body-s);font-weight:500;color:var(--color-text-primary);transition:background .2s}
+.flk:hover{background:var(--color-track-science-tint-hover)}
+.flk svg{flex:none;color:var(--color-track-science)}
+.flk span{flex:1;min-width:0}
+.flk small{flex:none;font:var(--text-caption-s);font-weight:500;color:var(--color-text-tertiary)}
 [hidden]{display:none!important}
 @media(max-width:1023px){
   .hA{padding:0 var(--spacing-16)}
@@ -519,11 +513,9 @@ let G;const G1=[
 ];
 const DOC='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>';
 const ARR='<span aria-hidden="true">↗</span>';
-// Файл — как в «Документах» паспорта программы (katalog/10071), 12.12
-let FID=0;const FILE=f=>{const id="fm"+(++FID);return `<svg class="dkF" viewBox="0 0 24 24" aria-label="PDF"><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path class="c" d="M14.25 2v4a1.75 1.75 0 0 0 1.75 1.75h4"/>${true?`<path class="t" d="M5.81551 18V13.8H7.63351C8.00951 13.8 8.33351 13.862 8.60551 13.986C8.87751 14.106 9.08751 14.28 9.23551 14.508C9.38351 14.736 9.45751 15.008 9.45751 15.324C9.45751 15.636 9.38351 15.906 9.23551 16.134C9.08751 16.362 8.87751 16.538 8.60551 16.662C8.33351 16.782 8.00951 16.842 7.63351 16.842H6.35551L6.78751 16.404V18H5.81551ZM6.78751 16.512L6.35551 16.05H7.57951C7.87951 16.05 8.10351 15.986 8.25151 15.858C8.39951 15.73 8.47351 15.552 8.47351 15.324C8.47351 15.092 8.39951 14.912 8.25151 14.784C8.10351 14.656 7.87951 14.592 7.57951 14.592H6.35551L6.78751 14.13V16.512Z M10.2714 18V13.8H12.1794C12.6354 13.8 13.0374 13.888 13.3854 14.064C13.7334 14.236 14.0054 14.478 14.2014 14.79C14.3974 15.102 14.4954 15.472 14.4954 15.9C14.4954 16.324 14.3974 16.694 14.2014 17.01C14.0054 17.322 13.7334 17.566 13.3854 17.742C13.0374 17.914 12.6354 18 12.1794 18H10.2714ZM11.2434 17.202H12.1314C12.4114 17.202 12.6534 17.15 12.8574 17.046C13.0654 16.938 13.2254 16.786 13.3374 16.59C13.4534 16.394 13.5114 16.164 13.5114 15.9C13.5114 15.632 13.4534 15.402 13.3374 15.21C13.2254 15.014 13.0654 14.864 12.8574 14.76C12.6534 14.652 12.4114 14.598 12.1314 14.598H11.2434V17.202Z M15.3485 18V13.8H18.5225V14.58H16.3205V18H15.3485ZM16.2485 16.47V15.69H18.2645V16.47H16.2485Z"/>`:`<text x="12" y="18" text-anchor="middle">PDF</text>`}</mask><path mask="url(#${id})" d="M6 2h8.25L20 7.75V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/></svg>`};
 const G2=[
  {t:'Поступление',r:[
-  {k:'tests',l:'Вступительные испытания',f:p=>'<div class="dkL">'+p.docs.map(d=>{const u=d.u?'https://programs.edu.urfu.ru'+d.u:'https://programs.edu.urfu.ru/ru/'+p.id+'/documents/';return `<div class="dkR">${FILE()}<span class="tx"><a class="h" href="${u}" target="_blank" rel="noopener">${d.t}</a><span class="t">${d.s.replace(/^PDF,\s*/,'')}</span></span><a class="dkDl" href="${u}" target="_blank" rel="noopener" aria-label="Скачать" data-tip="Скачать"><svg class="i" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16.5h12"/></svg></a></div>`}).join('')+'</div>',q:p=>1},
+  {k:'tests',l:'Вступительные испытания',f:p=>'<div class="fl">'+p.docs.map(d=>{const u=d.u?'https://programs.edu.urfu.ru'+d.u:'https://programs.edu.urfu.ru/ru/'+p.id+'/documents/';return `<a class="flk" href="${u}" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>${d.t}</span><small>PDF</small></a>`}).join('')+'</div>',q:p=>1},
   {k:'bud',l:'Бюджетные места',f:p=>null,q:p=>0},
   {k:'paid',l:'Платные места',f:p=>null,q:p=>0}]},
  {t:'Стоимость',r:[
