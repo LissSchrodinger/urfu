@@ -488,7 +488,7 @@ const QN=['основные','особая квота','отдельная кв�
 let G;const G1=[
  {t:'Поступление',r:[
   {k:'must',l:'Обязательные экзамены',e:'минимальный балл ЕГЭ',f:p=>list(p.must),q:p=>JSON.stringify(p.must)},
-  {k:'opt',l:'Экзамен по выбору',e:'один из списка, минимальный балл ЕГЭ',f:p=>list(p.opt),q:p=>JSON.stringify(p.opt)},
+  {k:'opt',l:'Экзамен по выбору',f:p=>list(p.opt),q:p=>JSON.stringify(p.opt)},
   {k:'pass',l:'Проходной балл на бюджет',e:'2025 год',f:p=>p.pass?`<span class="big">${p.pass}</span>`:null,q:p=>p.pass},
   {k:'bud',l:'Бюджетные места',f:p=>{if(p.F)return byF(p,x=>x.b||null);const s=p.b.reduce((a,b)=>a+b,0);return `<span class="big">${s}</span><small>${p.b.map((x,i)=>x?QN[i]+' '+x:'').filter(Boolean).join(', ')}</small>`},q:p=>p.F?JSON.stringify(p.F.map(x=>x.b)):p.b.join()},
   {k:'paid',l:'Платные места',f:p=>p.F?byF(p,x=>x.paid):`<span class="big">${p.paid}</span>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.paid)):p.paid}]},
