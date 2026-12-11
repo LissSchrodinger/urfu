@@ -639,6 +639,8 @@ mark{background:color-mix(in srgb,var(--pc) var(--tint-ds-hover),transparent)}
 .cmpb{border-radius:var(--radius-12);display:grid;color:var(--color-text-tertiary);transition:background .2s,color .2s}
 .cmpb:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
 .cmpb[aria-pressed=true]{background:var(--pc);color:var(--tc)}
+.cmpb[aria-disabled=true],.cmpb[aria-disabled=true]:hover{background:none;color:var(--color-text-disabled);cursor:default}
+.p5cm[aria-disabled=true],.p5cm[aria-disabled=true]:hover{color:var(--color-text-disabled);border-color:var(--color-border-primary);cursor:default}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--spacing-12)}
 .kd{background:var(--_surface);border-radius:var(--radius-20);padding:var(--spacing-20) var(--spacing-12) var(--spacing-12) 22px;display:flex;flex-direction:column;gap:var(--spacing-12)}
 .kd > b{font-weight:500;font-size:18px;line-height:24px;letter-spacing:-.01em;padding-right:var(--spacing-10)}
@@ -2008,7 +2010,7 @@ function sync(){
   const rows=rowsFor().filter(r=>!(r.ev&&r.ev[0]>1)),n=rows.length;$('#cn').textContent=n+' '+(eg?plural(n):progW(n));$('#dwgo').textContent='Показать '+rows.length+' '+progW(rows.length).replace(/а$/,'у');
   $$('[data-vw]').forEach(b=>{const on=b.dataset.vw===S.view;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   const st=ev=>{if(!ev||ev[0]===4)return '';const c=ev[0]===0?'ok':ev[0]<=2?'warn':'no';return `<span class="st st-${c}">${ev[0]===0&&!exScored()?'Подходит по твоим предметам':ev[1].replace(/^✓\s*/,'')}</span>`};
-  const cb=p=>{const on=S.cmp.includes(p.id);return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="${on}" data-tip="${on?'Убрать из сравнения':'Сравнить'}" aria-label="${on?'Убрать из сравнения':'Сравнить'}">${CMP}</button>`};
+  const cb=p=>{const on=S.cmp.includes(p.id),full=!on&&S.cmp.length>=5,tp=on?'Убрать из сравнения':full?'Сравнить можно до 5 программ. Убери одну, чтобы добавить другую':'Сравнить';return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="${on}"${full?' aria-disabled="true"':''} data-tip="${tp}" aria-label="${tp}">${CMP}</button>`};
   const inst=p=>`<span data-tip="${INSTN[p.inst]||''}" tabindex="0">${p.inst}</span>`;
   const ege=p=>EX51(p,REQ,egeSt());
   const dn=p=>p.dir.slice(p.code.length+1);
@@ -2041,7 +2043,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
   else if(t.closest('[data-freset]')){for(const k in S.f)S.f[k]=[];S.year='2026';S.ex={};S.exAdd=false;offs.clear();draw2();drawEge();sync()}
   else if(t.closest('[data-reset]')){S.q='';bq.value='';$('#bx').classList.remove('on');for(const k in S.f)S.f[k]=[];S.year='2026';S.ex={};S.exAdd=false;offs.clear();draw2();drawEge();sync()}
   else if(b=t.closest('[data-vw]')){S.view=b.dataset.vw;sync()}
-  else if(b=t.closest('[data-cmp]')){const id=b.dataset.cmp,i=S.cmp.indexOf(id);i<0?S.cmp.push(id):S.cmp.splice(i,1);sync()}
+  else if(b=t.closest('[data-cmp]')){if(b.getAttribute('aria-disabled')==='true')return;const id=b.dataset.cmp,i=S.cmp.indexOf(id);i<0?S.cmp.push(id):S.cmp.splice(i,1);sync()}
   else if(t.closest('.tgo')){/* v73 (Василиса 19.11): «Сравнить» ведёт на страницу сравнения; тема переносится */const th=document.documentElement.dataset.theme;location.href='https://lissschrodinger.github.io/urfu/katalog/sravnenie/'+(th?'?theme='+th:'')}
   else if(t.closest('[data-cmpx]')){S.cmp=[];sync()}
   else if(t.closest('#fall')){S.drawer=true}
@@ -2415,7 +2417,7 @@ const open=id=>{const P=PR[id];if(!P)return;el.innerHTML=html(P)+(window.p5body?
 const close=()=>{unb&&unb();unb=null;k2.classList.remove('p5on');try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}requestAnimationFrame(()=>scrollTo(0,y0))};
 window.p5open=open;window.p5close=close;
 el.addEventListener('click',e=>{const b=e.target.closest('.p5fm button');if(!b)return;const P=PR[el.dataset.p5id],i=+b.dataset.fm,f=P.fm[i];b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});el.querySelectorAll('[data-fmt]>span').forEach((x,j)=>x.classList.toggle('on',j===i));el.querySelectorAll('[data-fmc]>div').forEach((x,j)=>x.classList.toggle('on',j===i));{const n=el.querySelector('[data-fmn]');if(n)n.innerHTML=fmNum(f);const q=el.querySelector('[data-qs]');if(q)q.innerHTML=qsN(f.b,f.p)}});
-const cmSet=(b,on)=>{b.setAttribute('aria-pressed',on);b.dataset.tip=on?'Убрать из сравнения':'Сравнить';b.setAttribute('aria-label',b.dataset.tip)};
+const cmSet=(b,on)=>{const r=document.querySelector('#ls [data-p5="'+el.dataset.p5id+'"] .cmpb'),dis=!on&&!!r&&r.getAttribute('aria-disabled')==='true';b.setAttribute('aria-pressed',on);b.toggleAttribute('aria-disabled',dis);if(dis)b.setAttribute('aria-disabled','true');b.dataset.tip=on?'Убрать из сравнения':dis?'Сравнить можно до 5 программ. Убери одну, чтобы добавить другую':'Сравнить';b.setAttribute('aria-label',b.dataset.tip)};
 const cmRow=()=>{const id=el.dataset.p5id;return id&&document.querySelector('#ls [data-p5="'+id+'"] .cmpb')};
 el.addEventListener('click',e=>{const cm=e.target.closest('.p5cm');if(cm){const r=cmRow();if(r){r.click();const r2=cmRow();cmSet(cm,r2?r2.getAttribute('aria-pressed')==='true':cm.getAttribute('aria-pressed')!=='true')}else cmSet(cm,cm.getAttribute('aria-pressed')!=='true');const tt=document.querySelector('.tt51');if(tt&&tt.classList.contains('on')){const q=tt.querySelector('.tt51t');if(q)q.textContent=cm.dataset.tip;const r=cm.getBoundingClientRect(),w=tt.offsetWidth,cx=r.left+r.width/2,x=Math.min(Math.max(cx-w/2,12),innerWidth-w-12);tt.style.left=x+'px';const ar=tt.querySelector('.tt51a');if(ar)ar.style.left=Math.min(Math.max(cx-x-6,10),w-22)+'px'}}
  if(e.target.closest('[data-p5back]'))close();if(e.target.closest('[data-noop]'))e.preventDefault();const t=e.target.closest('.p5t button');if(t)el.querySelectorAll('.p5t button').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)})});
