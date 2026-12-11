@@ -224,7 +224,7 @@ html.fsh-lock{overflow:hidden}
 @media (max-width:767px){.hM .spark{display:none}}
 
 /* 20.11 · Василиса: крупные заголовки баннеров одного размера — финал = кадр «новые знания» (120 при 1440) */
-.fin .h1{font-size:calc(var(--u)*120)!important;line-height:calc(var(--u)*108)!important}
+.fin .h1{font-size:calc(var(--u)*120)!important;line-height:calc(var(--u)*110)!important}/* 11.12: пропорция 88/96 как на 1440 и в Figma (было 108/120) */
 @media (max-width:1023px){.fin .h1{font-size:56px!important;line-height:60px!important}}
 @media (max-width:767px){.fin .h1{font-size:40px!important;line-height:48px!important}}
 
