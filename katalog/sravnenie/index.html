@@ -494,7 +494,7 @@ const COSTURL='https://magister.urfu.ru/ru/documents/stoimost-obuchenija/';
   docs:[{t:'Программа вступительных испытаний',s:'PDF, 2,5 МБ',u:d1},{t:'Программа вступительных испытаний по иностранным языкам',s:'PDF, 9,8 МБ',u:d2}],
   costUrl:COSTURL,form:'Очная',term:'4 года',lang:'Русский',pass:null,href:'https://programs.edu.urfu.ru/ru/'+id+'/'}));
 // Т-3: испытания бывают ссылкой вместо списка. Пример с programs.edu.urfu.ru/ru/10956/: «Программа вступительных испытаний: Ссылка на документ»
-P.find(p=>p.id===10420).docs[1]={t:'Ссылка на документ',l:'https://programs.edu.urfu.ru/media/documents/00112685.pdf'};
+P.find(p=>p.id===10420).docs[1]={t:'Ссылка на документ',l:'#'};
 // Несколько форм (Т-5, 12.12): в ячейке цифра, под ней форма; нет значения — серый прочерк
 const NA='<span class="na0">—</span>';
 const byF=(p,fn)=>'<div class="fs">'+p.F.map(x=>{const v=fn(x);return `<div>${v==null?NA:`<span class="big">${v}</span>`}<small>${x.f}</small></div>`}).join('')+'</div>';
