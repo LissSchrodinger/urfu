@@ -382,6 +382,8 @@ h1{font:500 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
 .v li{display:flex;justify-content:space-between;gap:var(--spacing-12);max-width:240px}
 .v li span{font-weight:400;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .v.na{color:var(--color-text-tertiary);font-weight:400}
+.fs{display:grid;gap:var(--spacing-16)}.fs small{margin-top:var(--spacing-4)}.na0{display:block;font:400 16px/32px var(--font-family-base);color:var(--color-text-tertiary)}
+.ft span{color:var(--color-text-secondary)}
 .note{display:flex;align-items:center;gap:var(--spacing-12);padding:var(--spacing-20) var(--spacing-28) 0;color:var(--color-text-tertiary)}
 .note button{font-weight:500;color:var(--color-text-primary)}
 .note button:hover{text-decoration:underline;text-underline-offset:4px}
@@ -446,8 +448,15 @@ const P=[
   b:[24,3,3,0],paid:90,cost:246000,disc:209100,thr:235,form:'Очная',term:'4 года',lang:'Русский',pass:null},
  {id:5,n:'Промышленный менеджмент и инвестиционно-строительный бизнес',c:'38.03.02 Менеджмент',inst:'ИнЭУ',
   must:[['Математика',40],['Русский язык',40]],opt:[['Иностранный язык',40],['Информатика',46],['История',40],['Обществознание',45]],
-  b:[8,1,1,0],paid:79,cost:300000,disc:255000,thr:250,form:'Очная',term:'4 года',lang:'Русский',pass:null}
+  b:[8,1,1,0],paid:79,cost:300000,disc:255000,thr:250,form:'Очная',term:'4 года',lang:'Русский',pass:null},
+ // 9796 — несколько форм (кейс Т-5): programs.edu.urfu.ru/ru/9796/, 12.12; разбивки бюджета по квотам и порога скидки на странице нет
+ {id:9796,n:'Прикладная информатика',c:'09.03.03 Прикладная информатика',inst:'ИРИТ-РтФ',
+  must:[['Математика',40],['Русский язык',40]],opt:[['Информатика',46],['Физика',41]],lang:'Русский',pass:null,
+  F:[{f:'Очная',t:'4 года',b:130,paid:80,cost:300000,disc:255000},{f:'Очно-заочная',t:'4,6 года',b:0,paid:50,cost:197000,disc:null},{f:'Заочная',t:'4,6 года',b:0,paid:55,cost:165000,disc:null}]}
 ];
+// Несколько форм (Т-5, 12.12): в ячейке цифра, под ней форма; нет значения — серый прочерк
+const NA='<span class="na0">—</span>';
+const byF=(p,fn)=>'<div class="fs">'+p.F.map(x=>{const v=fn(x);return `<div>${v==null?NA:`<span class="big">${v}</span>`}<small>${x.f}</small></div>`}).join('')+'</div>';
 const rub=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
 const list=a=>'<ul>'+a.map(([s,m])=>`<li>${s}<span>${m}</span></li>`).join('')+'</ul>';
 const QN=['основные','особая квота','отдельная квота','целевая квота'];
@@ -456,18 +465,18 @@ const G=[
   {k:'must',l:'Обязательные экзамены',e:'минимальный балл ЕГЭ',f:p=>list(p.must),q:p=>JSON.stringify(p.must)},
   {k:'opt',l:'И один на выбор',e:'минимальный балл ЕГЭ',f:p=>list(p.opt),q:p=>JSON.stringify(p.opt)},
   {k:'pass',l:'Проходной балл на бюджет',e:'2025 год',f:p=>p.pass?`<span class="big">${p.pass}</span>`:null,q:p=>p.pass},
-  {k:'bud',l:'Бюджетные места',f:p=>{const s=p.b.reduce((a,b)=>a+b,0);return `<span class="big">${s}</span><small>${p.b.map((x,i)=>x?QN[i]+' '+x:'').filter(Boolean).join(' · ')}</small>`},q:p=>p.b.join()},
-  {k:'paid',l:'Платные места',f:p=>`<span class="big">${p.paid}</span>`,q:p=>p.paid}]},
+  {k:'bud',l:'Бюджетные места',f:p=>{if(p.F)return byF(p,x=>x.b||null);const s=p.b.reduce((a,b)=>a+b,0);return `<span class="big">${s}</span><small>${p.b.map((x,i)=>x?QN[i]+' '+x:'').filter(Boolean).join(', ')}</small>`},q:p=>p.F?JSON.stringify(p.F.map(x=>x.b)):p.b.join()},
+  {k:'paid',l:'Платные места',f:p=>p.F?byF(p,x=>x.paid):`<span class="big">${p.paid}</span>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.paid)):p.paid}]},
  {t:'Стоимость',r:[
-  {k:'cost',l:'В год',f:p=>`<span class="big">${rub(p.cost)}</span>`,q:p=>p.cost},
-  {k:'disc',l:'Со скидкой за баллы',f:p=>`<span class="big">${rub(p.disc)}</span><small>при сумме баллов ЕГЭ от ${p.thr}</small>`,q:p=>p.disc+'/'+p.thr}]},
+  {k:'cost',l:'В год',f:p=>p.F?byF(p,x=>rub(x.cost)):`<span class="big">${rub(p.cost)}</span>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.cost)):p.cost},
+  {k:'disc',l:'Со скидкой за баллы',f:p=>p.F?byF(p,x=>x.disc?rub(x.disc):null):`<span class="big">${rub(p.disc)}</span><small>при сумме баллов ЕГЭ от ${p.thr}</small>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.disc)):p.disc+'/'+p.thr}]},
  {t:'Учёба',r:[
-  {k:'form',l:'Форма и срок',f:p=>p.form+' · '+p.term,q:p=>p.form+p.term},
+  {k:'form',l:'Форма и срок',f:p=>'<div class="ft">'+(p.F||[{f:p.form,t:p.term}]).map(x=>`<div>${x.f}, <span>${x.t}</span></div>`).join('')+'</div>',q:p=>JSON.stringify(p.F?p.F.map(x=>x.f+x.t):[p.form+p.term])},
   {k:'lang',l:'Язык',f:p=>p.lang,q:p=>p.lang},
   {k:'inst',l:'Институт',f:p=>p.inst,q:p=>p.inst}]}
 ];
 const KEY='urfu-cmp-first-v1';
-let st={diff:false,off:[]},sel=[10071,1,2],sx=0,adding=false,q='';
+let st={diff:false,off:[]},sel=[10071,9796,1,2],sx=0,adding=false,q='';
 const TOTAL=G.reduce((a,g)=>a+g.r.length,0);
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.off))st={diff:!!s.diff,off:s.off}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
