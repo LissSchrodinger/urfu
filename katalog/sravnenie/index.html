@@ -328,7 +328,7 @@ h1{font:600 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
 .pop .reset:disabled{color:var(--color-text-tertiary);cursor:default}
 /* поиск программы */
 .add{left:auto;right:0;top:calc(100% + var(--spacing-8));width:400px}
-.add .sf{position:relative;display:block}.add .sf svg{position:absolute;left:var(--spacing-12);top:14px;color:var(--color-text-tertiary);pointer-events:none}.add input{width:100%;height:48px;padding:0 var(--spacing-16) 0 40px;border-radius:var(--radius-12);border:0;box-shadow:inset 0 0 0 1px var(--color-border-primary);font:var(--text-body-s);color:inherit;background:var(--color-surface-primary);outline:0}
+.add .sf{position:relative;display:block}.add .sf .clr{position:absolute;right:var(--spacing-12);top:14px;width:20px;height:20px;display:grid;place-items:center;color:var(--color-text-secondary)}.add .sf .clr svg{position:static}.add .sf .clr[hidden]{display:none}.add .sf>svg{position:absolute;left:var(--spacing-12);top:14px;color:var(--color-text-tertiary);pointer-events:none}.add input{width:100%;height:48px;padding:0 40px 0 40px;border-radius:var(--radius-12);border:0;box-shadow:inset 0 0 0 1px var(--color-border-primary);font:var(--text-body-s);color:inherit;background:var(--color-surface-primary);outline:0}
 .add input::placeholder{color:var(--color-text-tertiary)}
 .add input::-webkit-search-cancel-button{display:none}
 .add input:focus{box-shadow:inset 0 0 0 2px var(--color-text-primary)}
@@ -595,8 +595,8 @@ function addList(){
   $('addl').innerHTML=r.length?'<ul>'+r.map(p=>`<li><button type="button" data-pick="${p.id}"><small>${p.c}</small><b>${p.n}</b><small class="in">${p.inst}</small></button></li>`).join('')+'</ul>':'<p>Ничего не нашлось</p>';
 }
 function addPop(){
-  $('add').innerHTML=`<label class="sf"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l3.5 3.5"/></svg><input type="search" id="addq" placeholder="Название или код программы" aria-label="Поиск программы" autocomplete="off"></label><div id="addl"></div><a class="more" href="../"><span>Выбрать в каталоге</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
-  $('addq').value=q;addList();
+  $('add').innerHTML=`<label class="sf"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l3.5 3.5"/></svg><input type="search" id="addq" placeholder="Название или код программы" aria-label="Поиск программы" autocomplete="off"><button type="button" class="clr" aria-label="Очистить поиск" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label><div id="addl"></div><a class="more" href="../"><span>Выбрать в каталоге</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
+  $('addq').value=q;document.querySelector('#add .clr').hidden=!q;addList();
 }
 const closeAdd=()=>{if(adding){adding=false;q='';const a=$('add');if(a)a.hidden=true}};
 // шапка: язык и тема — как в показе каталога
@@ -618,7 +618,8 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('#add'))closeAdd();
   if(e.target.closest('a[href="#"]'))e.preventDefault();
 });
-document.addEventListener('input',e=>{if(e.target.id==='addq'){q=e.target.value;addList()}});
+document.addEventListener('input',e=>{if(e.target.id==='addq'){q=e.target.value;addList();document.querySelector('#add .clr').hidden=!q}});
+document.addEventListener('click',e=>{if(e.target.closest('#add .clr')){q='';const i=$('addq');i.value='';addList();e.target.closest('.clr').hidden=true;i.focus()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!lgp.hidden){closeLang();lgb.focus()}else if(adding){closeAdd();const b=document.querySelector('[data-add]');if(b)b.focus()}else if(!$('pop').hidden){$('pop').hidden=true;$('cfg').setAttribute('aria-expanded',false);$('cfg').focus()}});
 document.addEventListener('change',e=>{if(e.target.id==='diff'){st.diff=e.target.checked;save();render();$('diff').focus();return}const k=e.target.dataset.k;if(!k)return;st.off=e.target.checked?st.off.filter(x=>x!==k):[...st.off,k];save();render();const c=document.querySelector(`#pop [data-k="${k}"]`);if(c)c.focus()});
 render();
