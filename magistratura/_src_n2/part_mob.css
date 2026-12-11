@@ -365,3 +365,5 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 main.n2 .fqg,.fqg{grid-template-columns:1fr!important;gap:40px!important}
 main.n2 .fqg .st,.fqg .st{position:static;margin-top:0!important}
 }
+/* 11.12 Василиса: фото «студенты» от 1024 — кадр как в Figma (картинка в пропорции 1440×716, по центру) */
+@media (min-width:1024px){.k2 img{object-position:50% 50%}.k2 picture{display:contents}}
