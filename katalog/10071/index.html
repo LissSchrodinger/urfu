@@ -1356,12 +1356,13 @@ html:has(.dkSheet.on){overflow:hidden;padding-right:var(--sbw,0px)}
 .pjUl li,.tDs li{position:relative;padding-left:26px}
 .opT ul>li::before,.svT ul>li::before,.pjUl li::before,.tDs li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:0;background:var(--color-track-button);-webkit-mask:var(--marker) center/24px 24px no-repeat;mask:var(--marker) center/24px 24px no-repeat}
 .pjUl li::before,.tDs li::before{width:20px;height:20px}
-.opT ol>li::before,.svT ol>li::before{content:counter(sv);position:absolute;left:0;top:0;width:24px;min-width:0;text-align:right;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-track-accent)}
+.opT ol>li::before,.svT ol>li::before{content:counter(sv);position:absolute;left:0;top:0;width:24px;min-width:0;text-align:right;box-sizing:border-box;padding-right:6px;font-size:14px;line-height:24px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-track-accent)}
 /* Ссылки и акценты текста — цветом трека, а не уровня (11.12): на «Первом высшем» значения те же */
 :root,[data-track]{--color-text-link:var(--color-track-accent)!important}
+/* Цифры списка: 14, поле справа 6 в боксе 24 — зазор до текста 12, почти как у фигур (12.12) */
 /* ?ol — показать последний список описания «Обзора» нумерованным (пример для проверки, текст реальный) */
 [data-ol] .opT ul:last-of-type{counter-reset:sv}[data-ol] .opT ul:last-of-type>li{counter-increment:sv}
-[data-ol] .opT ul:last-of-type>li::before{content:counter(sv);background:none;-webkit-mask:none;mask:none;text-align:right;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-track-accent)}
+[data-ol] .opT ul:last-of-type>li::before{content:counter(sv);background:none;-webkit-mask:none;mask:none;text-align:right;box-sizing:border-box;padding-right:6px;font-size:14px;line-height:24px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-track-accent)}
 
 
 /* TM: табы «Ещё» */
