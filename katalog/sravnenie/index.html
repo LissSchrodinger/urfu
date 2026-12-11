@@ -312,9 +312,9 @@ h1{font:600 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
 .sw input:checked+span{background:var(--pc)}
 .sw input:checked+span::after{transform:translateX(16px)}
 .sw input:focus-visible+span,.ck input:focus-visible+span{outline:2px solid var(--color-text-primary);outline-offset:2px}
-.btn{height:40px;padding:0 var(--spacing-12);border-radius:var(--radius-12);font-weight:500;display:inline-flex;align-items:center;gap:var(--spacing-8);background:var(--color-surface-sunken);white-space:nowrap;transition:background .2s}
-.btn:hover{background:var(--color-surface-tertiary)}
-.btn b{font-weight:400;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
+.btn{height:38px;padding:0 var(--spacing-16) 0 var(--spacing-12);border-radius:var(--radius-12);font:600 var(--text-body-s);display:inline-flex;align-items:center;gap:var(--spacing-8);background:none;box-shadow:inset 0 0 0 1px var(--color-border-secondary);white-space:nowrap;transition:background .2s}
+.btn:hover,.btn[aria-expanded=true]{background:var(--color-surface-hover)}
+.btn b{font-weight:inherit;font-variant-numeric:tabular-nums}
 .pop-wrap{position:relative}
 .pop{position:absolute;left:0;top:var(--spacing-48);z-index:40;width:320px;padding:var(--spacing-20);border-radius:var(--radius-20);background:var(--color-surface-elevated);box-shadow:var(--effect-shadow-l)}
 .pop h3{font:500 var(--text-caption-s);color:var(--color-text-tertiary);margin:var(--spacing-20) 0 var(--spacing-8)}
@@ -324,8 +324,8 @@ h1{font:600 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
 .ck span svg{opacity:0}
 .ck input:checked+span{background:var(--color-track-accent);box-shadow:none}
 .ck input:checked+span svg{opacity:1}
-.pop .reset{margin-top:var(--spacing-20);height:40px;width:100%;border-radius:var(--radius-12);background:var(--color-surface-sunken);font-weight:500}
-.pop .reset:disabled{color:var(--color-text-tertiary);cursor:default}
+.pop .reset{margin-top:var(--spacing-20);height:38px;width:100%;border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--color-border-secondary);font:600 var(--text-body-s);transition:background .2s}.pop .reset:hover:not(:disabled){background:var(--color-surface-hover)}
+.pop .reset:disabled{color:var(--color-text-tertiary);box-shadow:inset 0 0 0 1px var(--color-border-primary);cursor:default}
 /* поиск программы */
 .add{left:auto;right:0;top:calc(100% + var(--spacing-8));width:400px}
 .add .sf{position:relative;display:block}.add .sf .clr{position:absolute;right:var(--spacing-12);top:14px;width:20px;height:20px;display:grid;place-items:center;color:var(--color-text-secondary)}.add .sf .clr svg{position:static}.add .sf .clr[hidden]{display:none}.add .sf>svg{position:absolute;left:var(--spacing-12);top:14px;color:var(--color-text-tertiary);pointer-events:none}.add input{width:100%;height:48px;padding:0 40px 0 40px;border-radius:var(--radius-12);border:0;box-shadow:inset 0 0 0 1px var(--color-border-primary);font:var(--text-body-s);color:inherit;background:var(--color-surface-primary);outline:0}
