@@ -1336,6 +1336,7 @@ html:has(.dkSheet.on){overflow:hidden;padding-right:var(--sbw,0px)}
 [data-ol] .opT ul:last-of-type{counter-reset:sv}[data-ol] .opT ul:last-of-type>li{counter-increment:sv}
 [data-ol] .opT ul:last-of-type>li::before{content:counter(sv);background:none;-webkit-mask:none;mask:none;text-align:right;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-track-accent)}
 
+
 /* TM: табы «Ещё» */
 .tabsbar{position:sticky}
 .tabsbar:not(.stuck) .mini{position:absolute;right:0;pointer-events:none}
@@ -1861,18 +1862,19 @@ s.querySelector('.nhP a').addEventListener('click',e=>{e.preventDefault();if(typ
 })();
 /* /NH */
 </script>
-<script>(()=>{const w=innerWidth-document.documentElement.clientWidth;document.documentElement.style.setProperty('--sbw',w+'px');addEventListener('resize',()=>{if(!document.querySelector('.dkSheet.on'))document.documentElement.style.setProperty('--sbw',(innerWidth-document.documentElement.clientWidth)+'px')})})()/* TM: табы «Ещё» */
+<script>(()=>{const w=innerWidth-document.documentElement.clientWidth;document.documentElement.style.setProperty('--sbw',w+'px');addEventListener('resize',()=>{if(!document.querySelector('.dkSheet.on'))document.documentElement.style.setProperty('--sbw',(innerWidth-document.documentElement.clientWidth)+'px')})})()
+/* TM: табы «Ещё» */
 ;(()=>{const box=document.getElementById('tabs'),bar=box&&box.closest('.tabsbar');if(!box)return;
 const W=document.createElement('span');W.className='tmW';W.innerHTML='<button type="button" class="tmB" aria-haspopup="true" aria-expanded="false"><span class="tmT">Ещё<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></button><div class="tmM" role="menu"></div>';box.appendChild(W);
 const B=W.firstChild,M=W.lastChild,tabs=()=>[...box.querySelectorAll('.tab')];let busy=false,own=false;
 const close=()=>{M.classList.remove('on');B.setAttribute('aria-expanded','false')};
 B.addEventListener('click',e=>{e.stopPropagation();const o=!M.classList.contains('on');M.classList.toggle('on',o);B.setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{if(!W.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-M.addEventListener('click',()=>close());
-function fit(){if(busy)return;busy=true;const T=tabs();T.forEach(t=>t.classList.remove('tmHid'));W.classList.remove('on');
+M.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');close();if(a&&innerWidth>=768){const t=box.querySelector(`.tab[data-go="${a.dataset.go}"]`);if(t)fit(t)}});
+function fit(want){if(busy)return;busy=true;const T=tabs();T.forEach(t=>t.classList.remove('tmHid'));W.classList.remove('on');
  if(innerWidth<768){mob();busy=false;return}
- if(box.scrollWidth>box.clientWidth+1){W.classList.add('on');const sel=box.querySelector('.tab[aria-selected=true]');
-  for(let i=T.length-1;i>=0&&box.scrollWidth>box.clientWidth+1;i--){if(T[i]!==sel)T[i].classList.add('tmHid')}
+ if(box.scrollWidth>box.clientWidth+1){W.classList.add('on');const sel=box.querySelector('.tab[aria-selected=true]'),keep=new Set([sel,want&&want.nodeType?want:null]);
+  for(let i=T.length-1;i>=0&&box.scrollWidth>box.clientWidth+1;i--){if(!keep.has(T[i]))T[i].classList.add('tmHid')}
   M.innerHTML=T.filter(t=>t.classList.contains('tmHid')).map(t=>`<a role="menuitem" href="${t.getAttribute('href')}" data-go="${t.dataset.go}">${t.textContent}</a>`).join('')}
  busy=false;own=true;dispatchEvent(new Event('resize'));own=false}
 function mob(){const sel=box.querySelector('.tab[aria-selected=true]');if(sel){const l=sel.offsetLeft-box.offsetLeft,r=l+sel.offsetWidth;if(l<box.scrollLeft||r>box.scrollLeft+box.clientWidth)box.scrollTo({left:Math.max(0,l-48),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}fade()}
