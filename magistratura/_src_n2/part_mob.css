@@ -197,8 +197,8 @@ html.fsh-lock{overflow:hidden}
 }
 
 @media (max-width:370px){.zc .cg h3{font-size:14px!important}}
-/* FAQ на узком экране — без нумерации 01–0N, ответ от левого края */
-@media (max-width:1023px){
+/* FAQ на узком экране — без нумерации 01–0N, ответ от левого края (11.12: до 1279, как на планшете) */
+@media (max-width:1279px){
 #fq .fi .n{display:none}
 #fq .fi button{grid-template-columns:1fr 40px;column-gap:16px}
 #fq .fi .ans>div{padding-left:0}
@@ -351,3 +351,17 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .cbox .cfl :is(input,textarea)::placeholder{color:transparent}
 .cbox .btn,.cok .btn{height:56px}
 .cbox .cfl>span i{color:var(--color-text-hint)} /* 01.12 Василиса: «(необязательно)» бледнее */
+
+/* 11.12 Василиса: 1024–1279 — как на планшете (граница 1280 из шкалы 19.11, нового брейкпоинта нет) */
+@media (min-width:1024px) and (max-width:1279px){
+/* первый экран: даты под кнопками; экран выше на 100 (кнопки 56 → кнопки + 48 + даты 52) */
+.hM{height:calc(var(--u)*800 + 100px)!important}
+.hM .bar{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:48px}
+.hM .bar .dates{gap:32px}
+/* программы: только карточки по 2, без переключателя вида */
+.pl .vw{display:none!important}
+.pl .ls.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* вопросы: одной колонкой, заголовок над списком, до линии 40 */
+main.n2 .fqg,.fqg{grid-template-columns:1fr!important;gap:40px!important}
+main.n2 .fqg .st,.fqg .st{position:static;margin-top:0!important}
+}

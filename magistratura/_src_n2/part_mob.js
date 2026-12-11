@@ -5,7 +5,7 @@ if(ah&&b){const set=o=>{ah.classList.toggle('open',o);b.setAttribute('aria-expan
  ah.querySelectorAll('.anv a').forEach(a=>a.addEventListener('click',()=>set(false)));
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  ah.addEventListener('click',e=>{if(e.target===ah)set(false)})}
-const mq=matchMedia('(max-width:1023px)');let keep=null;
+const mq=matchMedia('(max-width:1279px)');let keep=null; /* 11.12: карточки до 1280 */
 const ap=()=>{if(typeof S==='undefined'||typeof draw!=='function')return;
  if(mq.matches){if(S.v!=='cards'){keep=S.v;S.v='cards';draw()}}
  else if(keep){S.v=keep;keep=null;draw()}};

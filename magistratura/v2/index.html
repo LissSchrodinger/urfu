@@ -1284,8 +1284,8 @@ html.fsh-lock{overflow:hidden}
 }
 
 @media (max-width:370px){.zc .cg h3{font-size:14px!important}}
-/* FAQ на узком экране — без нумерации 01–0N, ответ от левого края */
-@media (max-width:1023px){
+/* FAQ на узком экране — без нумерации 01–0N, ответ от левого края (11.12: до 1279, как на планшете) */
+@media (max-width:1279px){
 #fq .fi .n{display:none}
 #fq .fi button{grid-template-columns:1fr 40px;column-gap:16px}
 #fq .fi .ans>div{padding-left:0}
@@ -1438,6 +1438,20 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .cbox .cfl :is(input,textarea)::placeholder{color:transparent}
 .cbox .btn,.cok .btn{height:56px}
 .cbox .cfl>span i{color:var(--color-text-hint)} /* 01.12 Василиса: «(необязательно)» бледнее */
+
+/* 11.12 Василиса: 1024–1279 — как на планшете (граница 1280 из шкалы 19.11, нового брейкпоинта нет) */
+@media (min-width:1024px) and (max-width:1279px){
+/* первый экран: даты под кнопками; экран выше на 100 (кнопки 56 → кнопки + 48 + даты 52) */
+.hM{height:calc(var(--u)*800 + 100px)!important}
+.hM .bar{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:48px}
+.hM .bar .dates{gap:32px}
+/* программы: только карточки по 2, без переключателя вида */
+.pl .vw{display:none!important}
+.pl .ls.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* вопросы: одной колонкой, заголовок над списком, до линии 40 */
+main.n2 .fqg,.fqg{grid-template-columns:1fr!important;gap:40px!important}
+main.n2 .fqg .st,.fqg .st{position:static;margin-top:0!important}
+}
 /* 02.12 — решения дизайн-системы (Figma «Дизайн-система УрФУ», DIZ-67): код догоняет макет.
    Подключается последним (build.py). Значения — роли ДС режима Landing. */
 :root{
@@ -1643,7 +1657,7 @@ main.n2 .fi.op{padding-bottom:24px!important}
 main.n2 .fi .ans>div{padding-right:64px}
 main.n2 .fi .ans p{margin:0!important;max-width:none}
 main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>:first-child{margin-top:0!important;margin-bottom:0!important}
-/* 11.12, Василиса: между абзацами ответа 10 (10.12 обнулилось вместе с крайними полями); вопрос → ответ 16 и текст → линия 24 не меняются */ #fq .fi .ans>div>p+p{margin-top:10px!important} /* 11.12, Василиса: первый экран и кадры растут вместе с окном, пока не упрутся в ширину 1920 или в высоту окна: в окно вписывается первый экран вместе со срезом, 896 (кнопки и срез видны); меньше размера 1440 не становятся. Блок по центру, фон тянется */ @media (min-width:1441px){:root,.hM{--u:max(1px,min(calc(100vw/1440),calc(1920px/1440),calc(100vh/896)))!important}.hM{max-width:calc(var(--u)*1440);margin-inline:auto;--pad:max(40px,calc((var(--u)*1440 - 1360px)/2))!important}.top>svg.rays{height:calc(var(--u)*908)!important}.top:before{top:calc(var(--u)*640)!important;height:calc(var(--u)*270)!important}/* раскладка как в макете: кнопки прижаты к низу блока (поле 48 в масштабе, сами кнопки не растут), заголовки по центру между шапкой 72 и кнопками; на 1440 значения те же */.hM .t1{top:calc(8px + var(--u)*168)}.hM .t2{top:calc(8px + var(--u)*408)}.hM .bar{top:auto!important;bottom:calc(var(--u)*48 - 12px)}} /* 1440: колонка заголовка 540, как в макете */
+/* 1440: колонка заголовка 540, как в макете */
 @media (min-width:1280px){main.n2 .fqg{grid-template-columns:540px minmax(0,1fr)}}
 /* 10.12 вечер: запас под хвост «у» у градиентной строки не двигает раскладку (было +2–3 px на 768 и 375) */
 .zh .slz span+span{margin-bottom:-.08em}
@@ -2207,7 +2221,7 @@ if(ah&&b){const set=o=>{ah.classList.toggle('open',o);b.setAttribute('aria-expan
  ah.querySelectorAll('.anv a').forEach(a=>a.addEventListener('click',()=>set(false)));
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  ah.addEventListener('click',e=>{if(e.target===ah)set(false)})}
-const mq=matchMedia('(max-width:1023px)');let keep=null;
+const mq=matchMedia('(max-width:1279px)');let keep=null; /* 11.12: карточки до 1280 */
 const ap=()=>{if(typeof S==='undefined'||typeof draw!=='function')return;
  if(mq.matches){if(S.v!=='cards'){keep=S.v;S.v='cards';draw()}}
  else if(keep){S.v=keep;keep=null;draw()}};
