@@ -419,6 +419,7 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .bn .accent{background:var(--color-track-first-button)}.bn .accent b{color:var(--p-gray-100)}.bn .accent span{color:var(--p-gray-70)}
 .bn .dark{background:var(--color-level-master-text)}.bn .dark b,.bn .dark span{color:var(--p-white)}
 .bn .rings::before{content:"";position:absolute;left:60%;top:100%;width:420px;height:420px;translate:-50% -45%;border-radius:50%;background:radial-gradient(circle,var(--color-track-first-tint) 0 62px,transparent 63px 100px,var(--color-track-first-tint) 101px 128px,transparent 129px 177px,var(--color-track-first-tint) 178px 210px,transparent 211px);opacity:.7}
+@media (min-width:1200px){.bn{grid-auto-rows:1fr}}
 @media (max-width:1199px){.bn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.bn{grid-template-columns:minmax(0,1fr)}.bn .w2{grid-column:auto}.bn>div{min-height:0}}
 
