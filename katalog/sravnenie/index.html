@@ -370,6 +370,8 @@ h1{font:600 var(--text-heading-m);margin:0 0 var(--spacing-24);letter-spacing:-.
 .slot:hover{background:var(--color-surface-tertiary)}
 /* Т-2: лимит 5 программ — «+» неактивен, причина в подсказке (12.12) */
 .slw{position:relative;align-self:start}
+/* «+» всегда в правой части панели, и в пустом состоянии (Василиса, 12.12) */
+.none .slw{grid-column:-2/-1}
 .pc small.in{color:var(--color-text-secondary);margin-top:calc(-1*var(--spacing-8));margin-bottom:var(--spacing-12)}
 .lv.phd{background:var(--color-level-phd-bg);color:var(--color-level-phd-text)}
 /* Т-3, Т-4: испытания документом, стоимость ссылкой (12.12) */
@@ -544,7 +546,7 @@ function render(){
   const ps=sel.map(i=>P.find(p=>p.id==i)),rest=P.filter(p=>(p.path||'first')===path&&!sel.includes(p.id)),many=ps.length>4;
   document.querySelectorAll('.seg button').forEach(b=>{const k=b.dataset.path;b.setAttribute('aria-pressed',k===path);const n=k===path?ps.length:(SEL[k]||[]).length;b.querySelector('i').textContent=n;b.disabled=!P.some(p=>(p.path||'first')===k)});
   const t=$('tbl'),full=ps.length>=5,slot=rest.length>0;
-  t.style.setProperty('--tpl',`repeat(${Math.max(ps.length,1)},minmax(${many||mobile()?248:220}px,1fr))${slot?' 56px':''}`);
+  t.style.setProperty('--tpl',`${ps.length?`repeat(${ps.length},minmax(${many||mobile()?248:220}px,1fr))`:'minmax(0,1fr)'}${slot?' 56px':''}`);t.classList.toggle('none',!ps.length);
   t.classList.toggle('many',many);t.classList.toggle('sci',path==='science');
   const open=!!document.querySelector('#pop:not([hidden])'),sp=slot?'<span></span>':'';
   let same=0,h=`<div class="stick" id="stick"><div class="g head"><div class="ctl"><label class="sw"><input type="checkbox" id="diff" ${st.diff?'checked':''}><span></span>Только различия</label><div class="pop-wrap"><button type="button" class="btn" id="cfg" aria-expanded="${open}" aria-controls="pop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>Строки <b>${TOT()-st.off.filter(k=>G.some(g=>g.r.some(r=>r.k==k))).length} из ${TOT()}</b></button><div class="pop" id="pop" ${open?'':'hidden'}></div></div></div><div class="cw"><div class="cols">${ps.map(p=>`<div class="pc"><span class="lv${p.lv?' phd':''}">${p.lv||'Бакалавриат'}</span><small>${p.c}</small><b>${p.n}</b>${ps.some(o=>o!==p&&o.n===p.n&&o.c===p.c)?`<small class="in">${p.instFull||p.inst}</small>`:''}<a href="${p.href||'#'}">Открыть</a><button type="button" class="rm" data-rm="${p.id}" aria-label="Убрать из сравнения: ${p.n}">${X}</button></div>`).join('')}${slot?`<span class="slw">${full?'<span class="tip" role="tooltip" id="tipf">Сравнить можно до 5 программ. Убери одну, чтобы добавить другую</span>':''}<button type="button" class="slot" ${full?'aria-disabled="true" aria-describedby="tipf"':'data-add'} aria-label="Добавить программу" aria-expanded="${adding}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></span>`:''}</div></div><div class="pop add" id="add" ${adding&&slot?'':'hidden'}></div></div></div>`;
