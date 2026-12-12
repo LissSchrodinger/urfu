@@ -1571,6 +1571,8 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-lv]');if(c){const i=+c.dataset.lv;if(offs.has(i))offs.delete(i);else if(offs.size<PATHS[cp].lv.length-1)offs.add(i);draw2();return}
   const pk=e.target.closest('[data-pick]');if(pk){const pop=pk.nextElementSibling,o=pop.hidden;pop.hidden=!o;pk.setAttribute('aria-expanded',o)}
 });
+/* 12.12: ?put=0|1|2 — каталог с выбранным путём (ссылка из крошек страницы программы) */
+try{const q=new URLSearchParams(location.search).get('put');if(q!==null&&PATHS[+q])cp=+q}catch(e){}
 draw2();
 
 (()=>{const vb=f2.querySelector('.vB'),tw=document.getElementById('tweak');if(!tw)return;const cs=getComputedStyle(vb),cf=getComputedStyle(f2);const def={};const tgt=r=>r.dataset.el==='frame'?f2:vb;
@@ -2254,7 +2256,7 @@ const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d==1?a:d
 const fmNum=f=>[[f.b,pl(f.b,'бюджетное место','бюджетных места','бюджетных мест')],[f.p,pl(f.p,'платное место','платных места','платных мест')]].map(([n,t])=>`<div><b${n?'':' class="z"'}>${n||'—'}</b><span>${t}</span></div>`).join('');
 const fmCost=(P,f)=>f.price?`<small>Стоимость</small><b class="p5pr">${f.price}</b><em>${f.psub}</em>`:`<div class="p5l"><a href="${P.cost}" target="_blank" rel="noopener" class="p5cl">Стоимость и скидки<svg class="p5ai" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>`;
 const qsN=(b,p)=>[[b,pl(b,'бюджетное место','бюджетных места','бюджетных мест')],[p,pl(p,'платное место','платных места','платных мест')]].map(([n,t])=>`<div><b${n?'':' class="z"'}>${n||'—'}</b><span>${t}</span></div>`).join('');
-const html=P=>{const c=PAL[P.g];const F=P.fm&&P.fm[0];return `<nav class="p5bc" aria-label="Путь"><button type="button" data-p5back>Каталог</button><span>${P.crumb[0]}</span><span title="${P.n}">${P.n}</span></nav>
+const html=P=>{const c=PAL[P.g];const F=P.fm&&P.fm[0];return `<nav class="p5bc" aria-label="Путь"><button type="button" data-p5back>Каталог</button><span><button type="button" data-p5back data-tile="${P.g}">${P.crumb[0]}</button></span><span title="${P.n}">${P.n}</span></nav>
 <div class="p5r">
  <div class="p5w" style="--w-gl:${["rgba(84,18,52,.42)","rgba(29,14,90,.5)","rgba(3,48,56,.45)"][P.g]};--w-ink:${c.ink};--w-dim:${c.dim};--w-ln:${c.ln};--w-pl:${c.pl};background:${c.bg}">${svg()}
   <div class="p5pl"><span class="p5p">${P.crumb[1]}</span>${P.open?`<span class="p5p" tabindex="0" data-tip="${TIP}"><svg class="p5ii" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Индивидуальная траектория</span>`:''}</div>
