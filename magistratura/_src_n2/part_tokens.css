@@ -48,7 +48,7 @@
   --color-text-secondary:var(--p-lilac-60);
   --color-text-tertiary:var(--p-lilac-50);
   --color-text-hint:var(--p-lilac-45);/* 01.12 Василиса: бледнее tertiary, но AA */
-  --color-text-disabled:var(--p-lilac-40);
+  --color-text-disabled:var(--p-lilac-40);--color-text-disabled-subtle:var(--p-lilac-35);
   --color-text-accent:var(--p-violet-70);
   --color-text-accent-warm:var(--p-peach-50);     /* даты (контраст 2,4–3,4 — решение 16.11) */
   --color-text-link:var(--p-raspberry-70);

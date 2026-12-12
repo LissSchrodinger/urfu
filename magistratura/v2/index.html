@@ -172,7 +172,7 @@ button.btn{border:0;font-family:Golos;cursor:pointer}
   --color-text-secondary:var(--p-lilac-60);
   --color-text-tertiary:var(--p-lilac-50);
   --color-text-hint:var(--p-lilac-45);/* 01.12 Василиса: бледнее tertiary, но AA */
-  --color-text-disabled:var(--p-lilac-40);
+  --color-text-disabled:var(--p-lilac-40);--color-text-disabled-subtle:var(--p-lilac-35);
   --color-text-accent:var(--p-violet-70);
   --color-text-accent-warm:var(--p-peach-50);     /* даты (контраст 2,4–3,4 — решение 16.11) */
   --color-text-link:var(--p-raspberry-70);
@@ -699,7 +699,7 @@ section{scroll-margin-top:72px}
 .pgn button{min-width:40px;height:40px;padding:0 6px;border:0;border-radius:12px;background:transparent;color:var(--color-text-secondary);font:500 14px/20px Golos;font-variant-numeric:tabular-nums;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
 .pgn button:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
 .pgn button.on,.pgn button.on:hover{background:var(--color-surface-contrast);color:var(--color-text-on-media)}
-.pgn button:disabled{opacity:.3;cursor:default;background:transparent}
+.pgn button:disabled{color:var(--color-text-disabled-subtle);cursor:default;background:transparent}
 .pgd{width:28px;text-align:center;color:var(--color-text-tertiary)}
 .pgc{font:400 14px/20px Golos;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
 

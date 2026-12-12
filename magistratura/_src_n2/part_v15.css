@@ -53,7 +53,7 @@ section{scroll-margin-top:72px}
 .pgn button{min-width:40px;height:40px;padding:0 6px;border:0;border-radius:12px;background:transparent;color:var(--color-text-secondary);font:500 14px/20px Golos;font-variant-numeric:tabular-nums;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
 .pgn button:hover{background:var(--color-surface-sunken);color:var(--color-text-primary)}
 .pgn button.on,.pgn button.on:hover{background:var(--color-surface-contrast);color:var(--color-text-on-media)}
-.pgn button:disabled{opacity:.3;cursor:default;background:transparent}
+.pgn button:disabled{color:var(--color-text-disabled-subtle);cursor:default;background:transparent}
 .pgd{width:28px;text-align:center;color:var(--color-text-tertiary)}
 .pgc{font:400 14px/20px Golos;color:var(--color-text-tertiary);font-variant-numeric:tabular-nums}
 
