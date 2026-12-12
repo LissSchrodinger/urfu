@@ -611,6 +611,7 @@ a.row1:hover b,a.row1:hover svg{color:var(--color-text-link)}
 .more svg{transition:transform .3s}
 .names{display:flex;flex-wrap:wrap;gap:var(--spacing-8)}
 /* отзывы: карусель с веером и мозаика (Figma: ReviewSlide, ReviewCard) */
+.rq[hidden]{display:none}.rq[hidden]+.rvm{margin-top:0} /* 12.12: карусель скрыта (Василиса) */
 .rq{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center}
 .rqS{grid-column:2;display:grid;position:relative;touch-action:pan-y}
 .rqS>*{grid-area:1/1;justify-self:center}
@@ -1617,7 +1618,7 @@ const RPH={"Анна Зверева": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 const RQ=r=>{const a=r.t[0],m=a.length>240&&a.match(/^(.{20,}?[.!?…])\s/);return m?[m[1],[a.slice(m[0].length),...r.t.slice(1)]]:[a,r.t.slice(1)]};
 const RC=(r,c,i)=>{const [q,b]=RQ(r),p=RPH[r.n];return `<article class="${c}"${i!=null?` data-i="${i}"`:''}><div class="rqM" aria-hidden="true">”</div><blockquote>${esc(q)}</blockquote>${b.length?`<div class="rbx"><div class="rb"><div>${b.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div><button class="more"><span>Читать полностью</span>${chev}</button></div>`:''}<div class="rw">${p?`<img class="ph" src="${p}" alt="">`:''}<div><div class="nm">${r.n}</div><div class="rl">${r.r}</div></div></div></article>`};
 const RVF=()=>D.reviews.filter(r=>RPH[r.n]);
-const RVM=()=>{const L=D.reviews.filter(r=>!RPH[r.n]),C=[[],[]],h=[0,0];L.forEach(r=>{const k=h[0]<=h[1]?0:1;C[k].push(r);h[k]+=Math.min(RQ(r)[0].length,200)+r.r.length*.5+400});return C};
+const RVM=()=>{const L=D.reviews /* 12.12: карусель скрыта, в мозаике все отзывы; было .filter(r=>!RPH[r.n]) */,C=[[],[]],h=[0,0];L.forEach(r=>{const k=h[0]<=h[1]?0:1;C[k].push(r);h[k]+=Math.min(RQ(r)[0].length,200)+r.r.length*.5+400});return C};
 P.people=()=>{const Y=[...new Set(Object.keys(D.ts_all).map(k=>k.split('-')[0]))].sort().reverse();const R0=D.reviews.find(r=>r.n.startsWith('Марк'));return `
 <section class="sec" hidden>${SH('Лучшие студенты','10 % лучших по рейтингам весеннего семестра — списки собираются автоматически')}
  <div class="tools"><div class="seg" id="tsy">${Y.map((y,i)=>`<button data-y="${y}" aria-pressed="${!i}">${y}/${String(+y+1).slice(2)}</button>`).join('')}</div><div class="seg" id="crs">${['Все',1,2,3,4].map((c,i)=>`<button data-c="${i?c:0}" aria-pressed="${!i}">${i?c+' курс':c}</button>`).join('')}</div></div>
@@ -1628,7 +1629,7 @@ P.people=()=>{const Y=[...new Set(Object.keys(D.ts_all).map(k=>k.split('-')[0]))
  <div class="g2"><div class="card"><div class="num"><b>11</b><span>студентов и выпускников — стипендиаты Правительства РФ (ИнЭУ — 30 из УрФУ)</span></div><div class="names" style="margin-top:var(--spacing-16)">${D.science.gov.map(n=>`<span class="chip">${n}</span>`).join('')}</div></div>
  <div class="card"><div class="num"><b>1 из 60</b><span>стипендиатов фонда «Система»</span></div><p class="cs" style="margin-top:var(--spacing-16)">${D.science.sys}</p></div></div></section>
 <section class="sec"><!-- заголовок скрыт: ${SH('Отзывы выпускников',`${D.reviews.length} отзывов — где работают и что пригодилось`)} -->
- <div class="rq" role="region" aria-roledescription="карусель" aria-label="Избранные отзывы"><button class="rqB" id="rqP" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+ <div class="rq" hidden role="region" aria-roledescription="карусель" aria-label="Избранные отзывы"><button class="rqB" id="rqP" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
  <div class="rqS" id="rqS">${[[231,'rqF f2',.4],[141,'rqF',.55]].flatMap(([x,c,o])=>[-1,1].map(d=>`<i class="${c}" aria-hidden="true" style="transform:translateX(${d*x}px);opacity:${o}"></i>`)).join('')}${RVF().map((r,i)=>RC(r,'rqC',i)).join('')}</div>
  <button class="rqB" id="rqX" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
  <div class="rqN" id="rqN" aria-live="polite"></div></div>
