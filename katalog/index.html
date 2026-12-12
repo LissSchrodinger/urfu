@@ -889,11 +889,12 @@ html[data-hv] .rp{transition:none!important}
 .p5bc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .p5bc button:hover{color:var(--w-ink)}
 .p5bc span::before{content:"/";margin-right:var(--spacing-6)}
+.p5bc{min-width:0}.p5bc>*{flex:none;white-space:nowrap}.p5bc span:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p5pl{display:flex;gap:var(--spacing-8)}.p5p .p5ii{flex:none;margin-right:var(--spacing-6)}.p5p:has(>.p5ii){padding-left:var(--spacing-10)}
 .p5p{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 var(--spacing-12);border-radius:var(--radius-8);background:var(--w-gl);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 14px/1 var(--font-family-base)}
 .p5p[data-tip]{cursor:help}
 .p5w h1{margin:var(--spacing-16) 0 0;max-width:none;font:600 56px/60px var(--font-family-base);letter-spacing:-.02em}
-.p5d{margin-top:var(--spacing-12);font:600 16px/24px var(--font-family-base);color:var(--w-ink)}
+.p5d{margin-top:var(--spacing-12);font:var(--text-title-s);font-weight:600;color:var(--w-ink)}
 .p5n{margin-top:auto;align-self:flex-end;display:flex;padding-top:var(--spacing-32)}
 
 .p5n div{padding:0 var(--spacing-20);text-align:right}
@@ -2253,7 +2254,7 @@ const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const d=n%10;return n>10&&n<20?c:d==1?a:d
 const fmNum=f=>[[f.b,pl(f.b,'бюджетное место','бюджетных места','бюджетных мест')],[f.p,pl(f.p,'платное место','платных места','платных мест')]].map(([n,t])=>`<div><b${n?'':' class="z"'}>${n||'—'}</b><span>${t}</span></div>`).join('');
 const fmCost=(P,f)=>f.price?`<small>Стоимость</small><b class="p5pr">${f.price}</b><em>${f.psub}</em>`:`<div class="p5l"><a href="${P.cost}" target="_blank" rel="noopener" class="p5cl">Стоимость и скидки<svg class="p5ai" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg></a></div>`;
 const qsN=(b,p)=>[[b,pl(b,'бюджетное место','бюджетных места','бюджетных мест')],[p,pl(p,'платное место','платных места','платных мест')]].map(([n,t])=>`<div><b${n?'':' class="z"'}>${n||'—'}</b><span>${t}</span></div>`).join('');
-const html=P=>{const c=PAL[P.g];const F=P.fm&&P.fm[0];return `<nav class="p5bc" aria-label="Путь"><button type="button" data-p5back>Каталог</button><span>${P.crumb[0]}</span><span>${P.crumb[1]}</span></nav>
+const html=P=>{const c=PAL[P.g];const F=P.fm&&P.fm[0];return `<nav class="p5bc" aria-label="Путь"><button type="button" data-p5back>Каталог</button><span>${P.crumb[0]}</span><span title="${P.n}">${P.n}</span></nav>
 <div class="p5r">
  <div class="p5w" style="--w-gl:${["rgba(84,18,52,.42)","rgba(29,14,90,.5)","rgba(3,48,56,.45)"][P.g]};--w-ink:${c.ink};--w-dim:${c.dim};--w-ln:${c.ln};--w-pl:${c.pl};background:${c.bg}">${svg()}
   <div class="p5pl"><span class="p5p">${P.crumb[1]}</span>${P.open?`<span class="p5p" tabindex="0" data-tip="${TIP}"><svg class="p5ii" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Индивидуальная траектория</span>`:''}</div>
