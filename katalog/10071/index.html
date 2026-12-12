@@ -1639,7 +1639,10 @@ const RVF=()=>D.reviews.filter(r=>RPH[r.n]);
 /* 12.12: пробелы перед знаками препинания убраны во всех отзывах (Василиса); главный — флаг f из админки, без флага — первый */
 D.reviews.forEach(r=>{r.t=r.t.map(t=>t.replace(/[ \u00a0]+([,.;:!?])/g,'$1'));r.r=r.r&&r.r.replace(/[ \u00a0]+([,.;:!?])/g,'$1')});
 const RFT=((D.reviews.find(r=>r.f)||D.reviews[0])||{}).n;
-const RF=()=>{const r=D.reviews.find(x=>x.n===RFT);if(!r)return '';const [q,b]=RQ(r),p=RPH[r.n],ty=t=>esc(t).replace(/\s+([,.;:!?])/g,'$1');
+/* 12.12: крупно в главном — первое предложение; короче 60 знаков — плюс второе; остальное — в текст (Василиса) */
+const RS=t=>{const re=/[.!?…]+["»”)]*\s+(?=[«"„(]?[A-ZА-ЯЁ0-9])/g;let m;while((m=re.exec(t))){const pre=t.slice(0,m.index),w=((pre.match(/(\S+)$/)||['',''])[1]).replace(/[^A-Za-zА-Яа-яЁё.]/g,'');if(/^(т\.?к|т\.?е|т\.?д|т\.?п|г|гг|им|ул|др|руб|тыс|млн|млрд|проф|акад|доц|англ|напр|см|ст|св)\.?$/i.test(w)||/^([A-ZА-ЯЁ]\.?)+$/.test(w)||pre.length<20)continue;const e=m.index+m[0].trimEnd().length;return [t.slice(0,e),t.slice(e).trim()]}return [t,'']};
+const RFQ=r=>{let [q,rest]=RS(r.t[0]);if(q.length<60&&rest){const [q2,r2]=RS(rest);q=q+' '+q2;rest=r2}return [q,[rest,...r.t.slice(1)].filter(Boolean)]};
+const RF=()=>{const r=D.reviews.find(x=>x.n===RFT);if(!r)return '';const [q,b]=RFQ(r),p=RPH[r.n],ty=t=>esc(t).replace(/\s+([,.;:!?])/g,'$1');
 return `<h2 class="rvh">Что выпускники говорят <span>о нашей программе</span></h2><article class="rvf">${p?`<img class="hp" src="${p}" alt="" loading="lazy">`:''}<div class="bd"><blockquote>«${ty(q).replace(/\.$/,'')}»</blockquote>${b.length?`<div class="rb"><div>${b.map(t=>`<p>${ty(t)}</p>`).join('')}</div></div><button class="more"><span>Читать полностью</span>${chev}</button>`:''}<div class="au">${p?`<img class="ph" src="${p}" alt="">`:''}<div><div class="nm">${r.n}</div><div class="rl">${r.r}</div></div></div></div></article>`};
 const RVM=()=>{const L=D.reviews.filter(r=>r.n!==RFT) /* 12.12: карусель скрыта; в мозаике все, кроме главного */,C=[[],[]],h=[0,0];L.forEach((r,i)=>{r._i=i;const k=h[0]<=h[1]?0:1;C[k].push(r);h[k]+=Math.min(RQ(r)[0].length,200)+r.r.length*.5+400});return C};
 P.people=()=>{const Y=[...new Set(Object.keys(D.ts_all).map(k=>k.split('-')[0]))].sort().reverse();const R0=D.reviews.find(r=>r.n.startsWith('Марк'));return `
