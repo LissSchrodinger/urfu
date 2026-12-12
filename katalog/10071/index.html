@@ -513,7 +513,15 @@ a.row1:hover b,a.row1:hover svg{color:var(--color-text-link)}
 .evY{display:flex;gap:var(--spacing-24);padding:28px 0}.evY+.evY{border-top:1px solid var(--color-border-primary)}
 .evY .y{width:200px;flex:none;font:var(--text-heading-m);font-weight:600;color:var(--color-track-accent,var(--color-text-link))}
 .evY .rows{flex:1;min-width:0}
-.evR{display:flex;align-items:center;gap:var(--spacing-24);padding:12px 0;color:inherit;text-decoration:none;min-height:80px;box-sizing:border-box}.evR+.evR{border-top:1px solid var(--color-border-primary)}
+.evR{display:flex;align-items:center;gap:var(--spacing-24);padding:12px 0;color:inherit;text-decoration:none;min-height:80px;box-sizing:border-box}.evR+.evR,.evL+.evR{border-top:1px solid var(--color-border-primary)}
+.evL{display:flex;gap:var(--spacing-24);padding:20px 0 40px;color:inherit;text-decoration:none}
+.evL .d{width:170px;flex:none;font:var(--text-body-s);color:var(--color-text-tertiary)}
+.evL .c{flex:1;min-width:0;max-width:760px;display:flex;flex-direction:column;gap:var(--spacing-12)}
+.evL img{width:100%;aspect-ratio:760/428;height:auto;object-fit:cover;border-radius:var(--radius-16);display:block;margin-bottom:8px}
+.evL .t{font:var(--text-title-xl);font-weight:500}
+.evL .l{font:var(--text-body-m);color:var(--color-text-secondary)}
+.evL .lnk{align-self:flex-start}
+.evL:hover .t{color:var(--color-text-link)}
 .evR .d{width:170px;flex:none}.evR .t{flex:1;min-width:0;font:var(--text-title-s);font-weight:600}.evR:hover .t{color:var(--color-text-link)}
 .evR img{width:112px;height:76px;flex:none;border-radius:8px;object-fit:cover;display:block;background:var(--color-surface-secondary)}
 .evR img.fit,.evg img.fit{object-fit:contain;background:var(--color-surface-primary)}
@@ -533,7 +541,7 @@ a.row1:hover b,a.row1:hover svg{color:var(--color-text-link)}
 .evLk{display:flex;flex-direction:column;gap:4px;padding:12px 0;color:inherit;text-decoration:none}.evLk+.evLk{border-top:1px solid var(--color-border-primary)}
 .evLk .d{font:var(--text-body-s);color:var(--color-text-secondary)}.evLk .t{font:var(--text-body-s);font-weight:600}.evLk:hover .t{color:var(--color-text-link)}
 @media (max-width:1023px){.evA{flex-direction:column;gap:var(--spacing-40)}.evAL{max-width:none;width:100%}.evMore{flex:none;width:100%}}
-@media (max-width:767px){.evF{flex-direction:column}.evF>img{width:100%;height:auto;aspect-ratio:4/3}.evF .tx{padding:var(--spacing-24)}.evF .t{font:var(--text-title-l);font-weight:500}
+@media (max-width:767px){.evL{flex-direction:column;gap:var(--spacing-8);padding:4px 0 24px}.evL .d{width:auto}.evL .t{font:var(--text-title-l);font-weight:500}.evL .l{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.evF{flex-direction:column}.evF>img{width:100%;height:auto;aspect-ratio:4/3}.evF .tx{padding:var(--spacing-24)}.evF .t{font:var(--text-title-l);font-weight:500}
 .evC{padding:4px var(--spacing-20)}.evY{flex-direction:column;gap:var(--spacing-8);padding:var(--spacing-24) 0}.evY .y{width:auto;font:var(--text-heading-s);font-weight:600}
 .evR{display:grid;grid-template-columns:minmax(0,1fr) 88px;column-gap:var(--spacing-16);row-gap:4px;align-items:start}.evR .d{width:auto;grid-column:1;grid-row:1;align-self:end}.evR .t{grid-column:1/-1;grid-row:2;font:var(--text-body-m);font-weight:600}.evR img{grid-column:2;grid-row:1;width:88px;height:60px}.evR .d:empty{display:none}
 .evAT{font:var(--text-heading-s);font-weight:600}.evMore{padding:var(--spacing-20)}}
@@ -1764,7 +1772,7 @@ const evGrid=b=>{const n=b.g.length,k=n==1?1:n==2||n==4?2:n==5?5:3;const tile=f=
 const evLnk=s=>s.replace(/https?:\/\/[^\s<)]+[^\s<).,;]/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const evBlock=b=>b.g?evGrid(b):b.ul?`<ul class="evUl">${b.ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<div class="evP">${b.p.map(x=>`<p>${evLnk(esc(x))}</p>`).join('')}</div>`;
 const evArticle=i=>{const e=EVD[i],more=EVD.map((x,j)=>[x,j]).filter(([x,j])=>x.y==e.y&&j!=i);return `<section class="sec evA"><div class="evAL"><a class="evBack" href="#events" data-evb><svg class="i" viewBox="0 0 20 20"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span>Все события</span></a><div class="evAH"><div class="evAD">${e.d||e.y}</div><h1 class="evAT">${esc(e.t)}</h1></div><div class="evAB">${e.b.reduce((a,b)=>{if(b.g)a.push([b]);else if(a.length&&!a[a.length-1][0].g)a[a.length-1].push(b);else a.push([b]);return a},[]).map(g=>g[0].g?evBlock(g[0]):`<div class="evT">${g.map(evBlock).join('')}</div>`).join('')}</div></div>${more.length?`<aside class="evMore"><h3>Ещё в ${e.y}</h3><div>${more.map(([x,j])=>`<a href="#events" class="evLk" data-ev="${j}">${x.d?`<span class="d">${x.d}</span>`:''}<span class="t">${esc(x.t)}</span></a>`).join('')}</div></aside>`:''}</section>`};
-const evList=()=>{const f=EVD[0],ys=[...new Set(EVD.slice(1).map(e=>e.y))];return `<section class="sec evS"><a class="evF" href="#events" data-ev="0"><img src="${EVI[f.i]}" alt=""><div class="tx"><div class="d">${f.d}</div><div class="t">${esc(f.t)}</div><div class="l">${esc(f.b.find(b=>b.p).p[0])}</div><span class="lnk"><span>Читать полностью</span>${arr}</span></div></a>${ys.length?`<div class="evC">${ys.map(y=>`<div class="evY"><div class="y">${y}</div><div class="rows">${EVD.map((e,j)=>[e,j]).filter(([e,j])=>j>0&&e.y==y).map(([e,j])=>`<a class="evR" href="#events" data-ev="${j}"><span class="d">${e.d}</span><span class="t">${esc(e.t)}</span><img src="${EVI[e.i]}" alt=""${/q0|sar/.test(e.i)?' class="fit"':''}></a>`).join('')}</div></div>`).join('')}</div>`:''}</section>`};
+const evList=()=>{const f=EVD[0],ys=[...new Set(EVD.map(e=>e.y))],lead=`<a class="evL" href="#events" data-ev="0"><span class="d">${f.d}</span><span class="c"><img src="${EVI[f.i]}" alt=""><span class="t">${esc(f.t)}</span><span class="l">${esc(f.b.find(b=>b.p).p[0])}</span><span class="lnk"><span>Читать полностью</span>${arr}</span></span></a>`;return `<section class="sec evS"><div class="evC">${ys.map(y=>`<div class="evY"><div class="y">${y}</div><div class="rows">${y==f.y?lead:''}${EVD.map((e,j)=>[e,j]).filter(([e,j])=>j>0&&e.y==y).map(([e,j])=>`<a class="evR" href="#events" data-ev="${j}"><span class="d">${e.d}</span><span class="t">${esc(e.t)}</span><img src="${EVI[e.i]}" alt=""${/q0|sar/.test(e.i)?' class="fit"':''}></a>`).join('')}</div></div>`).join('')}</div></section>`};
 P.events=()=>`<div id="evRoot">${EVO<0?evList():evArticle(EVO)}</div>`;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ev],[data-evb]');if(!a||!a.closest('#pg-events'))return;e.preventDefault();EVO=a.hasAttribute('data-evb')?-1:+a.dataset.ev;$('#evRoot').outerHTML=P.events();const y=$('#tbA').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y,behavior:'instant'})});
 
