@@ -1592,7 +1592,7 @@ const P={};
 const telHref=t=>"tel:"+t.replace(/[^\d+]/g,"");
 const OV2=()=>{/* бенто: сначала 4 ключевые цифры, затем остальные из групп без повторов; одна широкая, чтобы сетка 3 колонки закрывалась */
  const all=[...D.key,...D.stats.flatMap(g=>g[1]).filter(s=>!D.key.some(k=>k[0]===s[0]&&k[1]===s[1]))];
- const ST=['dark','','accent','','tint w2','','rings','','','','tint'];
+ const ST=['dark','','rings','','tint w2','','','','','','accent'];
  return `<section class="sec">${SH('Программа в цифрах')}
  <div class="bn">${all.map((s,i)=>`<div class="${ST[i]||''}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></section>`};
 P.overview=()=>{const ct=[H.tel?`<a href="${telHref(H.tel)}"><svg class="i s" viewBox="0 0 16 16"><path d="M3 2.5h3l1 3-1.6 1a8 8 0 0 0 4 4l1-1.6 3 1v3A1.5 1.5 0 0 1 11.9 14 11 11 0 0 1 2 4.1 1.5 1.5 0 0 1 3 2.5z"/></svg>${H.tel}</a>`:"",H.mail?`<a href="mailto:${H.mail}"><svg class="i s" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M2.5 4.5 8 8.5l5.5-4"/></svg>${H.mail}</a>`:"",D.addr?`<span><svg class="i s" viewBox="0 0 16 16"><path d="M8 14.5s4.5-4.2 4.5-7.8a4.5 4.5 0 0 0-9 0c0 3.6 4.5 7.8 4.5 7.8z"/><circle cx="8" cy="6.7" r="1.6"/></svg>${D.addr}</span>`:""].join("");
