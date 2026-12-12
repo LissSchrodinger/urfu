@@ -1422,8 +1422,8 @@ html:has(.dkSheet.on){overflow:hidden;padding-right:var(--sbw,0px)}
 /* Тост после очистки сравнения: «Отменить» возвращает (Василиса 12.12, вариант B — стекло, как плашка) */
 .tst{position:fixed;z-index:31;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:var(--spacing-12);height:56px;padding:0 var(--spacing-8) 0 var(--spacing-20);border-radius:var(--radius-20);background:var(--color-surface-glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--effect-shadow-l);color:var(--color-text-primary);font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;animation:tsIn .45s cubic-bezier(.2,.8,.2,1) both}
 .tst[hidden]{display:none}
-.tst .tu{height:40px;padding:0 var(--spacing-16);border:0;border-radius:var(--radius-12);background:var(--color-surface-sunken);color:var(--color-text-primary);font:inherit;font-weight:600;cursor:pointer;transition:background .2s}
-.tst .tu:hover{background:var(--color-border-primary)}
+.tst .tu{height:40px;padding:0 var(--spacing-16);border:0;border-radius:var(--radius-12);background:none;box-shadow:inset 0 0 0 1px var(--color-border-primary);color:var(--color-text-primary);font:inherit;font-weight:600;cursor:pointer;transition:background .2s}
+.tst .tu:hover{background:var(--color-surface-sunken)}
 @keyframes tsIn{from{transform:translate(-50%,16px);opacity:0}}
 @keyframes tsInM{from{transform:translateY(16px);opacity:0}}
 @media (max-width:767px){.tst{left:var(--spacing-16);right:var(--spacing-16);transform:none;bottom:calc(var(--spacing-16) + env(safe-area-inset-bottom,0px));height:auto;min-height:56px;padding:var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--spacing-16);gap:var(--spacing-8);white-space:normal;background:var(--color-surface-elevated);-webkit-backdrop-filter:none;backdrop-filter:none;animation-name:tsInM}.tst span{flex:1}.tst .tu{height:44px}}
