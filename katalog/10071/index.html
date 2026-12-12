@@ -1695,9 +1695,6 @@ function drawTS(){const box=$('#rt');if(!box)return;const ts=D.ts_all[TSS.y+'-'+
 
 P.events=()=>{const V=D.videos2,play=`<svg viewBox="0 0 20 20"><path d="M7 5.5v9c0 .6.6.9 1.1.6l7-4.5a.7.7 0 0 0 0-1.2l-7-4.5C7.6 4.6 7 4.9 7 5.5z"/></svg>`;return `
 <section class="sec">${sh('События')}<div class="ev">${D.events_next.map((e,i)=>`<div class="card evc"><img src="${D.ev_ph[i]}" alt="" loading="lazy"><div class="dt">${e[0]}</div><div class="ct">${e[1]}</div><div class="cs">${e[2]}</div></div>`).join('')}</div></section>
-<section class="sec">${SH('Итоги семестров','Что произошло на программе',L(SRC+'pages/events/','Полная хроника'))}
- ${D.sem.map(s=>`<div class="grp2"><h3>${s[0]}</h3>${(D.sem_ph[s[0]]||[]).length?`<div class="sph">${D.sem_ph[s[0]].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}</div>`:''}<div class="rows card">${s[1].map(c=>`<div class="row1 ev1"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div></div>`).join('')}
- <div class="grp2"><h3>Архив</h3><div class="arch">${D.sem_arch.map(y=>`<a class="ac" href="${SRC}pages/events/" target="_blank" rel="noopener"><img src="${D.arch_ph[y]}" alt="" loading="lazy"><span class="lnk"><span>События ${y}</span>${ext}</span></a>`).join('')}</div></div></section>
 <section class="sec">${SH('Видео',`${V.length} роликов в VK Видео — новые первыми`,L(SRC+'videos/','На сайте программы'))}
  <div class="vbig">${V.slice(0,3).map(v=>`<a class="vb" href="${SRC}videos/" target="_blank" rel="noopener"><span class="pv">${play}</span><span class="dt">${v[1]}</span><span class="ct">${v[0]}</span></a>`).join('')}</div>
  <div class="vids">${V.slice(3).map(v=>`<a class="card vid cl" href="${SRC}videos/" target="_blank" rel="noopener"><span class="pv">${play}</span><span>${v[1]?`<span class="dt">${v[1]}</span>`:''}<span>${v[0]}</span></span></a>`).join('')}</div></section>`};
