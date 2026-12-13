@@ -1028,6 +1028,8 @@ mark{background:var(--color-accent-tint);color:inherit;border-radius:var(--radiu
 .tShT{display:flex;flex-direction:column;gap:var(--spacing-8);min-width:0}
 .tShN{font:var(--text-title-m);font-weight:600}
 .tShT .tM{white-space:normal}
+/* 13.12 телефон: строка преподавателя — фото слева, справа ФИО, должность (2 строки), награды, предметы */
+@media (max-width:767px){.tR{grid-template-columns:48px minmax(0,1fr);column-gap:var(--spacing-12);row-gap:var(--spacing-8);align-items:start}.tR>.tPh{grid-row:1/3}.tR>.tD{grid-column:2}.tR .tM{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
 .tShJ{font:var(--text-body-s);color:var(--color-text-primary)}
 .tS ul.tDs{gap:var(--spacing-12)}
 .tDs li{position:relative;padding-left:var(--spacing-20)}
