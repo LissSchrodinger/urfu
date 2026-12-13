@@ -1522,6 +1522,10 @@ html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}
 html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}
 html .nhP .v{text-align:left}
 }
+/* 13.12: от подчёркивания таба до содержимого видно 40 (десктоп, планшет) и 32 (телефон): 16 внутри полосы + отступ страницы. Табы принадлежат содержимому, поэтому зазор меньше отступа между разделами */
+#pages>.page{padding-top:var(--spacing-24)}
+@media (max-width:767px){#pages>.page{padding-top:var(--spacing-16)}}
+
 
 </style><script>/* ?track=first|diploma|science — посмотреть страницу в другом треке (11.12) */(()=>{const t=new URLSearchParams(location.search).get('track');if(['first','diploma','science'].includes(t))document.documentElement.dataset.track=t;if(new URLSearchParams(location.search).has('ol'))document.documentElement.dataset.ol=''})()</script></head><body>
 <header class="top pad">
