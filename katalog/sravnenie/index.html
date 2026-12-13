@@ -734,7 +734,7 @@ document.addEventListener('click',e=>{
   const pb=e.target.closest('.seg [data-path]');if(pb&&!pb.disabled&&pb.dataset.path!==path){SEL[path]=sel;path=pb.dataset.path;sel=SEL[path]||[];G=path==='science'?G2:G1;adding=false;q='';sx=0;render();const sg=pb.parentElement;sg.scrollTo({left:pb.offsetLeft-sg.offsetLeft-(sg.clientWidth-pb.offsetWidth)/2,behavior:'smooth'});return}
   const rm=e.target.closest('[data-rm]');if(rm){sel=sel.filter(i=>i!=rm.dataset.rm);render();return}
   const pk=e.target.closest('[data-pick]');if(pk){sel.push(+pk.dataset.pick);adding=false;q='';sx=1e6;render();return}
-  if(e.target.closest('[data-add]')){adding=!adding;q='';render();if(adding)$('addq').focus();return}
+  if(e.target.closest('[data-add]')){adding=!adding;q='';render();if(adding&&!mobile())$('addq').focus();return}
   if(e.target.closest('[data-addx]')){closeAdd();document.documentElement.style.overflow='';return}
   if(e.target.closest('[data-sh]')){openSheet(true);return}
   if(e.target.closest('[data-shx]')){openSheet(false);return}
