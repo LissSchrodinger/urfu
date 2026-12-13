@@ -1962,7 +1962,7 @@ document.querySelectorAll('svg.rays,svg.rays3').forEach((s,si)=>{const paths=[..
 const RAYS0=(new URLSearchParams(location.search).get('rays')||'b').toLowerCase();raysInit(RAYS0);
 /* переключатель вариантов — только в сборке для просмотра (build.py --pick) */
 if(window.RAYS_PICK){const w=document.createElement('div');w.style.cssText='position:fixed;left:16px;bottom:16px;z-index:999;display:flex;gap:4px;align-items:center;padding:6px 8px;border-radius:10px;background:rgba(20,16,50,.86);color:#fff;font:500 13px/20px Golos,sans-serif';
- w.innerHTML='<span style="opacity:.7;margin-right:6px">Лучи</span>'+[['a','A · исправленный'],['b','B · полоса'],['old','v14']].map(([k,t])=>`<button data-k="${k}" style="all:unset;cursor:pointer;padding:4px 10px;border-radius:7px">${t}</button>`).join('');
+ w.innerHTML='<span style="opacity:.7;margin-right:6px">Лучи</span>'+[['a','A: исправленный'],['b','B: полоса'],['old','v14']].map(([k,t])=>`<button data-k="${k}" style="all:unset;cursor:pointer;padding:4px 10px;border-radius:7px">${t}</button>`).join('');
  const mark=k=>w.querySelectorAll('button').forEach(x=>x.style.background=x.dataset.k===k?'#FF875C':'transparent');
  w.querySelectorAll('button').forEach(x=>x.onclick=()=>{raysInit(x.dataset.k);mark(x.dataset.k)});mark(RAYS0);document.body.appendChild(w)}
 
