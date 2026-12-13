@@ -2215,7 +2215,9 @@ const pjPage=(k,n)=>{const x=pjAll(k)[n];if(!x)return pjTab();const p=x.p,best=x
  return `<section class="sec pjPg1"><div class="pjPL">${pjBack(pjHref(k),'Все проекты')}<div class="pjPHd">${(p.tags||[]).length?`<div class="pjTp">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<h1 class="pjPH">${esc(p.t)}</h1></div>${body}${pjGal(p,k)}</div>${rows||best?`<aside class="pjPR">${rows?`<div class="pjRs">${rows}</div>`:''}${best?pjTeam(PJTEAM):''}</aside>`:''}</section>${best?pjRevs(PJRV):''}`};
 P.projects=()=>`<div id="pjRoot">${PJS.v==='sec'?pjSec(PJS.k):PJS.v==='pj'?pjPage(PJS.k,PJS.n):pjTab()}</div>`;
 const pjCutInit=()=>document.querySelectorAll('#pjRoot .pjCut').forEach(c=>{const b=c.nextElementSibling;if(c.scrollHeight>c.clientHeight+2){b.hidden=false;b.onclick=()=>{const o=c.classList.toggle('open');b.querySelector('span').textContent=o?'Свернуть':'Читать полностью';b.classList.toggle('up',o)}}else{c.classList.add('open')}});
-function pjRender(){const r=$('#pjRoot');if(!r)return;r.outerHTML=P.projects();pjBind()}
+function pjRender(){const r=$('#pjRoot');if(!r)return;r.outerHTML=P.projects();pjBind();pjCrumb()}
+/* 13.12 (Василиса): в разделе и на странице проекта крошки 4-го уровня: … / Программа (ссылка на «Обзор») / Раздел (на странице проекта — ссылка на раздел). Figma: Breadcrumbs 531:3319, show section. */
+let PJCR0=null;function pjCrumb(){const c=document.querySelector('nav.crumbs');if(!c)return;if(PJCR0===null)PJCR0=c.innerHTML;const on=document.querySelector('.tab[aria-selected="true"]');const inPj=on&&on.dataset.go==='projects'&&PJS.v!=='tab'&&PJT[PJS.k];if(!inPj){if(c.innerHTML!==PJCR0)c.innerHTML=PJCR0;return}const t=document.createElement('div');t.innerHTML=PJCR0;const last=t.lastElementChild;const prog=last.textContent;last.outerHTML=`<a href="#overview" data-go="overview">${prog}</a>`;t.insertAdjacentHTML('beforeend','<span>/</span>'+(PJS.v==='pj'?`<a href="${pjHref(PJS.k)}">${PJT[PJS.k]}</a>`:`<span>${PJT[PJS.k]}</span>`));c.innerHTML=t.innerHTML;c.scrollLeft=c.scrollWidth}
 function pjRoute(h){const [,k,n]=h.split('/');const ok=k&&PJX[k];const nv=!ok?{v:'tab'}:n!=null&&n!==''?{v:'pj',k,n:+n}:{v:'sec',k};if(nv.v==='sec'&&!(PJS.k===k&&PJS.v!=='tab')){PJQ='';PJPG=1}PJS=nv}
 let PJST=['projects'];
 function pjHash(){return PJS.v==='tab'?'projects':PJS.v==='sec'?'projects/'+PJS.k:'projects/'+PJS.k+'/'+PJS.n}
@@ -2281,7 +2283,7 @@ function go(id,scroll){if(!P[id])id='overview';
  $$('.page').forEach(p=>p.classList.toggle('on',p.id==='pg-'+id));
  if(!built[id]){$('#pg-'+id).innerHTML=P[id]();built[id]=1;init(id)}window.opFitAll&&opFitAll();
  if(scroll){const y=$('#tbA').getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle($('#tb')).marginTop);if(scrollY>y)scrollTo({top:y,behavior:'instant'})}
- history.replaceState(null,'','#'+(id==='projects'?pjHash():id))}
+ history.replaceState(null,'','#'+(id==='projects'?pjHash():id));window.pjCrumb&&pjCrumb()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go,1)}});
 function init(id){
  if(id==='projects'){pjBind()}
