@@ -1203,7 +1203,7 @@ html .opMore svg.tri,html .more svg.tri{width:10px;height:7px;fill:currentColor;
 .svT ol>li::before{content:counter(sv);position:absolute;left:0;top:0;min-width:20px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--color-text-link)}
 .svT p+ul,.svT p+ol{margin-top:calc(-1*var(--spacing-8))}
 .svQ{position:relative;margin:var(--spacing-32) 0;padding-right:80px}
-.svQ::before{content:"”";position:absolute;right:0;top:-26px;width:56px;font:700 112px/160px var(--font-family-base);color:var(--color-accent)}
+.svQ::before{content:"”";position:absolute;right:0;top:-26px;width:56px;font:700 112px/160px var(--font-family-base);color:var(--color-track-button);opacity:.22}
 .svQ p{margin:0;font:var(--text-title-m);font-weight:500}
 .svQ footer{margin-top:var(--spacing-12);font:var(--text-body-s);color:var(--color-text-tertiary)}
 .svI{display:block;margin:var(--spacing-32) 0;max-width:100%;border-radius:var(--radius-20)}
@@ -1499,7 +1499,7 @@ html:has(.dkSheet.on){overflow:hidden;padding-right:var(--sbw,0px)}
 /* плашка сравнения на телефоне — как в каталоге: по полям 16, непрозрачная, зоны 44 (12.12) */
 @media (max-width:767px){.tray{left:var(--spacing-16);right:var(--spacing-16);transform:none;bottom:calc(var(--spacing-16) + env(safe-area-inset-bottom,0px));gap:var(--spacing-8);padding:0 var(--spacing-6) 0 var(--spacing-16);background:var(--color-surface-elevated);-webkit-backdrop-filter:none;backdrop-filter:none;animation-name:tsInM}.tray .tgo{margin-left:auto;height:44px}.tray .tx{width:44px;height:44px}}
 
-@media (max-width:767px){.svQ{padding-right:48px}.svQ::before{width:40px;top:-18px;font-size:80px;line-height:112px}.opA .opT,.opT,.svT,.evP p,.evUl{font:var(--text-body-m)}.opT h3{font:var(--text-title-m);font-weight:600}.opT ul>li::before,.svT ul>li::before{top:0}.opT.cut{max-height:168px}.svT ol>li{padding-left:30px}.opT ol>li::before,.svT ol>li::before,[data-ol] .opT ul:last-of-type>li::before{width:24px;font-size:14px;line-height:24px}}
+@media (max-width:767px){.svQ{padding-right:40px}.svQ::before{width:32px;top:0;font-size:72px;line-height:1}.svQ p{font:var(--text-title-s);font-weight:500}.opA .opT,.opT,.svT,.evP p,.evUl{font:var(--text-body-m)}.opT h3{font:var(--text-title-m);font-weight:600}.opT ul>li::before,.svT ul>li::before{top:0}.opT.cut{max-height:168px}.svT ol>li{padding-left:30px}.opT ol>li::before,.svT ol>li::before,[data-ol] .opT ul:last-of-type>li::before{width:24px;font-size:14px;line-height:24px}}
 
 /* 12.12, финальное ревью: награды заметнее — плашка «N наград УрФУ» в строке и в шторке, иконка и ТОП акцентом в таблице (Figma TeacherRow showAward, кейсы «Преподаватели :: кейсы»); под полосой вкладок 40; без линий между группами преподавателей */
 .tAwB{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--spacing-4);padding:2px var(--spacing-8) 2px 6px;border-radius:var(--radius-full);background:var(--color-track-tint);color:var(--color-track-accent);font:var(--text-caption-s);font-weight:600;white-space:nowrap}
