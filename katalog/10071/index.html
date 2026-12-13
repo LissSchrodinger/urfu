@@ -2472,18 +2472,18 @@ const y=document.querySelector('.nhP small');if(y&&/2025/.test(y.textContent))y.
 document.title='Программа прошлых лет · '+document.title})();</script>
 <script>
 /* 13.12 — свет по кольцам окна программы, как «полоса света» по граням первого экрана лендинга v2 (figLight):
-   там свет — полоса вдоль грани: на всю ширину грани, по длине от точки курсора мягко гаснет на ±380 (тот же BAND),
-   соседние грани слабее. Здесь грань — кольцо: свет на всю толщину кольца и расходится вдоль кольца от курсора;
+   свет — полоса вдоль грани на всю её ширину. Здесь грань — кольцо: свет ровный, на всю толщину кольца и на большую дугу
+   (±700, середина без пика — 14.12 Василиса: «не должно быть конкретной точки при наведении»);
    соседние кольца слабее; уходит курсор — гаснет. Только мышь/перо (на телефоне наведения нет — как на лендинге);
    «уменьшить движение» — выключено. */
 (()=>{const s=document.querySelector('.p5w>svg.p5g');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=380,SIG=70;
+const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=700,SIG=110;
 const C=[...s.querySelectorAll(':scope>circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r')}));if(!C.length)return;
 const ring=c=>`M${c.x-c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2*c.r},0a${c.r},${c.r} 0 1,0 ${-2*c.r},0Z`;
 /* слой света — над кольцами и шумом, под затемнением текста: на тёплом поле soft-light по кольцу почти не виден */
 const at=s.querySelector('rect[style*="screen"]');if(!at)return;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='screen';at.parentNode.insertBefore(G,at);
 const F=C.map((c,i)=>{const id='p5lt'+i;
-  defs.insertAdjacentHTML('beforeend',`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF875C" stop-opacity="0"/><stop offset=".5" stop-color="#FFC4A6" stop-opacity=".75"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></linearGradient>`);
+  defs.insertAdjacentHTML('beforeend',`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF875C" stop-opacity="0"/><stop offset=".3" stop-color="#FFB08F" stop-opacity=".4"/><stop offset=".7" stop-color="#FFB08F" stop-opacity=".4"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></linearGradient>`);
   const w=document.createElementNS(NS,'path');w.setAttribute('d',ring(c)+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');G.appendChild(w);
   return {...c,w,g:defs.querySelector('#'+id),inner:C[i+1]||null,v:0,t:0}});
 let px=0,py=0,tx=0,ty=0,raf=0,on=false;
