@@ -442,6 +442,31 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
   .add{right:0;left:0;width:auto}
   .card::before{display:none}
 }
+/* Телефон и планшет: по 2 / 3 программы на экран, свайп листает страницами, названия прилипают мини-полосой (вариант А, Василиса 13.12) */
+.mini,.pgr{display:none}
+@media(max-width:1023px){
+  .cols{column-gap:var(--spacing-16);scroll-snap-type:x mandatory;padding-right:0}
+  .cw,.mini .cw{margin-right:0}
+  .cols>:nth-child(3n+1){scroll-snap-align:start}
+  .pgr{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-12);margin-top:var(--spacing-12);font:var(--text-body-s);color:var(--color-text-tertiary)}
+  .pgr .pgn{min-width:72px}
+  .dts{display:flex;gap:var(--spacing-6);align-items:center}.dts i{width:6px;height:6px;border-radius:3px;background:var(--color-border-primary);transition:width .2s,background .2s}.dts i.on{width:18px;background:var(--color-text-primary)}
+  .arw{display:flex;gap:var(--spacing-4);min-width:72px;justify-content:flex-end}
+  .arw button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--color-text-primary);background:var(--color-surface-secondary);position:relative}
+  .arw button::after{content:"";position:absolute;inset:-4px}
+  .arw button:disabled{color:var(--color-text-disabled);cursor:default}
+  .mini{display:block;position:fixed;left:0;right:0;top:0;z-index:30;padding:var(--spacing-12) calc(var(--spacing-16) + var(--spacing-20)) var(--spacing-10);background:var(--color-bg-primary);box-shadow:var(--effect-shadow-sticky);transform:translateY(-100%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .mini.on{transform:none;visibility:visible}
+  .mc{min-width:0}.mc small{display:block;font:var(--text-caption-s);color:var(--color-text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 var(--text-body-s)}
+  .mini .pgr{margin-top:var(--spacing-8)}
+}
+@media(max-width:767px){
+  .cols>:nth-child(3n+1){scroll-snap-align:none}
+  .cols>:nth-child(2n+1){scroll-snap-align:start}
+  .pc b{font:600 var(--text-body-m)}
+  .pc{padding-right:var(--spacing-28)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ── Подвал (05.12, содержание — подвал programms.edu.urfu.ru) */
 .page{padding-bottom:0}
@@ -587,10 +612,11 @@ function render(){
   const ps=sel.map(i=>P.find(p=>p.id==i)),rest=P.filter(p=>(p.path||'first')===path&&!sel.includes(p.id)),many=ps.length>4;
   document.querySelectorAll('.seg button').forEach(b=>{const k=b.dataset.path;b.setAttribute('aria-pressed',k===path);const n=k===path?ps.length:(SEL[k]||[]).length;b.querySelector('i').textContent=n;b.disabled=!P.some(p=>(p.path||'first')===k)});
   const t=$('tbl'),full=ps.length>=5,slot=rest.length>0;
-  t.style.setProperty('--tpl',`${ps.length?`repeat(${ps.length},minmax(${many||mobile()?248:220}px,1fr))`:'minmax(0,1fr)'}${slot?' 56px':''}`);t.classList.toggle('none',!ps.length);
+  const K=perPage();t.style.setProperty('--tpl',`${ps.length?(mobile()?`repeat(${ps.length},calc((100% - ${K-1}*var(--spacing-16))/${K}))`:`repeat(${ps.length},minmax(${many?248:220}px,1fr))`):'minmax(0,1fr)'}${slot?' 56px':''}`);t.classList.toggle('none',!ps.length);
   t.classList.toggle('many',many);t.classList.toggle('sci',path==='science');
   const open=!!document.querySelector('#pop:not([hidden])'),sp=slot?'<span></span>':'';
-  let same=0,h=`<div class="stick" id="stick"><div class="g head"><div class="ctl"><label class="sw"><input type="checkbox" id="diff" ${st.diff?'checked':''}><span></span>Только различия</label><div class="pop-wrap"><button type="button" class="btn" id="cfg" aria-expanded="${open}" aria-controls="pop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>Строки <b>${TOT()-st.off.filter(k=>G.some(g=>g.r.some(r=>r.k==k))).length} из ${TOT()}</b></button><div class="pop" id="pop" ${open?'':'hidden'}></div></div></div><div class="cw"><div class="cols">${ps.map(p=>`<div class="pc"><span class="lv${p.lv?' phd':''}">${p.lv||'Бакалавриат'}</span><small>${p.c}</small><b>${p.n}</b>${ps.some(o=>o!==p&&o.n===p.n&&o.c===p.c)?`<small class="in">${p.instFull||p.inst}</small>`:''}<a href="${p.href||'#'}">Открыть</a><button type="button" class="rm" data-rm="${p.id}" aria-label="Убрать из сравнения: ${p.n}">${X}</button></div>`).join('')}${slot?`<span class="slw">${full?'<span class="tip" role="tooltip" id="tipf">Сравнить можно до 5 программ. Убери одну, чтобы добавить другую</span>':''}<button type="button" class="slot" ${full?'aria-disabled="true" aria-describedby="tipf"':'data-add'} aria-label="Добавить программу" aria-expanded="${adding}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></span>`:''}</div></div><div class="pop add" id="add" ${adding&&slot?'':'hidden'}></div></div></div>`;
+  const PG=ps.length>K?`<div class="pgr"><span class="pgn"></span><span class="dts">${Array.from({length:Math.ceil(ps.length/K)},()=>'<i></i>').join('')}</span><span class="arw"><button type="button" data-pg="-1" aria-label="Предыдущие программы">‹</button><button type="button" data-pg="1" aria-label="Следующие программы">›</button></span></div>`:'';
+  let same=0,h=(ps.length?`<div class="mini" id="mini" aria-hidden="true"><div class="cw"><div class="cols">${ps.map(p=>`<div class="mc"><small>${p.c}</small><b>${p.n}</b></div>`).join('')}${sp}</div></div>${PG}</div>`:'')+`<div class="stick" id="stick"><div class="g head"><div class="ctl"><label class="sw"><input type="checkbox" id="diff" ${st.diff?'checked':''}><span></span>Только различия</label><div class="pop-wrap"><button type="button" class="btn" id="cfg" aria-expanded="${open}" aria-controls="pop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>Строки <b>${TOT()-st.off.filter(k=>G.some(g=>g.r.some(r=>r.k==k))).length} из ${TOT()}</b></button><div class="pop" id="pop" ${open?'':'hidden'}></div></div></div><div class="cw"><div class="cols">${ps.map(p=>`<div class="pc"><span class="lv${p.lv?' phd':''}">${p.lv||'Бакалавриат'}</span><small>${p.c}</small><b>${p.n}</b>${ps.some(o=>o!==p&&o.n===p.n&&o.c===p.c)?`<small class="in">${p.instFull||p.inst}</small>`:''}<a href="${p.href||'#'}">Открыть</a><button type="button" class="rm" data-rm="${p.id}" aria-label="Убрать из сравнения: ${p.n}">${X}</button></div>`).join('')}${slot?`<span class="slw">${full?'<span class="tip" role="tooltip" id="tipf">Сравнить можно до 5 программ. Убери одну, чтобы добавить другую</span>':''}<button type="button" class="slot" ${full?'aria-disabled="true" aria-describedby="tipf"':'data-add'} aria-label="Добавить программу" aria-expanded="${adding}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button></span>`:''}</div></div><div class="pop add" id="add" ${adding&&slot?'':'hidden'}></div>${PG}</div></div>`;
   if(!ps.length){t.innerHTML=h+'<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><div class="et"><b>Нечего сравнивать</b><span>Добавь программы из каталога.</span></div><a href="../">Выбрать в каталоге</a></div>';after(open);return}
   for(const g of G){
     let rows='';
@@ -620,6 +646,7 @@ function placeAdd(){
 function edges(){
   const c=document.querySelector('.cols');if(!c)return;const max=c.scrollWidth-c.clientWidth,t=$('tbl');
   t.classList.toggle('hs',c.scrollLeft>1);t.classList.toggle('he',c.scrollLeft<max-1);
+  pager(c,max);
   placeAdd();
 }
 let lock=false;
@@ -627,7 +654,17 @@ document.addEventListener('scroll',e=>{
   const c=e.target;if(!c.classList||!c.classList.contains('cols')||lock)return;
   lock=true;sx=c.scrollLeft;document.querySelectorAll('.cols').forEach(o=>{if(o!==c)o.scrollLeft=sx});edges();lock=false;
 },true);
-function stuck(){const e=$('stick');if(e)e.classList.toggle('stuck',scrollY>0&&e.getBoundingClientRect().top<=0&&getComputedStyle(e).position==='sticky')}
+function perPage(){return matchMedia('(max-width:767px)').matches?2:3}
+function pager(c,max){
+  const n=c.querySelectorAll('.pc,.mc').length,K=perPage(),pw=c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+16;
+  let i=Math.round(c.scrollLeft/pw);if(c.scrollLeft>=max-1)i=Math.ceil(n/K)-1;i=Math.max(0,Math.min(i,Math.ceil(n/K)-1));
+  const a=i*K+1,b=Math.min(n,a+K-1);
+  document.querySelectorAll('.pgr').forEach(g=>{g.querySelector('.pgn').textContent=(a===b?a:a+'–'+b)+' из '+n;g.querySelectorAll('.dts i').forEach((d,j)=>d.classList.toggle('on',j===i));const [p,q]=g.querySelectorAll('[data-pg]');p.disabled=c.scrollLeft<1;q.disabled=c.scrollLeft>=max-1});
+}
+function mini(){const m=$('mini'),hd=document.querySelector('.head'),t=$('tbl');if(!m||!hd)return;const on=mobile()&&hd.getBoundingClientRect().bottom<0&&t.getBoundingClientRect().bottom>m.offsetHeight+40;m.classList.toggle('on',on)}
+addEventListener('scroll',mini,{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(!b)return;const c=document.querySelector('.cols');const pw=c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+16;c.scrollBy({left:+b.dataset.pg*pw,behavior:'smooth'})});
+function stuck(){mini();const e=$('stick');if(e)e.classList.toggle('stuck',scrollY>0&&e.getBoundingClientRect().top<=0&&getComputedStyle(e).position==='sticky')}
 addEventListener('scroll',stuck,{passive:true});
 addEventListener('resize',()=>render());
 function pop(){
