@@ -1652,12 +1652,12 @@ html .pjPR .pjRs>.pjR:last-child{box-shadow:none;border-bottom:0}
 
 /* 13.12: панель «Студенческая команда» на странице проекта (Figma 1177:8055) */
 .pjPR{gap:var(--spacing-12)}
-.pjTm{background:var(--color-surface-secondary);border-radius:var(--radius-24);padding:var(--spacing-28);display:flex;flex-direction:column;gap:var(--spacing-4)}
-.pjTm h2{font:var(--text-body-m);font-weight:600;color:var(--color-track-accent);margin:0 0 var(--spacing-4)}
+.pjTm{background:var(--color-surface-primary);border-radius:var(--radius-24);padding:var(--spacing-28);display:flex;flex-direction:column;gap:var(--spacing-4)}
+.pjTm h2{font:var(--text-label-m);font-weight:600;color:var(--color-track-accent);margin:0 0 var(--spacing-4)}
 .pjTm>div{display:flex;flex-direction:column}
-.pjTmR{display:flex;flex-direction:column;gap:var(--spacing-4);padding:var(--spacing-8) 0}
-.pjTmR b{font:var(--text-body-m);font-weight:600;color:var(--color-text-primary)}
-.pjTmR span{font:var(--text-body-m);color:var(--color-text-secondary);display:flex;align-items:center;gap:var(--spacing-10)}
+.pjTmR{display:flex;flex-direction:column;gap:2px;padding:var(--spacing-8) 0}
+.pjTmR b{font:var(--text-body-s);font-weight:500;color:var(--color-text-primary)}
+.pjTmR span{font:var(--text-body-s);color:var(--color-text-tertiary);display:flex;align-items:center;gap:var(--spacing-10)}
 .pjTmR i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
 
 /* 13.12: «Отзывы» на странице проекта (Figma 1177:8055): две колонки, карточка как ReviewCard (author=top) */
@@ -1665,9 +1665,9 @@ html .pjPR .pjRs>.pjR:last-child{box-shadow:none;border-bottom:0}
 .pjRvS>h2{font:var(--text-title-l);font-weight:600;margin:0}
 .pjRvG{columns:2;column-gap:var(--spacing-24)}
 .pjRv{break-inside:avoid;margin-bottom:var(--spacing-12);background:var(--color-surface-primary);border-radius:var(--radius-20);padding:var(--spacing-32) var(--spacing-32) var(--spacing-28);display:flex;flex-direction:column;gap:var(--spacing-16);position:relative}
-.pjRv::after{content:"\201D";position:absolute;right:var(--spacing-32);top:72px;font:700 112px/1 var(--font-family-base);color:var(--color-track-button);pointer-events:none}
+.pjRv::after{content:"\201D";position:absolute;right:var(--spacing-32);top:64px;font:700 112px/1 var(--font-family-base);color:var(--color-track-button);pointer-events:none}
 .pjRvH{display:flex;flex-direction:column;gap:var(--spacing-4);margin-bottom:var(--spacing-16)}
-.pjRvH b{font:var(--text-title-m);font-weight:600}
+.pjRvH b{font:var(--text-body-m);font-weight:600}
 .pjRvH span{font:var(--text-body-s);color:var(--color-text-tertiary)}
 .pjRvL{font:var(--text-title-m);font-weight:500;padding-right:72px;margin:0}
 .pjRvB{max-height:calc(24px*3)}
