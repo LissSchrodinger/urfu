@@ -1641,7 +1641,18 @@ a.pjC{text-decoration:none}
 .pjCut.open{max-height:none;-webkit-mask-image:none;mask-image:none}
 .pjMore{align-self:flex-start;margin-top:0}
 .pjMore.up svg{transform:rotate(180deg)}
-.pjPh img{width:100%;aspect-ratio:760/428;object-fit:cover;border-radius:var(--radius-16);display:block}
+.pjPh{display:flex;flex-direction:column;gap:var(--spacing-12)}
+.pjGv{display:grid}
+.pjGv img{grid-area:1/1;width:100%;aspect-ratio:760/428;object-fit:cover;border-radius:var(--radius-16);display:block;transition:opacity .3s}
+.pjGv img.off{opacity:0;pointer-events:none}
+.pjGc{display:flex;justify-content:space-between;align-items:center}
+.pjGn{font:var(--text-body-s);font-weight:500;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.pjGn b{font-weight:600;color:var(--color-text-primary)}
+.pjGa{display:flex;gap:var(--spacing-12)}
+.pjGb{width:48px;height:48px;border:0;border-radius:var(--radius-12);background:transparent;box-shadow:inset 0 0 0 1px var(--color-border-secondary);color:var(--color-text-primary);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
+.pjGb:hover{background:var(--color-surface-hover)}
+.pjGb:active{transform:scale(.94)}
+.pjGb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .pjPR{flex:0 0 460px;display:flex;flex-direction:column;gap:var(--spacing-36);position:sticky;top:96px}
 .pjPHd{display:flex;flex-direction:column;gap:var(--spacing-16)}
 .pjTp{display:flex;flex-wrap:wrap;gap:var(--spacing-4)}
@@ -2029,6 +2040,9 @@ const PJT={best:'Лучшие проекты',fut:'Будущие проекты
 const PJTB={best:'Лучшие проекты',fut:'Будущие проекты',done:'Реализованные<br>проекты',emp:'Проекты<br>с работодателем'};
 /* ДЕМО: у 10071 лучших проектов 7. Чтобы показать случай 60+, список лучших добит повторами реальных проектов этой же программы до 44 (флаг demo). Убрать вместе с PJDEMO. */
 const PJDEMO={best:44};
+/* ДЕМО: у проектов на сайте по одному фото; для листалки добираем заглушки — фото других проектов раздела (решение Василисы 13.12) */
+const pjImgs=(p,k)=>{if(p.imgs&&p.imgs.length)return p.imgs;if(k!=='best')return [p.img];const o=[...new Set(pjAll(k).map(x=>x.p.img).filter(x=>x&&x!==p.img))];return [p.img,...o.slice(0,3)]};
+const pjGal=(p,k)=>{const im=pjImgs(p,k);const ch=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;return `<div class="pjPh" data-gi="0" data-gn="${im.length}"><div class="pjGv">${im.map((u,i)=>`<img src="${u}" alt=""${i?' class="off"':''}>`).join('')}</div>${im.length>1?`<div class="pjGc"><span class="pjGn"><b>1</b> из ${im.length}</span><span class="pjGa"><button type="button" class="pjGb" data-gd="-1" aria-label="Предыдущее фото">${ch('m15 18-6-6 6-6')}</button><button type="button" class="pjGb" data-gd="1" aria-label="Следующее фото">${ch('m9 18 6-6-6-6')}</button></span></div>`:''}</div>`};
 const pjAll=k=>{const r=PJX[k].map((p,i)=>({p,k0:k,i}));const n=PJDEMO[k]||0;if(n>r.length){const pool=['best','fut','done','emp'].flatMap(q=>PJX[q].map((p,i)=>({p,k0:q,i,demo:1})));for(let j=0;r.length<n;j++)r.push(pool[j%pool.length])}return r};
 /* ДЕМО: состава команд в данных программы нет. Панель «Студенческая команда» показана по кадру Figma 1177:8055 с его вымышленным составом — заменить реальными данными. */
 const PJTEAM=[['Константинопольский Александр Владимирович','тимлид','руководитель'],['Смирнова Мария Михайловна','аналитик','администратор'],['Иванов Дмитрий Сергеевич','разработчик','член команды'],['Петрова Елена Викторовна','дизайнер','член команды'],['Кузнецова Ольга Николаевна','разработчик','член команды'],['Васильев Артем Андреевич','аналитик','член команды']];
@@ -2051,7 +2065,7 @@ const pjPage=(k,n)=>{const x=pjAll(k)[n];if(!x)return pjTab();const p=x.p,best=x
  const rows=best?pjRowS('Заказчик',v('Заказчик')[0])+(p.ex?pjRowS('Экспертиза',p.ex[0],`<img class="pjLogo" src="${p.ex[1]}" alt="">`):'')+pjRowS('Куратор',v('Куратор проекта')[0],p.ex&&urfu?`<div class="pjLogo">${urfu.replace('class="logo"','class="pjUrfu"')}</div>`:''):(p.p?pjRowS('Партнёры',p.p):'');
  const sec=(h,a,cut)=>a&&a.length?`<div class="pjS pjPS">${h?`<h2>${h}</h2>`:''}${cut?`<div class="pjCut">${pjBlk(a)}</div><button type="button" class="opMore pjMore" hidden><span>Читать полностью</span>${chev}</button>`:pjBlk(a)}</div>`:'';
  const body=best?sec('Цель',v('Цель'))+sec('Результат',v('Результат'),1):sec('',p.b);
- return `<section class="sec pjPg1"><div class="pjPL">${pjBack(pjHref(k),'Все проекты')}<div class="pjPHd">${(p.tags||[]).length?`<div class="pjTp">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<h1 class="pjPH">${esc(p.t)}</h1></div>${body}<div class="pjPh"><img src="${p.img}" alt=""></div></div>${rows||best?`<aside class="pjPR">${rows?`<div class="pjRs">${rows}</div>`:''}${best?pjTeam(PJTEAM):''}</aside>`:''}</section>${best?pjRevs(PJRV):''}`};
+ return `<section class="sec pjPg1"><div class="pjPL">${pjBack(pjHref(k),'Все проекты')}<div class="pjPHd">${(p.tags||[]).length?`<div class="pjTp">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<h1 class="pjPH">${esc(p.t)}</h1></div>${body}${pjGal(p,k)}</div>${rows||best?`<aside class="pjPR">${rows?`<div class="pjRs">${rows}</div>`:''}${best?pjTeam(PJTEAM):''}</aside>`:''}</section>${best?pjRevs(PJRV):''}`};
 P.projects=()=>`<div id="pjRoot">${PJS.v==='sec'?pjSec(PJS.k):PJS.v==='pj'?pjPage(PJS.k,PJS.n):pjTab()}</div>`;
 const pjCutInit=()=>document.querySelectorAll('#pjRoot .pjCut').forEach(c=>{const b=c.nextElementSibling;if(c.scrollHeight>c.clientHeight+2){b.hidden=false;b.onclick=()=>{const o=c.classList.toggle('open');b.querySelector('span').textContent=o?'Свернуть':'Читать полностью';b.classList.toggle('up',o)}}else{c.classList.add('open')}});
 function pjRender(){const r=$('#pjRoot');if(!r)return;r.outerHTML=P.projects();pjBind()}
@@ -2061,7 +2075,7 @@ function pjHash(){return PJS.v==='tab'?'projects':PJS.v==='sec'?'projects/'+PJS.
 function pjBind(){pjFit();pjCutInit();const q=$('#pjq');if(q)q.addEventListener('input',()=>{PJQ=q.value;PJPG=1;$('#pjSecR').innerHTML=pjSecList(PJS.k);pjFit()})}
 const pjTop=()=>{const y=$('#tbA').getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y,behavior:'instant'})};
 document.addEventListener('click',e=>{
- const pb=e.target.closest('[data-pg]');if(pb&&pb.closest('#pjRoot')){PJPG=+pb.dataset.pg;$('#pjSecR').innerHTML=pjSecList(PJS.k);pjFit();pjTop();return}
+ const gb=e.target.closest('[data-gd]');if(gb){const g=gb.closest('.pjPh'),n=+g.dataset.gn,i=((+g.dataset.gi+ +gb.dataset.gd)%n+n)%n;g.dataset.gi=i;g.querySelectorAll('.pjGv img').forEach((m,j)=>m.classList.toggle('off',j!==i));g.querySelector('.pjGn b').textContent=i+1;return}const pb=e.target.closest('[data-pg]');if(pb&&pb.closest('#pjRoot')){PJPG=+pb.dataset.pg;$('#pjSecR').innerHTML=pjSecList(PJS.k);pjFit();pjTop();return}
  const b=e.target.closest('[data-pjb]');if(b&&PJST.length>1){e.preventDefault();history.back();return}
  const t=e.target.closest('[data-go="projects"]');if(t&&PJS.v!=='tab'){PJS={v:'tab'};PJST=['projects'];if($('#pjRoot'))pjRender()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!/^projects(\/|$)/.test(h))return;
