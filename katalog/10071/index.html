@@ -423,6 +423,78 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 @media (max-width:1199px){.bn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.bn{grid-template-columns:minmax(0,1fr)}.bn .w2{grid-column:auto}.bn .h2{grid-row:auto}.bn>div{min-height:0}}
 
+/* ── «Карьера» (Figma «Карьера: Light/Dark» 1505:11841 / 1505:12239, 13.12) ── */
+:root{--cr-ln:var(--p-gray-30)}
+[data-theme=dark]{--cr-ln:var(--p-gray-60)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cr-ln:var(--p-gray-60)}}
+.sec.crS,.crS{margin-top:var(--spacing-72)}
+.crS.crG{margin-top:calc(var(--spacing-72) + var(--spacing-48))}
+.rvh.crH{margin-bottom:var(--spacing-48)}
+.crT{font:var(--text-heading-s);font-weight:600;letter-spacing:-.01em;margin-bottom:var(--spacing-24)}
+/* профессии */
+.crP{display:flex;flex-direction:column;gap:var(--spacing-12)}
+.crPc{background:var(--color-surface-primary);border-radius:var(--radius-20);padding:var(--spacing-32);display:flex;flex-direction:column;gap:var(--spacing-8)}
+.crPc .n{font:var(--text-body-m);font-weight:600;color:var(--color-track-accent)}
+.crPr{display:grid;grid-template-columns:520px minmax(0,1fr);gap:var(--spacing-48)}
+.crPc .t{font:var(--text-title-m);font-weight:600}
+.crPc .d{margin-top:var(--spacing-8);font:var(--text-body-m);color:var(--color-text-secondary)}
+.crL{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.crL li,.crLi{position:relative;padding-left:30px;font:var(--text-body-m)}
+.crL li::before,.crLi::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;background:var(--color-track-button);-webkit-mask:var(--marker) center/24px 24px no-repeat;mask:var(--marker) center/24px 24px no-repeat}
+/* практика: «50+» + шкала семестров */
+.bn>a{position:relative;overflow:hidden;min-height:176px;border-radius:var(--radius-20);padding:var(--spacing-24);display:flex;flex-direction:column;gap:var(--spacing-12);color:inherit;text-decoration:none;transition:box-shadow .25s}.bn>a:hover{box-shadow:var(--effect-shadow-hover)}
+.crR1 .accent b{font:var(--text-display-m);font-weight:600;letter-spacing:-.03em}
+.crR1 a.accent{transition:box-shadow .25s}.crR1 a.accent:hover{box-shadow:var(--effect-shadow-hover)}
+.crR1 .accent .bnA{color:var(--color-track-first-on-highlight)}
+.crTl{gap:var(--spacing-24)!important}
+.crTl .t{font:var(--text-title-m);font-weight:600}
+.crSem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--spacing-16) 4px}
+.crSem>div{display:flex;flex-direction:column;gap:var(--spacing-8)}
+.crSem .h{font:var(--text-body-m);color:var(--color-text-tertiary);white-space:nowrap}
+.crSem i{display:block;height:8px;border-radius:4px;background:var(--color-border-primary)}
+.crSem i.on{background:var(--color-track-accent)}
+.crSem .p{font:var(--text-body-m);font-weight:600;min-height:24px;white-space:nowrap}
+.crLg{display:flex;align-items:center;gap:var(--spacing-8);font:var(--text-body-m);color:var(--color-text-secondary)}
+.crLg i{width:16px;height:8px;border-radius:4px;background:var(--color-track-accent);flex:none}
+/* универсальный список: 2 колонки, линии между рядами */
+.crTbl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--cr-ln)}
+.crI{padding:var(--spacing-24) 32px var(--spacing-24) 0;border-top:1px solid var(--cr-ln);display:flex;flex-direction:column;gap:var(--spacing-8)}
+.crI:nth-child(even){padding:var(--spacing-24) 0 var(--spacing-24) 32px}
+.crI:last-child:nth-child(odd){grid-column:1/-1;padding-right:calc(50% + 32px)}
+.crLi{font:var(--text-body-l);padding-left:30px}
+.crLi::before{top:2px}
+.crLi b{font-weight:600}
+.crA{padding-left:30px}
+/* стена логотипов: одним цветом (маска text/primary), цвет по наведению */
+.crW{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.crW .c{height:136px;display:grid;place-items:center;padding:0 23px;box-shadow:inset -1px 0 0 var(--cr-ln)}
+.crW .c:nth-child(6n){box-shadow:none}
+.crW.cut .c:nth-child(n+19){display:none}
+.crW .lgm{position:relative;display:grid;place-items:center;max-width:180px;width:100%;height:56px}
+.crW .lgm::before{content:"";position:absolute;inset:0;background:var(--color-text-primary);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:opacity .2s}
+.crW img{max-width:100%;max-height:56px;object-fit:contain;opacity:0;mix-blend-mode:multiply;transition:opacity .2s}
+.crW .c:hover img{opacity:1}.crW .c:hover .lg::before{opacity:0}
+[data-theme=dark] .crW .c:hover img{opacity:0}[data-theme=dark] .crW .c:hover .lg::before{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .crW .c:hover img{opacity:0}:root:not([data-theme=light]) .crW .c:hover .lg::before{opacity:1}}
+.crMore{display:flex;justify-content:center;margin-top:var(--spacing-24)}
+.crMore .btn{background:var(--color-surface-primary)}
+@media (hover:none){.crW .c:hover img{opacity:0}.crW .c:hover .lg::before{opacity:1}}
+/* планшет */
+@media (max-width:1199px){.crR1>.accent{grid-column:1/-1;min-height:0}.crEm>div:last-child{grid-column:1/-1;min-height:0}.crSem .p{text-align:right;direction:rtl;overflow:visible}}
+@media (max-width:767px){.crR1>.accent,.crEm>div:last-child{grid-column:auto}}
+@media (max-width:1199px){.crPr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-32)}}
+@media (max-width:1023px){.crW{grid-template-columns:repeat(4,minmax(0,1fr))}.crW .c{height:112px;padding:0 16px}.crW .c:nth-child(6n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(4n){box-shadow:none}.crW.cut .c:nth-child(n+13){display:none}
+ .crPr{grid-template-columns:minmax(0,1fr);gap:var(--spacing-16)}.crPc{padding:var(--spacing-24)}}
+/* телефон */
+@media (max-width:767px){.sec.crS,.crS{margin-top:var(--spacing-48)}.crS.crG{margin-top:calc(var(--spacing-48) + var(--spacing-24))}
+ .rvh.crH{margin-bottom:var(--spacing-24)}.crT{font:var(--text-title-l);font-weight:600;margin-bottom:var(--spacing-16)}
+ .crPc{padding:var(--spacing-16);border-radius:var(--radius-16)}
+ .crR1 .accent b{font:var(--text-display-xs);font-weight:600;letter-spacing:0}
+ .crSem{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .crTbl{grid-template-columns:minmax(0,1fr)}.crI,.crI:nth-child(even),.crI:last-child:nth-child(odd){padding:var(--spacing-16) 0;grid-column:auto}
+ .crLi{font:var(--text-body-m)}.crLi::before{top:0}
+ .crW{grid-template-columns:repeat(2,minmax(0,1fr))}.crW .c{height:88px;padding:0 12px}.crW .c:nth-child(4n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(2n){box-shadow:none}.crW.cut .c:nth-child(n+9){display:none}.crW .lgm{height:40px}.crW img{max-height:40px}}
+
 /* чему учим */
 .learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--spacing-48)}
 .learn li{display:flex;gap:var(--spacing-16);padding-block:var(--spacing-16);box-shadow:inset 0 -1px 0 var(--color-border-primary);font:var(--text-body-m);font-weight:500}
@@ -1826,6 +1898,7 @@ const contacts=()=>`<div class="card"><span class="tag">Руководитель
  <div class="where"><div class="lbl">Где найти</div><div class="val">${D.addr}</div></div></div>`;
 const figs=[`<circle cx="80" cy="80" r="70"/><circle cx="96" cy="72" r="50"/><circle cx="104" cy="66" r="30"/>`,`<path d="M80 8l72 72-72 72L8 80z"/><path d="M80 30l50 50-50 50-50-50z"/><path d="M80 52l28 28-28 28-28-28z"/>`,`<ellipse cx="80" cy="80" rx="72" ry="30"/><ellipse cx="80" cy="80" rx="72" ry="30" transform="rotate(60 80 80)"/><ellipse cx="80" cy="80" rx="72" ry="30" transform="rotate(120 80 80)"/>`,`<rect x="10" y="10" width="140" height="140" rx="40"/><rect x="40" y="40" width="80" height="80" rx="24"/>`];
 const projCard=p=>`<a class="card pj pjw" href="${p[1]}" target="_blank" rel="noopener"><img src="${p[4]}" alt="" loading="lazy">${p[3].length?`<div class="tg">${p[3].map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="bd"><div class="t">${p[0]}</div><div class="cu"><div class="cap">Заказчик</div><div>${p[2]}</div></div></div></a>`;
+const LGW=["Альфа-Банк", "Сбер", "ВТБ", "Райффайзенбанк", "Т-Банк", "УБРиР", "Банк России, Уральское ГУ", "Angel Invests", "ДРТ", "Б1", "Kept", "Технологии доверия", "Axenix", "Bain & Company", "АЦ «Эксперт»", "Хенш Развитие Качества", "Unilever", "Арнест ЮниРусь", "Procter & Gamble", "Nestlé", "Mars", "L’Oréal", "Philip Morris International", "Мултон Партнерс", "Золотое яблоко", "Жизньмарт", "Газпром", "Лукойл", "Роснефть", "РУСАЛ", "ТМК", "Русская медная компания", "Группа Синара", "Брусника", "Контур", "Ростелеком", "УЦСБ", "Biohid", "Emerging Travel Group", "Sublime China Information", "Уральские авиалинии", "Минмеждународных и внешнеэкономических связей СО", "Агентство по привлечению инвестиций СО", "ОЭЗ «Титановая долина»", "Свердловскстат", "УФНС по Свердловской области", "Деловая Русь"]; /* «Где работают выпускники» 10071: 47 после чистки дублей, порядок по отраслям (эскизы 13.12); картинки lg/m (одним цветом, маска) и lg/c (цвет, наведение) */
 const logos=()=>`<div class="logos">${LG.map((l,i)=>`<div class="logo1" data-tip="${esc(l[0])}"><img class="lt" src="${l[1]}" alt="${esc(l[0])}"><img class="dk" src="${D.ov.logos_dk[i]}" alt=""></div>`).join('')}</div>`;
 
 const P={};
@@ -1888,19 +1961,39 @@ P.trajectories=()=>{const Y=[0,1,2,3];
 <section class="sec">${sh('Школы и онлайн-курсы')}
  <div class="g3">${D.schools.map(s=>`<a class="card cl" href="${SRC+s[2]}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:var(--spacing-8);min-height:200px"><div class="ct">${s[0]}</div><div class="cs">${s[1]}</div><div style="margin-top:auto" class="lnk"><span>Подробнее</span>${ext}</div></a>`).join('')}</div></section>`};
 
-P.career=()=>`
-<section class="sec">${SH('Будущие профессии')}
- <div class="g2 pfg">${D.prof.map((p,i)=>`<div class="card pf"><div class="cap">0${i+1}</div><div class="ct">${p[0]}</div><div class="cs" style="margin:0">${p[1]}</div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>
-<section class="sec">${sh('Практикуем полученные знания')}<ol class="learn">${D.practice.map((l,i)=>`<li><i>0${i+1}</i>${l}</li>`).join('')}</ol></section>
-
-<section class="sec">${sh('Партнёры и работодатели')}${logos()}
- <div class="g2" style="margin-top:var(--spacing-12)"><div class="card"><div class="lbl">Организации-партнёры</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.partner_orgs.map(o=>`<li>${o}</li>`).join('')}</ul></div>
- <div class="card"><div class="lbl">Форматы сотрудничества</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.formats.map(o=>`<li>${o}</li>`).join('')}</ul></div></div></section>
+P.career=()=>{
+ /* «Карьера» по Figma «Карьера: Light/Dark» (1505:11841, 1505:12239), 13.12 */
+ const s=Object.fromEntries(D.stats.flatMap(g=>g[1]).map(x=>[x[0],x[1]]));
+ const ARW='<svg class="bnA" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 22L22 10M22 20V10H12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const PRC={4:'Практика I',6:'Практика II',8:'Практика III'};
+ const lgN=LGW.length, lgVis=18;
+ return `
+<section class="sec crS"><h2 class="rvh crH">Кем ты <span>можешь стать</span></h2>
+ <div class="crP">${D.prof.map((p,i)=>`<div class="crPc"><div class="n">0${i+1}</div><div class="crPr"><div><div class="t">${p[0]}</div>${p[1]?`<div class="d">${p[1]}</div>`:''}</div><ul class="crL">${p[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div></section>
+<section class="sec crS"><h2 class="crT">Практика и стажировки</h2>
+ <div class="bn crR1"><a class="accent" href="#projects/emp"><div class="bnV"><b>50+</b>${ARW}</div><span>компаний-партнёров: реальные проекты в течение 7 семестров</span></a>
+  <div class="w2 crTl"><div class="t">Проекты и практики по семестрам</div>
+   <div class="crSem">${[1,2,3,4,5,6,7,8].map(n=>`<div><div class="h">${n} сем.</div><i class="${n>=2?'on':''}"></i><div class="p">${PRC[n]||''}</div></div>`).join('')}</div>
+   <div class="crLg"><i></i>Проектный практикум со 2 семестра</div></div></div></section>
+<section class="crS crTb"><div class="crTbl">${[
+  ['<b>2 диплома</b>: УрФУ и партнёрской бизнес-школы — KEDGE (Франция), Пфорцхайм (Германия) или Загреб (Хорватия)',L(SRC+'pages/double/','Второй диплом')],
+  ['<b>25 стран</b>, где студенты 2–4 курсов бесплатно учатся семестр или несколько',L(SRC+'pages/exchange/','Семестр в зарубежном вузе')],
+  ['<b>20–25 студентов</b> в год уезжают на семестр'],['<b>5–8 студентов</b> — на летние школы'],
+  ...D.practice.slice(1).map(x=>[x])].map(([t,l])=>`<div class="crI"><div class="crLi">${t}</div>${l?`<div class="crA">${l}</div>`:''}</div>`).join('')}</div></section>
+<section class="sec crS crG"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
+ <div class="crW${lgN>lgVis?' cut':''}" id="crW">${LGW.map((n,k)=>`<div class="c"><div class="lgm" style="--m:url(lg/m/${String(k).padStart(2,'0')}.png)"><img src="lg/c/${String(k).padStart(2,'0')}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
+ ${lgN>lgVis?`<div class="crMore"><button class="btn s sm" id="crMore">Показать все ${lgN}</button></div>`:''}</section>
+<section class="sec crS"><h2 class="crT">Трудоустройство в цифрах</h2>
+ <div class="bn crEm"><div class="dark"><div class="bnV"><b>&gt;2 000</b></div><span>${s['>2 000']}</span></div>
+ <a class="tint" href="#projects/emp"><div class="bnV"><b>&gt;65</b>${ARW}</div><span>корпоративных партнёров</span></a>
+ <div><div class="bnV"><b>70%</b></div><span>${s['70%']}</span></div></div></section>
 <section class="sec">${sh('Совет программы',D.board.txt,L(SRC+'pages/board/','На сайте программы'))}
  <div class="g3"><div class="card"><div class="lbl">Корпоративные партнёры: основной состав</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.board.main.map(o=>`<li>${o}</li>`).join('')}</ul></div>
  <div class="card"><div class="lbl">Экспертный состав и выпускники</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.board.exp.map(o=>`<li>${o}</li>`).join('')}</ul></div>
  <div class="card"><div class="lbl">Менеджмент УрФУ и ИнЭУ</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.board.mgmt.map(o=>`<li><div>${o[0]}</div><div class="rl">${o[1]}</div></li>`).join('')}</ul></div></div></section>
-<section class="sec"><div class="socrow"><div><div class="ct">Клуб выпускников</div><div class="cs">Больше 2 000 специалистов в 48+ странах: финансы, маркетинг, внешнеторговые операции, бизнес-коммуникации, руководители высшего звена</div></div>${T('people','Отзывы выпускников')}</div></section>`;
+<section class="sec"><div class="socrow"><div><div class="ct">Клуб выпускников</div><div class="cs">Больше 2 000 специалистов в 48+ странах: финансы, маркетинг, внешнеторговые операции, бизнес-коммуникации, руководители высшего звена</div></div>${T('people','Отзывы выпускников')}</div></section>`};
+document.addEventListener('click',e=>{const b=e.target.closest('#crMore');if(!b)return;const w=$('#crW');const o=w.classList.toggle('cut');b.textContent=o?`Показать все ${LGW.length}`:'Свернуть'});
+
 
 /* преподаватели: группы по первой преподавательской должности */
 const GR=[['Заведующие кафедрой',j=>/^заведующий кафедрой/i.test(j)],['Профессора',j=>/^профессор/i.test(j)],['Доценты',j=>/^доцент/i.test(j)],['Старшие преподаватели',j=>/^старший преподаватель/i.test(j)],['Преподаватели и научные сотрудники',j=>/^(преподаватель|ассистент|(младший |старший |ведущий |главный )?научный сотрудник)/i.test(j)],['Другие должности',j=>true]];
