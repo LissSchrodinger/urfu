@@ -1354,6 +1354,8 @@ html[data-head=old] .nhP{display:none}
 .pjLogo{box-sizing:content-box;height:40px;width:auto;max-width:139px;padding:var(--spacing-4) var(--spacing-12);flex:none;display:block;object-fit:contain}
 .pjLogo svg{height:40px;width:auto;display:block;color:var(--color-text-primary)}
 .pjLogo svg path:first-of-type{fill:var(--pr-red-60)}
+:root[data-theme=dark] .pjLogo svg{color:var(--pr-gray-0)}:root[data-theme=dark] .pjLogo svg path:first-of-type{fill:currentColor}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pjLogo svg{color:var(--pr-gray-0)}:root:not([data-theme=light]) .pjLogo svg path:first-of-type{fill:currentColor}}
 .pjS{display:flex;flex-direction:column;gap:var(--spacing-12)}
 .pjS h3{font:var(--text-title-s);font-weight:600}
 .pjS p{font:var(--text-body-s);color:var(--color-text-primary)}
