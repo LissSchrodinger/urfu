@@ -2472,25 +2472,25 @@ const y=document.querySelector('.nhP small');if(y&&/2025/.test(y.textContent))y.
 document.title='Программа прошлых лет · '+document.title})();</script>
 <script>
 /* 13.12 — свет по кольцам окна программы, как «полоса света» по граням первого экрана лендинга v2 (figLight):
-   свет — полоса вдоль грани на всю её ширину. Здесь грань — кольцо: свет ровный, на всю толщину кольца и на большую дугу
-   (±700, середина без пика — 14.12 Василиса: «не должно быть конкретной точки при наведении»);
+   свет — полоса вдоль грани на всю её ширину. Здесь грань — кольцо: свет ровный, на всю толщину кольца и на дугу
+   (радиус 420, середина без пика — 14.12 Василиса: «не должно быть конкретной точки при наведении»);
    соседние кольца слабее; уходит курсор — гаснет. Только мышь/перо (на телефоне наведения нет — как на лендинге);
    «уменьшить движение» — выключено. */
 (()=>{const s=document.querySelector('.p5w>svg.p5g');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=700,SIG=110;
+const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=420,SIG=110;
 const C=[...s.querySelectorAll(':scope>circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r')}));if(!C.length)return;
 const ring=c=>`M${c.x-c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2*c.r},0a${c.r},${c.r} 0 1,0 ${-2*c.r},0Z`;
 /* слой света — над кольцами и шумом, под затемнением текста: на тёплом поле soft-light по кольцу почти не виден */
 const at=s.querySelector('rect[style*="screen"]');if(!at)return;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='screen';at.parentNode.insertBefore(G,at);
 const F=C.map((c,i)=>{const id='p5lt'+i;
-  defs.insertAdjacentHTML('beforeend',`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF875C" stop-opacity="0"/><stop offset=".3" stop-color="#FFB08F" stop-opacity=".4"/><stop offset=".7" stop-color="#FFB08F" stop-opacity=".4"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></linearGradient>`);
+  defs.insertAdjacentHTML('beforeend',`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${Math.min(BAND,c.r*1.1).toFixed(0)}"><stop offset="0" stop-color="#FFB08F" stop-opacity=".4"/><stop offset=".4" stop-color="#FFB08F" stop-opacity=".36"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></radialGradient>`);
   const w=document.createElementNS(NS,'path');w.setAttribute('d',ring(c)+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');G.appendChild(w);
   return {...c,w,g:defs.querySelector('#'+id),inner:C[i+1]||null,v:0,t:0}});
 let raf=0,on=false;const H=Math.PI/2,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 /* как на лендинге: у каждой грани своя полоса и своя цель (там rt = d·max(.25, cos)) — соседние отстают и едут со сдвигом, вразнобой.
    Здесь положение полосы — угол на кольце от нижней точки касания («точка восхода»); цель кольца = угол курсора · max(.25, близость) */
-const place=f=>{const a=H+f.ang,qx=f.x+f.r*Math.cos(a),qy=f.y+f.r*Math.sin(a),ux=-Math.sin(a)*BAND,uy=Math.cos(a)*BAND;
-  f.g.setAttribute('x1',(qx-ux).toFixed(1));f.g.setAttribute('y1',(qy-uy).toFixed(1));f.g.setAttribute('x2',(qx+ux).toFixed(1));f.g.setAttribute('y2',(qy+uy).toFixed(1))};
+/* 14.12: прямая (линейная) полоса резала кольцо по прямой — «пополам»; теперь круглое мягкое пятно с ровной серединой на кольце, граница идёт поперёк кольца дугой */
+const place=f=>{const a=H+f.ang;f.g.setAttribute('cx',(f.x+f.r*Math.cos(a)).toFixed(1));f.g.setAttribute('cy',(f.y+f.r*Math.sin(a)).toFixed(1))};
 F.forEach(f=>{f.ang=0;f.angT=0});
 const tick=()=>{raf=0;let more=false;
   F.forEach(f=>{f.v+=(f.t-f.v)*K;f.ang+=(f.angT-f.ang)*K;if(Math.abs(f.t-f.v)>.002||Math.abs(f.angT-f.ang)>.002)more=true;
