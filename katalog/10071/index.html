@@ -2503,7 +2503,9 @@ const off=()=>{if(!on)return;on=false;F.forEach(f=>f.t=0);go()};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.getBoundingClientRect();
   if(e.clientX<r.left-40||e.clientX>r.right+40||e.clientY<r.top-40||e.clientY>r.bottom+40)return off();
   const m=s.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());on=true;
-  F.forEach(f=>{const d=dist(f,q.x,q.y),c=Math.exp(-(d*d)/(2*SIG*SIG));f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
+  /* 14.12: соседние кольца — ступенями, как соседние грани лендинга (cos³ по углу): иначе свет на соседях одинаковый, стыки колец растворяются в плоское пятно */
+  let k=-1;F.forEach((f,i)=>{if(Math.hypot(q.x-f.x,q.y-f.y)<=f.r)k=i});
+  F.forEach((f,i)=>{const c=k<0?0:Math.pow(Math.max(0,Math.cos(Math.abs(i-k)*.55)),3);f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
 document.addEventListener('pointerleave',off,{passive:true});
 })();
 </script>
