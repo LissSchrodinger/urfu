@@ -490,7 +490,7 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
  .rvh.crH{margin-bottom:var(--spacing-24)}.crT{font:var(--text-title-l);font-weight:600;margin-bottom:var(--spacing-16)}
  .crPc{padding:var(--spacing-16);border-radius:var(--radius-16)}
  .crR1 .accent b{font:var(--text-display-xs);font-weight:600;letter-spacing:0}
- .crSem{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .crSem{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--spacing-16)}.crSem .p{text-align:left;direction:ltr}
  .crTbl{grid-template-columns:minmax(0,1fr)}.crI,.crI:nth-child(even),.crI:last-child:nth-child(odd){padding:var(--spacing-16) 0;grid-column:auto}
  .crLi{font:var(--text-body-m)}.crLi::before{top:0}
  .crW{grid-template-columns:repeat(2,minmax(0,1fr))}.crW .c{height:88px;padding:0 12px}.crW .c:nth-child(4n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(2n){box-shadow:none}.crW.cut .c:nth-child(n+9){display:none}.crW .lgm{height:40px}.crW img{max-height:40px}}
@@ -1987,10 +1987,7 @@ P.career=()=>{
  <div class="bn crEm"><div class="dark"><div class="bnV"><b>&gt;2 000</b></div><span>${s['>2 000']}</span></div>
  <a class="tint" href="#projects/emp"><div class="bnV"><b>&gt;65</b>${ARW}</div><span>корпоративных партнёров</span></a>
  <div><div class="bnV"><b>70%</b></div><span>${s['70%']}</span></div></div></section>
-<section class="sec">${sh('Совет программы',D.board.txt,L(SRC+'pages/board/','На сайте программы'))}
- <div class="g3"><div class="card"><div class="lbl">Корпоративные партнёры: основной состав</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.board.main.map(o=>`<li>${o}</li>`).join('')}</ul></div>
- <div class="card"><div class="lbl">Экспертный состав и выпускники</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.board.exp.map(o=>`<li>${o}</li>`).join('')}</ul></div>
- <div class="card"><div class="lbl">Менеджмент УрФУ и ИнЭУ</div><ul class="lst" style="margin-top:var(--spacing-12)">${D.board.mgmt.map(o=>`<li><div>${o[0]}</div><div class="rl">${o[1]}</div></li>`).join('')}</ul></div></div></section>
+<section class="sec"><div class="socrow"><div><div class="ct">Совет программы</div><div class="cs">${D.board.txt}</div></div>${L(SRC+'pages/board/','Состав совета')}</div></section>
 <section class="sec"><div class="socrow"><div><div class="ct">Клуб выпускников</div><div class="cs">Больше 2 000 специалистов в 48+ странах: финансы, маркетинг, внешнеторговые операции, бизнес-коммуникации, руководители высшего звена</div></div>${T('people','Отзывы выпускников')}</div></section>`};
 document.addEventListener('click',e=>{const b=e.target.closest('#crMore');if(!b)return;const w=$('#crW');const o=w.classList.toggle('cut');b.textContent=o?`Показать все ${LGW.length}`:'Свернуть'});
 
