@@ -2486,9 +2486,9 @@ const C=[];[...s.querySelectorAll(':scope>circle')].forEach(c=>{const t=tone(c),
   C.push({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r'),t})});if(!C.length)return;
 const ring=c=>`M${c.x-c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2*c.r},0a${c.r},${c.r} 0 1,0 ${-2*c.r},0Z`;
 /* слой света — над кольцами и шумом, под затемнением текста: на тёплом поле soft-light по кольцу почти не виден */
-const at=s.querySelector('rect[style*="screen"]');if(!at)return;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='screen';at.parentNode.insertBefore(G,at);
+const at=s.querySelector('rect[style*="screen"]');if(!at)return;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='soft-light';at.parentNode.insertBefore(G,at);
 const F=C.map((c,i)=>{const id='p5lt'+i;
-  defs.insertAdjacentHTML('beforeend',`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${Math.min(BAND,c.r*1.1).toFixed(0)}"><stop offset="0" stop-color="#FFB08F" stop-opacity=".4"/><stop offset=".4" stop-color="#FFB08F" stop-opacity=".36"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></radialGradient>`);
+  defs.insertAdjacentHTML('beforeend',`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${Math.min(BAND,c.r*1.1).toFixed(0)}"><stop offset="0" stop-color="#FFB08F" stop-opacity=".95"/><stop offset=".45" stop-color="#FFB08F" stop-opacity=".8"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></radialGradient>`);
   const w=document.createElementNS(NS,'path');w.setAttribute('d',ring(c)+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');G.appendChild(w);
   return {...c,w,g:defs.querySelector('#'+id),inner:C[i+1]||null,v:0,t:0}});
 let raf=0,on=false;const H=Math.PI/2,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
@@ -2501,6 +2501,7 @@ const tick=()=>{raf=0;let more=false;
   F.forEach(f=>{f.v+=(f.t-f.v)*K;f.ang+=(f.angT-f.ang)*K;if(Math.abs(f.t-f.v)>.002||Math.abs(f.angT-f.ang)>.002)more=true;
     f.w.setAttribute('opacity',Math.max(0,f.v).toFixed(3));if(f.v>.003)place(f)});
   if(more)raf=requestAnimationFrame(tick)};
+const sm=(x,a,b)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 /* расстояние от точки до кольца (между окружностью f и следующей, меньшей); внутри кольца — 0 */
 const dist=(f,x,y)=>{const out=Math.hypot(x-f.x,y-f.y)-f.r;if(out>0)return out;if(!f.inner)return 0;const inn=f.inner.r-Math.hypot(x-f.inner.x,y-f.inner.y);return inn>0?inn:0};
@@ -2509,8 +2510,9 @@ addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.g
   if(e.clientX<r.left-40||e.clientX>r.right+40||e.clientY<r.top-40||e.clientY>r.bottom+40)return off();
   const m=s.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());on=true;
   /* 14.12: соседние кольца — ступенями, как соседние грани лендинга (cos³ по углу): иначе свет на соседях одинаковый, стыки колец растворяются в плоское пятно */
+  const T=C[C.length-1],near=sm(Math.hypot(q.x-T.x,q.y-(T.y+T.r)),40,340);
   let k=-1;F.forEach((f,i)=>{if(Math.hypot(q.x-f.x,q.y-f.y)<=f.r)k=i});
-  F.forEach((f,i)=>{const c=k<0?0:Math.pow(Math.max(0,Math.cos(Math.abs(i-k)*.55)),3);f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
+  F.forEach((f,i)=>{const c=k<0?0:Math.pow(Math.max(0,Math.cos(Math.abs(i-k)*.3)),3)*near;f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
 document.addEventListener('pointerleave',off,{passive:true});
 })();
 </script>
