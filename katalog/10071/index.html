@@ -2478,7 +2478,12 @@ document.title='Программа прошлых лет · '+document.title})()
    «уменьшить движение» — выключено. */
 (()=>{const s=document.querySelector('.p5w>svg.p5g');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=420,SIG=110;
-const C=[...s.querySelectorAll(':scope>circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r')}));if(!C.length)return;
+/* 14.12 Василиса: «в покое колец меньше, а при анимации видны другие грани» — соседние круги одного тона глазом одна грань;
+   склеиваем их (первый цвет заливки отличается меньше чем на 8 по сумме каналов), свет идёт только по видимым граням */
+const tone=c=>{const g=defs.querySelector((c.getAttribute('fill')||'').replace(/^url\((#[^)]+)\)$/,'$1')||'#none'),st=g&&g.querySelector('stop');const h=st?st.getAttribute('stop-color'):'#000000';return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
+const C=[];[...s.querySelectorAll(':scope>circle')].forEach(c=>{const t=tone(c),p=C[C.length-1];
+  if(p&&Math.abs(t[0]-p.t[0])+Math.abs(t[1]-p.t[1])+Math.abs(t[2]-p.t[2])<8)return;
+  C.push({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r'),t})});if(!C.length)return;
 const ring=c=>`M${c.x-c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2*c.r},0a${c.r},${c.r} 0 1,0 ${-2*c.r},0Z`;
 /* слой света — над кольцами и шумом, под затемнением текста: на тёплом поле soft-light по кольцу почти не виден */
 const at=s.querySelector('rect[style*="screen"]');if(!at)return;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='screen';at.parentNode.insertBefore(G,at);
