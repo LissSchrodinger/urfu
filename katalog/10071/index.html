@@ -2486,12 +2486,15 @@ const F=C.map((c,i)=>{const id='p5lt'+i;
   defs.insertAdjacentHTML('beforeend',`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF875C" stop-opacity="0"/><stop offset=".3" stop-color="#FFB08F" stop-opacity=".4"/><stop offset=".7" stop-color="#FFB08F" stop-opacity=".4"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></linearGradient>`);
   const w=document.createElementNS(NS,'path');w.setAttribute('d',ring(c)+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');G.appendChild(w);
   return {...c,w,g:defs.querySelector('#'+id),inner:C[i+1]||null,v:0,t:0}});
-let px=0,py=0,tx=0,ty=0,raf=0,on=false;
-/* полоса вдоль кольца: касательная к окружности в точке напротив курсора, ±BAND от неё */
-const place=f=>{const a=Math.atan2(py-f.y,px-f.x),qx=f.x+f.r*Math.cos(a),qy=f.y+f.r*Math.sin(a),ux=-Math.sin(a)*BAND,uy=Math.cos(a)*BAND;
+let raf=0,on=false;const H=Math.PI/2,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+/* как на лендинге: у каждой грани своя полоса и своя цель (там rt = d·max(.25, cos)) — соседние отстают и едут со сдвигом, вразнобой.
+   Здесь положение полосы — угол на кольце от нижней точки касания («точка восхода»); цель кольца = угол курсора · max(.25, близость) */
+const place=f=>{const a=H+f.ang,qx=f.x+f.r*Math.cos(a),qy=f.y+f.r*Math.sin(a),ux=-Math.sin(a)*BAND,uy=Math.cos(a)*BAND;
   f.g.setAttribute('x1',(qx-ux).toFixed(1));f.g.setAttribute('y1',(qy-uy).toFixed(1));f.g.setAttribute('x2',(qx+ux).toFixed(1));f.g.setAttribute('y2',(qy+uy).toFixed(1))};
-const tick=()=>{raf=0;let more=false;px+=(tx-px)*K;py+=(ty-py)*K;if(Math.abs(tx-px)+Math.abs(ty-py)>.5)more=true;
-  F.forEach(f=>{f.v+=(f.t-f.v)*K;if(Math.abs(f.t-f.v)>.002)more=true;f.w.setAttribute('opacity',Math.max(0,f.v).toFixed(3));if(f.v>.003)place(f)});
+F.forEach(f=>{f.ang=0;f.angT=0});
+const tick=()=>{raf=0;let more=false;
+  F.forEach(f=>{f.v+=(f.t-f.v)*K;f.ang+=(f.angT-f.ang)*K;if(Math.abs(f.t-f.v)>.002||Math.abs(f.angT-f.ang)>.002)more=true;
+    f.w.setAttribute('opacity',Math.max(0,f.v).toFixed(3));if(f.v>.003)place(f)});
   if(more)raf=requestAnimationFrame(tick)};
 const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 /* расстояние от точки до кольца (между окружностью f и следующей, меньшей); внутри кольца — 0 */
@@ -2499,9 +2502,8 @@ const dist=(f,x,y)=>{const out=Math.hypot(x-f.x,y-f.y)-f.r;if(out>0)return out;i
 const off=()=>{if(!on)return;on=false;F.forEach(f=>f.t=0);go()};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.getBoundingClientRect();
   if(e.clientX<r.left-40||e.clientX>r.right+40||e.clientY<r.top-40||e.clientY>r.bottom+40)return off();
-  const m=s.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
-  tx=q.x;ty=q.y;if(!on){px=tx;py=ty;on=true}
-  F.forEach(f=>{const d=dist(f,q.x,q.y);f.t=Math.exp(-(d*d)/(2*SIG*SIG))});go()},{passive:true});
+  const m=s.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());on=true;
+  F.forEach(f=>{const d=dist(f,q.x,q.y),c=Math.exp(-(d*d)/(2*SIG*SIG));f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
 document.addEventListener('pointerleave',off,{passive:true});
 })();
 </script>
