@@ -485,12 +485,11 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .ptO{font:var(--text-title-m);font-weight:600;text-align:center;max-width:220px}
 .ptF{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--spacing-12)}
 .ptF>div{background:var(--color-surface-primary);border-radius:var(--radius-20);padding:var(--spacing-24);display:flex;flex-direction:column;gap:var(--spacing-24);min-height:200px}
-.ptF>div{position:relative;overflow:hidden}.ptF>div::before{content:"";position:absolute;width:440px;height:430px;right:-151px;bottom:-86px;background:var(--color-track-first-tint);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22430%22%20viewBox%3D%22-80%20-160%20440%20430%22%3E%3Ccircle%20cx%3D%22151.578%22%20cy%3D%22129.627%22%20r%3D%2262.3479%22/%3E%3Ccircle%20opacity%3D%220.8%22%20cx%3D%22148.999%22%20cy%3D%22107.423%22%20r%3D%22101.168%22/%3E%3Ccircle%20opacity%3D%220.6%22%20cx%3D%22145.248%22%20cy%3D%2285.3564%22%20r%3D%22128.225%22/%3E%3Ccircle%20opacity%3D%220.4%22%20cx%3D%22139.08%22%20cy%3D%2273.048%22%20r%3D%22177.633%22/%3E%3Ccircle%20opacity%3D%220.2%22%20cx%3D%22140.28%22%20cy%3D%2252.7779%22%20r%3D%22211.747%22/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22430%22%20viewBox%3D%22-80%20-160%20440%20430%22%3E%3Ccircle%20cx%3D%22151.578%22%20cy%3D%22129.627%22%20r%3D%2262.3479%22/%3E%3Ccircle%20opacity%3D%220.8%22%20cx%3D%22148.999%22%20cy%3D%22107.423%22%20r%3D%22101.168%22/%3E%3Ccircle%20opacity%3D%220.6%22%20cx%3D%22145.248%22%20cy%3D%2285.3564%22%20r%3D%22128.225%22/%3E%3Ccircle%20opacity%3D%220.4%22%20cx%3D%22139.08%22%20cy%3D%2273.048%22%20r%3D%22177.633%22/%3E%3Ccircle%20opacity%3D%220.2%22%20cx%3D%22140.28%22%20cy%3D%2252.7779%22%20r%3D%22211.747%22/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.ptF span{position:relative}
-.ptF i{position:absolute;right:34px;bottom:30px;width:48px;height:48px;background:var(--color-track-accent);opacity:.55;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.bn.ptF span{position:relative;font:var(--text-title-m);font-weight:600;color:var(--color-text-primary);max-width:none}
+.ptF i{position:relative;width:48px;height:48px;flex:none;background:var(--color-track-accent);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .ptF span{font:var(--text-title-m);font-weight:600}
 @media (max-width:1199px){.ptF{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:767px){.ptF{grid-template-columns:minmax(0,1fr)}.ptF>div{min-height:0;padding:var(--spacing-16);border-radius:var(--radius-16);flex-direction:row;align-items:center;gap:var(--spacing-16)}.ptF>div::before{display:none}.ptF i{position:static;width:40px;height:40px;flex:none}.ptO{font:var(--text-body-m);font-weight:600}}
+@media (max-width:767px){.ptF{grid-template-columns:minmax(0,1fr)}.ptF>div{min-height:0;padding:var(--spacing-16);border-radius:var(--radius-16);flex-direction:row;align-items:center;gap:var(--spacing-16)}.ptF i{width:40px;height:40px}.ptO{font:var(--text-body-m);font-weight:600}}
 /* планшет */
 @media (max-width:1199px){.crR1>.accent{grid-column:1/-1;min-height:0}.crEm>div:last-child{grid-column:1/-1;min-height:0}.crSem .p{text-align:right;direction:rtl;overflow:visible}}
 @media (max-width:767px){.crR1>.accent,.crEm>div:last-child{grid-column:auto}}
@@ -2009,7 +2008,7 @@ P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
  const cells=[...PTN.key.map(([k,n])=>k==null?`<div class="c"><div class="ptO">${n}</div></div>`:`<div class="c" title="${esc(n)}"><div class="lgm" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`),...PTN.orgs.map(n=>`<div class="c"><div class="ptO">${n}</div></div>`)];
  const n=cells.length,ex=c=>(c-n%c)%c,mx=Math.max(ex(6),ex(4),ex(2));for(let i=0;i<mx;i++)cells.push(`<div class="c e${i<ex(6)?' x6':''}${i<ex(4)?' x4':''}${i<ex(2)?' x2':''}" aria-hidden="true"></div>`);
  return `<section class="sec"><h2 class="rvh crH">Партнёры <span>программы</span></h2><div class="crW ptW">${cells.join('')}</div></section>
-<section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="ptF" style="--n:${Math.min(PTN.fmt.length,4)}">${PTN.fmt.map(([ic,t])=>`<div><i style="--i:url(ic/${ic}.svg)"></i><span>${t}</span></div>`).join('')}</div></section>`};
+<section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="bn ptF" style="--n:${Math.min(PTN.fmt.length,4)}">${PTN.fmt.map(([ic,t])=>`<div class="rings"><i style="--i:url(ic/${ic}.svg)"></i><span>${t}</span></div>`).join('')}</div></section>`};
 
 
 /* преподаватели: группы по первой преподавательской должности */
