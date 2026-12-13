@@ -2470,4 +2470,35 @@ const a=document.querySelector('.p5a');if(a){a.classList.add('p5aP');const pr=a.
 const tr=document.getElementById('tray');if(tr)tr.remove();
 const y=document.querySelector('.nhP small');if(y&&/2025/.test(y.textContent))y.innerHTML='в&nbsp;2025&nbsp;году';
 document.title='Программа прошлых лет · '+document.title})();</script>
+<script>
+/* 13.12 — свет по кольцам окна программы, как «полоса света» по граням первого экрана лендинга v2 (figLight):
+   под курсором кольцо загорается мягким коралловым пятном, соседние слабее; уходит курсор — гаснет.
+   Только мышь/перо (на телефоне наведения нет — как на лендинге); «уменьшить движение» — выключено. */
+(()=>{const s=document.querySelector('.p5w>svg.p5g');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=230,SIG=70;
+const C=[...s.querySelectorAll(':scope>circle')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r'),el:c}));if(!C.length)return;
+const ring=c=>`M${c.x-c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2*c.r},0a${c.r},${c.r} 0 1,0 ${-2*c.r},0Z`;
+/* слой света — над кольцами и шумом, под затемнением текста: на тёплом поле soft-light прямо по кольцу почти не виден */
+const at=s.querySelector('rect[style*="screen"]')||C[C.length-1].el.nextSibling;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='screen';G.style.pointerEvents='none';at.parentNode.insertBefore(G,at);
+const F=C.map((c,i)=>{const id='p5lt'+i;
+  defs.insertAdjacentHTML('beforeend',`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${BAND}"><stop offset="0" stop-color="#FFD2B0" stop-opacity=".7"/><stop offset=".4" stop-color="#FF9A7A" stop-opacity=".32"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></radialGradient>`);
+  const w=document.createElementNS(NS,'path');w.setAttribute('d',ring(c)+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');G.appendChild(w);
+  return {...c,w,g:defs.querySelector('#'+id),inner:C[i+1]||null,v:0,t:0}});
+let px=0,py=0,tx=0,ty=0,raf=0,on=false;
+const tick=()=>{raf=0;let more=false;px+=(tx-px)*K;py+=(ty-py)*K;if(Math.abs(tx-px)+Math.abs(ty-py)>.5)more=true;
+  F.forEach(f=>{f.v+=(f.t-f.v)*K;if(Math.abs(f.t-f.v)>.002)more=true;f.w.setAttribute('opacity',Math.max(0,f.v).toFixed(3));
+    f.g.setAttribute('cx',px.toFixed(1));f.g.setAttribute('cy',py.toFixed(1))});
+  if(more)raf=requestAnimationFrame(tick)};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+/* расстояние от точки до кольца (между окружностью f и следующей, меньшей); внутри кольца — 0 */
+const dist=(f,x,y)=>{const out=Math.hypot(x-f.x,y-f.y)-f.r;if(out>0)return out;if(!f.inner)return 0;const inn=f.inner.r-Math.hypot(x-f.inner.x,y-f.inner.y);return inn>0?inn:0};
+const off=()=>{if(!on)return;on=false;F.forEach(f=>f.t=0);go()};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.getBoundingClientRect();
+  if(e.clientX<r.left-40||e.clientX>r.right+40||e.clientY<r.top-40||e.clientY>r.bottom+40)return off();
+  const m=s.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+  tx=q.x;ty=q.y;if(!on){px=tx;py=ty;on=true}
+  F.forEach(f=>{const d=dist(f,q.x,q.y);f.t=Math.exp(-(d*d)/(2*SIG*SIG))});go()},{passive:true});
+document.addEventListener('pointerleave',off,{passive:true});
+})();
+</script>
 </body></html>
