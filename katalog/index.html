@@ -2445,12 +2445,14 @@ const cmSet=(b,on)=>{const r=document.querySelector('#ls [data-p5="'+el.dataset.
 const cmRow=()=>{const id=el.dataset.p5id;return id&&document.querySelector('#ls [data-p5="'+id+'"] .cmpb')};
 el.addEventListener('click',e=>{const cm=e.target.closest('.p5cm');if(cm){const r=cmRow();if(r){r.click();const r2=cmRow();cmSet(cm,r2?r2.getAttribute('aria-pressed')==='true':cm.getAttribute('aria-pressed')!=='true')}else cmSet(cm,cm.getAttribute('aria-pressed')!=='true');const tt=document.querySelector('.tt51');if(tt&&tt.classList.contains('on')){const q=tt.querySelector('.tt51t');if(q)q.textContent=cm.dataset.tip;const r=cm.getBoundingClientRect(),w=tt.offsetWidth,cx=r.left+r.width/2,x=Math.min(Math.max(cx-w/2,12),innerWidth-w-12);tt.style.left=x+'px';const ar=tt.querySelector('.tt51a');if(ar)ar.style.left=Math.min(Math.max(cx-x-6,10),w-22)+'px'}}
  if(e.target.closest('[data-p5back]'))close();if(e.target.closest('[data-noop]'))e.preventDefault();const t=e.target.closest('.p5t button');if(t)el.querySelectorAll('.p5t button').forEach(b=>{b.classList.toggle('on',b===t);b.setAttribute('aria-selected',b===t)})});
-const BYN=Object.fromEntries(Object.entries(PR).map(([k,v])=>[v.n,k]));
+/* 13.12: в каталоге больше нет встроенной страницы программы — строка 10071 ведёт на страницу 10071/, остальные не кликаются (Василиса) */
+const BYN={[PR['10071'].n]:'10071'};
+const goP=id=>{const th=new URLSearchParams(location.search).get('theme');location.href=id+'/'+(th?'?theme='+th:'')};
 const mark=()=>document.querySelectorAll('#ls .tr,#ls .k25c,#ls .t51r').forEach(r=>{const b=r.querySelector('.tn b,.k25ti,.t51n');const id=b&&BYN[b.textContent.trim()];r.classList.toggle('p5go',!!id);if(id)r.dataset.p5=id;else delete r.dataset.p5;if(id&&r.parentNode.firstElementChild!==r)r.parentNode.prepend(r)});
 const pd=window.postDraw;window.postDraw=function(){pd&&pd.apply(this,arguments);mark()};
 new MutationObserver(mark).observe(document.querySelector('#ls'),{childList:true});mark();
-document.querySelector('#ls').addEventListener('click',e=>{const r=e.target.closest('.p5go');if(!r||e.target.closest('.cmpb,button,a'))return;try{history.replaceState(null,'','#p'+r.dataset.p5)}catch(e){}open(r.dataset.p5)});
-const h=location.hash.match(/^#p(\d+)$/);if(h)open(h[1]);
+document.querySelector('#ls').addEventListener('click',e=>{const r=e.target.closest('.p5go');if(!r||e.target.closest('.cmpb,button,a'))return;goP(r.dataset.p5)});
+const h=location.hash.match(/^#p(\d+)$/);if(h&&h[1]==='10071')location.replace('10071/'+location.search);
 })();
 </script>
 
