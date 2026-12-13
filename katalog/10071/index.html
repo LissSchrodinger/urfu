@@ -2477,19 +2477,23 @@ document.title='Программа прошлых лет · '+document.title})()
    соседние кольца слабее; уходит курсор — гаснет. Только мышь/перо (на телефоне наведения нет — как на лендинге);
    «уменьшить движение» — выключено. */
 (()=>{const s=document.querySelector('.p5w>svg.p5g');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=420,SIG=110;
+const defs=s.querySelector('defs'),NS='http://www.w3.org/2000/svg',K=.14,BAND=600,SIG=110;
 /* 14.12 Василиса: «в покое колец меньше, а при анимации видны другие грани» — соседние круги одного тона глазом одна грань;
    склеиваем их (первый цвет заливки отличается меньше чем на 8 по сумме каналов), свет идёт только по видимым граням */
 const tone=c=>{const g=defs.querySelector((c.getAttribute('fill')||'').replace(/^url\((#[^)]+)\)$/,'$1')||'#none'),st=g&&g.querySelector('stop');const h=st?st.getAttribute('stop-color'):'#000000';return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
 const C=[];[...s.querySelectorAll(':scope>circle')].forEach(c=>{const t=tone(c),p=C[C.length-1];
   if(p&&Math.abs(t[0]-p.t[0])+Math.abs(t[1]-p.t[1])+Math.abs(t[2]-p.t[2])<8)return;
   C.push({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),r:+c.getAttribute('r'),t})});if(!C.length)return;
+/* 14.12 Василиса: уголок за самым большим кольцом — тоже грань (поле окна минус большое кольцо) */
+const vb=s.viewBox.baseVal;C.unshift({...C[0],outer:true});
 const ring=c=>`M${c.x-c.r},${c.y}a${c.r},${c.r} 0 1,0 ${2*c.r},0a${c.r},${c.r} 0 1,0 ${-2*c.r},0Z`;
 /* слой света — над кольцами и шумом, под затемнением текста: на тёплом поле soft-light по кольцу почти не виден */
 const at=s.querySelector('rect[style*="screen"]');if(!at)return;const G=document.createElementNS(NS,'g');G.style.mixBlendMode='soft-light';at.parentNode.insertBefore(G,at);
+/* уголок лежит под фиолетовым затемнением правого нижнего угла (br) — его свет ставим над ним, иначе не виден */
+const brR=[...s.querySelectorAll(':scope>rect')].find(r=>/br\)$/.test(r.getAttribute('fill')||''));const G2=G.cloneNode();if(brR)brR.after(G2);
 const F=C.map((c,i)=>{const id='p5lt'+i;
-  defs.insertAdjacentHTML('beforeend',`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${Math.min(BAND,c.r*1.1).toFixed(0)}"><stop offset="0" stop-color="#FFB08F" stop-opacity=".95"/><stop offset=".45" stop-color="#FFB08F" stop-opacity=".8"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></radialGradient>`);
-  const w=document.createElementNS(NS,'path');w.setAttribute('d',ring(c)+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');G.appendChild(w);
+  defs.insertAdjacentHTML('beforeend',`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${Math.min(BAND,c.r*1.4).toFixed(0)}"><stop offset="0" stop-color="#FFB08F" stop-opacity=".6"/><stop offset=".45" stop-color="#FFB08F" stop-opacity=".45"/><stop offset="1" stop-color="#FF875C" stop-opacity="0"/></radialGradient>`);
+  const w=document.createElementNS(NS,'path');w.setAttribute('d',(c.outer?`M${vb.x},${vb.y}h${vb.width}v${vb.height}h${-vb.width}Z`:ring(c))+(C[i+1]?ring(C[i+1]):''));w.setAttribute('fill-rule','evenodd');w.setAttribute('fill',`url(#${id})`);w.setAttribute('opacity','0');(c.outer&&brR?G2:G).appendChild(w);
   return {...c,w,g:defs.querySelector('#'+id),inner:C[i+1]||null,v:0,t:0}});
 let raf=0,on=false;const H=Math.PI/2,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
 /* как на лендинге: у каждой грани своя полоса и своя цель (там rt = d·max(.25, cos)) — соседние отстают и едут со сдвигом, вразнобой.
@@ -2511,8 +2515,8 @@ addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.g
   const m=s.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());on=true;
   /* 14.12: соседние кольца — ступенями, как соседние грани лендинга (cos³ по углу): иначе свет на соседях одинаковый, стыки колец растворяются в плоское пятно */
   const T=C[C.length-1],near=sm(Math.hypot(q.x-T.x,q.y-(T.y+T.r)),40,340);
-  let k=-1;F.forEach((f,i)=>{if(Math.hypot(q.x-f.x,q.y-f.y)<=f.r)k=i});
-  F.forEach((f,i)=>{const c=k<0?0:Math.pow(Math.max(0,Math.cos(Math.abs(i-k)*.3)),3)*near;f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
+  let k=-1;F.forEach((f,i)=>{if(f.outer||Math.hypot(q.x-f.x,q.y-f.y)<=f.r)k=i});
+  F.forEach((f,i)=>{const c=k<0?0:Math.pow(Math.max(0,Math.cos(Math.abs(i-k)*.18)),3)*near;f.t=c;f.angT=wrap(Math.atan2(q.y-f.y,q.x-f.x)-H)*Math.max(.25,c)});go()},{passive:true});
 document.addEventListener('pointerleave',off,{passive:true});
 })();
 </script>
