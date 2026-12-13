@@ -461,7 +461,7 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
 .shL .reset{margin-top:var(--spacing-12);height:44px;width:100%;border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--color-border-secondary);font:600 var(--text-body-s)}
 .shL .reset:disabled{color:var(--color-text-disabled);box-shadow:inset 0 0 0 1px var(--color-border-primary);cursor:default}
 .h1r{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-16);margin-bottom:var(--spacing-24)}.h1r h1{margin:0}.hAddW{display:none}
-@media(max-width:1023px){.head .cw::before{display:none}.hAddW{display:block}.hAddW .slot{width:44px;height:44px}.hAddW .tip{top:calc(100% + var(--spacing-8))}.fab{display:grid}.head .ctl{display:none}#tbl .head .cols{padding-top:0}}
+@media(max-width:1023px){.head .cw::before{display:none}html,body{overflow-x:clip}.stick:has(#add:not([hidden])){z-index:70}body:has(#add:not([hidden])) .hA{z-index:auto}#add{position:fixed;left:0!important;right:0!important;bottom:0;top:auto!important;width:auto!important;max-width:none!important;max-height:85vh;overflow:auto;z-index:60;border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-20) calc(var(--spacing-24) + env(safe-area-inset-bottom));box-shadow:0 0 0 100vmax var(--color-overlay-primary);animation:shIn .25s ease-out;transition:transform .2s}#add .shH{margin-bottom:var(--spacing-12)}#add h2{font:600 var(--text-title-s);margin:0}.hAddW{display:block}.hAddW .slot{width:44px;height:44px}.hAddW .tip{top:calc(100% + var(--spacing-8))}.fab{display:grid}.head .ctl{display:none}#tbl .head .cols{padding-top:0}}
 @media(min-width:1024px){.shS{display:none!important}}
 /* Телефон и планшет: по 2 / 3 программы на экран, свайп листает страницами, названия прилипают мини-полосой (вариант А, Василиса 13.12) */
 .mini,.pgr{display:none}
@@ -658,6 +658,7 @@ function after(open){
   const cs=document.querySelectorAll('.cols'),max=cs[0]?cs[0].scrollWidth-cs[0].clientWidth:0;
   sx=Math.min(sx,Math.max(max,0));cs.forEach(c=>c.scrollLeft=sx);edges();stuck();
   {const hb=$('hadd'),ps=document.querySelectorAll('#tbl .head .pc').length,can=P.some(p=>(p.path||'first')===path&&!sel.includes(p.id));hb.parentElement.hidden=!can;const full=ps>=5;hb.toggleAttribute('data-add',!full);full?hb.setAttribute('aria-disabled','true'):hb.removeAttribute('aria-disabled');$('tipf2').hidden=!full;hb.setAttribute('aria-expanded',adding)}
+  if(mobile())document.documentElement.style.overflow=adding?'hidden':($('shS').hidden?'':'hidden');
   $('fab').querySelector('.fdot').hidden=!(st.diff||st.off.length);$('fab').classList.toggle('on',!!document.querySelector('#tbl .pc'));if(!$('shS').hidden)sheet();
 }
 // поиск «+» висит под кнопкой «+», правые края совпадают
@@ -705,10 +706,10 @@ function popHtml(){return G.map(g=>`<h3>${g.t}</h3>`+g.r.map(r=>`<label class="c
 function sheet(){$('diff2').checked=st.diff;$('shL').innerHTML=popHtml()}
 function openSheet(o){const P=document.querySelector('.shP');P.style.transform='';P.style.transition='';$('shS').hidden=!o;document.documentElement.style.overflow=o?'hidden':'';if(o){sheet();$('diff2').focus()}else $('fab').focus()}
 // шторка смахивается вниз: за ручку и шапку всегда, за список — когда он прокручен до верха
-(()=>{let y0=null,dy=0,t0=0;const P=()=>document.querySelector('.shP');
- document.addEventListener('touchstart',e=>{const p=e.target.closest('.shP');if(!p)return;if(!e.target.closest('.grab,.shH')&&p.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;t0=Date.now();p.style.transition='none'},{passive:true});
+(()=>{let y0=null,dy=0,t0=0;const P=()=>swp;
+ let swp=null;document.addEventListener('touchstart',e=>{const p=e.target.closest('.shP,#add');if(!p||(p.id==='add'&&!mobile()))return;swp=p;if(!e.target.closest('.grab,.shH')&&p.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;t0=Date.now();p.style.transition='none'},{passive:true});
  document.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);P().style.transform=dy?`translateY(${dy}px)`:''},{passive:true});
- document.addEventListener('touchend',()=>{if(y0==null)return;const p=P(),v=dy/Math.max(1,Date.now()-t0);y0=null;p.style.transition='';if(dy>p.offsetHeight*.25||v>.5){p.style.transform='translateY(100%)';setTimeout(()=>openSheet(false),200)}else p.style.transform=''});
+ document.addEventListener('touchend',()=>{if(y0==null)return;const p=P(),v=dy/Math.max(1,Date.now()-t0);y0=null;p.style.transition='';if(dy>p.offsetHeight*.25||v>.5){p.style.transform='translateY(100%)';setTimeout(()=>{if(p.id==='add'){closeAdd();p.style.transform='';document.documentElement.style.overflow=''}else openSheet(false)},200)}else p.style.transform=''});
 })();
 function pop(){
   $('pop').innerHTML=popHtml();
@@ -718,10 +719,10 @@ function addList(){
   $('addl').innerHTML=r.length?'<ul>'+r.map(p=>`<li><button type="button" data-pick="${p.id}"><small>${p.c}</small><b>${p.n}</b><small class="in">${p.inst}</small></button></li>`).join('')+'</ul>':'<p>Ничего не нашлось</p>';
 }
 function addPop(){
-  $('add').innerHTML=`<label class="sf"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l3.5 3.5"/></svg><input type="search" id="addq" placeholder="Название или код программы" aria-label="Поиск программы" autocomplete="off"><button type="button" class="clr" aria-label="Очистить поиск" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label><div id="addl"></div><a class="more" href="../"><span>Выбрать в каталоге</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
+  $('add').innerHTML=(mobile()?`<div class="grab" aria-hidden="true"></div><div class="shH"><h2>Добавить программу</h2><button type="button" class="shX" data-addx aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>`:'')+`<label class="sf"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l3.5 3.5"/></svg><input type="search" id="addq" placeholder="Название или код программы" aria-label="Поиск программы" autocomplete="off"><button type="button" class="clr" aria-label="Очистить поиск" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label><div id="addl"></div><a class="more" href="../"><span>Выбрать в каталоге</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
   $('addq').value=q;document.querySelector('#add .clr').hidden=!q;addList();
 }
-const closeAdd=()=>{if(adding){adding=false;q='';const a=$('add');if(a)a.hidden=true}};
+const closeAdd=()=>{if(adding){adding=false;q='';const a=$('add');if(a)a.hidden=true;if($('shS').hidden)document.documentElement.style.overflow=''}};
 // шапка: язык и тема — как в показе каталога
 const lgb=document.querySelector('[data-lang]'),lgp=document.querySelector('.lp');
 const closeLang=()=>{lgp.hidden=true;lgb.setAttribute('aria-expanded','false')};
@@ -734,6 +735,7 @@ document.addEventListener('click',e=>{
   const rm=e.target.closest('[data-rm]');if(rm){sel=sel.filter(i=>i!=rm.dataset.rm);render();return}
   const pk=e.target.closest('[data-pick]');if(pk){sel.push(+pk.dataset.pick);adding=false;q='';sx=1e6;render();return}
   if(e.target.closest('[data-add]')){adding=!adding;q='';render();if(adding)$('addq').focus();return}
+  if(e.target.closest('[data-addx]')){closeAdd();document.documentElement.style.overflow='';return}
   if(e.target.closest('[data-sh]')){openSheet(true);return}
   if(e.target.closest('[data-shx]')){openSheet(false);return}
   if(e.target.closest('[data-all]')){st.diff=false;save();render();return}
