@@ -1185,6 +1185,10 @@ html .nhP .v{text-align:left}
 /* 13.12: от подчёркивания таба до содержимого видно 40 (десктоп, планшет) и 32 (телефон): 16 внутри полосы + отступ страницы. Табы принадлежат содержимому, поэтому зазор меньше отступа между разделами */
 #pages>.page{padding-top:var(--spacing-24)}
 @media (max-width:767px){#pages>.page{padding-top:var(--spacing-16)}}
+/* 13.12: крупный заголовок первым на вкладке (Траектории, Карьера, Отзывы) — больше воздуха сверху: видно 80 / 64 / 48. Карточки и документы остаются на 40 / 32 */
+#pages>.page>.sec:first-of-type>.sh:first-child,#pages>.page>.sec>.rvh:first-child{margin-top:var(--spacing-40)}
+@media (max-width:1023px){#pages>.page>.sec:first-of-type>.sh:first-child,#pages>.page>.sec>.rvh:first-child{margin-top:var(--spacing-24)}}
+@media (max-width:767px){#pages>.page>.sec:first-of-type>.sh:first-child,#pages>.page>.sec>.rvh:first-child{margin-top:var(--spacing-16)}}
 
 
 </style></head><body>
