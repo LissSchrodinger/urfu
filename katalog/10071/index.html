@@ -483,18 +483,13 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 @media (max-width:1199px){.ptW .c.e.x6{display:none}.ptW .c.e.x4{display:grid}}
 @media (max-width:767px){.ptW .c.e.x4{display:none}.ptW .c.e.x2{display:grid}}
 .ptO{font:var(--text-title-m);font-weight:600;text-align:center;max-width:220px}
-.ptF{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--spacing-12)}
-.ptF>div{background:var(--color-surface-primary);border-radius:var(--radius-20);padding:var(--spacing-24);display:flex;flex-direction:column;gap:var(--spacing-24);min-height:200px}
-.bn.ptF span{position:relative;font:var(--text-title-m);font-weight:600;color:var(--color-text-primary);max-width:none}
-.ptF i{position:relative;width:48px;height:48px;flex:none;background:var(--color-track-accent);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.ptF span{font:var(--text-title-m);font-weight:600}
-@media (max-width:1199px){.ptF{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:767px){.ptF{grid-template-columns:minmax(0,1fr)}.ptF>div{min-height:0;padding:var(--spacing-16);border-radius:var(--radius-16);flex-direction:row;align-items:center;gap:var(--spacing-16)}.ptF i{width:40px;height:40px}.ptO{font:var(--text-body-m);font-weight:600}}
-.ptF.b4{grid-template-columns:repeat(3,minmax(0,1fr))}.ptF.b4>div{min-height:176px}
-.bn.ptF .dark span{color:var(--p-white)}.ptF .dark i{background:var(--p-white)}
-.bn.ptF .accent span{color:var(--color-track-first-on-highlight)}.ptF .accent i{background:var(--color-track-first-on-highlight)}
-@media (max-width:1199px){.ptF.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.ptF.b4 .h2{grid-row:auto}}
-@media (max-width:767px){.ptF.b4{grid-template-columns:minmax(0,1fr)}.ptF.b4 .w2{grid-column:auto}.ptF.b4>div{min-height:0}}
+.ptF.b4>div{min-height:176px}
+.ptF .ptT{position:relative;display:flex;flex-direction:column;gap:var(--spacing-4)}
+.bn.ptF .t{font:var(--text-title-m);font-weight:600;color:var(--color-text-primary)}
+.bn.ptF .w2 b{font:var(--text-display-xs);font-weight:600}
+.bn.ptF .dark .t{color:var(--p-white)}
+.bn.ptF .accent .t{color:var(--color-track-first-on-highlight)}
+@media (max-width:767px){.ptO{font:var(--text-body-m);font-weight:600}}
 /* планшет */
 @media (max-width:1199px){.crR1>.accent{grid-column:1/-1;min-height:0}.crEm>div:last-child{grid-column:1/-1;min-height:0}.crSem .p{text-align:right;direction:rtl;overflow:visible}}
 @media (max-width:767px){.crR1>.accent,.crEm>div:last-child{grid-column:auto}}
@@ -2008,12 +2003,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('#crMore');if(!b)
    Ключевые партнёры (логотип или текст) и организации-партнёры одной стеной без дублей; форматы сотрудничества карточками. Данные — вкладка partners 10071. */
 const PTN={key:[[0,'Альфа-Банк'],[8,'ДРТ'],[34,'СКБ Контур'],[11,'Технологии Доверия — Аудит'],[14,'АЦ «Эксперт»'],[9,'Б1 — Аудит'],[1,'Сбербанк']],
  orgs:['АО «КЭПТ»','ООО «АГ «Капитал»','УФНС России по Свердловской области'],
- fmt:[['pen','Проектирование образовательной программы'],['bulb','Реализация проектной деятельности'],['check','Места для учебной и производственной практики'],['case','Трудоустройство выпускников']]};
+ fmt:[['Проектирование','образовательной программы'],['Реализация','проектной деятельности'],['Места для практики','учебной и производственной'],['Трудоустройство','выпускников']]};
 P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
  const cells=[...PTN.key.map(([k,n])=>k==null?`<div class="c"><div class="ptO">${n}</div></div>`:`<div class="c" title="${esc(n)}"><div class="lgm" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`),...PTN.orgs.map(n=>`<div class="c"><div class="ptO">${n}</div></div>`)];
  const n=cells.length,ex=c=>(c-n%c)%c,mx=Math.max(ex(6),ex(4),ex(2));for(let i=0;i<mx;i++)cells.push(`<div class="c e${i<ex(6)?' x6':''}${i<ex(4)?' x4':''}${i<ex(2)?' x2':''}" aria-hidden="true"></div>`);
  return `<section class="sec"><h2 class="rvh crH">Партнёры <span>программы</span></h2><div class="crW ptW">${cells.join('')}</div></section>
-<section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="bn ptF${PTN.fmt.length==4?' b4':''}" style="--n:${Math.min(PTN.fmt.length,4)}">${PTN.fmt.map(([ic,t],k)=>`<div class="${PTN.fmt.length==4?['dark h2','','accent','tint w2'][k]:''}"><i style="--i:url(ic/${ic}.svg)"></i><span>${t}</span></div>`).join('')}</div></section>`};
+<section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="bn ptF${PTN.fmt.length==4?' b4':''}" style="--n:${Math.min(PTN.fmt.length,4)}">${PTN.fmt.map(([t,d],k)=>`<div class="${PTN.fmt.length==4?['dark h2','','accent','tint w2'][k]:''}"><div class="bnV"><b>${String(k+1).padStart(2,'0')}</b></div><div class="ptT"><span class="t">${t}</span><span>${d}</span></div></div>`).join('')}</div></section>`};
 
 
 /* преподаватели: группы по первой преподавательской должности */
