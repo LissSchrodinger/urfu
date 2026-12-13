@@ -479,6 +479,16 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .crMore{display:flex;justify-content:center;margin-top:var(--spacing-24)}
 .crMore .btn{background:var(--color-surface-primary)}
 @media (hover:none){.crW .c:hover img{opacity:0}.crW .c:hover .lg::before{opacity:1}}
+.ptW .c.e{display:none}.ptW .c.e.x6{display:grid}
+@media (max-width:1199px){.ptW .c.e.x6{display:none}.ptW .c.e.x4{display:grid}}
+@media (max-width:767px){.ptW .c.e.x4{display:none}.ptW .c.e.x2{display:grid}}
+.ptO{font:var(--text-title-m);font-weight:600;text-align:center;max-width:220px}
+.ptF{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--spacing-12)}
+.ptF>div{background:var(--color-surface-primary);border-radius:var(--radius-20);padding:var(--spacing-24);display:flex;flex-direction:column;gap:var(--spacing-24);min-height:176px}
+.ptF i{width:64px;height:64px;background:var(--color-track-accent);opacity:.4;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ptF span{font:var(--text-title-m);font-weight:600}
+@media (max-width:1199px){.ptF{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.ptF{grid-template-columns:minmax(0,1fr)}.ptF>div{min-height:0;padding:var(--spacing-16);border-radius:var(--radius-16);flex-direction:row;align-items:center;gap:var(--spacing-16)}.ptF i{width:48px;height:48px;flex:none}.ptO{font:var(--text-body-m);font-weight:600}}
 /* планшет */
 @media (max-width:1199px){.crR1>.accent{grid-column:1/-1;min-height:0}.crEm>div:last-child{grid-column:1/-1;min-height:0}.crSem .p{text-align:right;direction:rtl;overflow:visible}}
 @media (max-width:767px){.crR1>.accent,.crEm>div:last-child{grid-column:auto}}
@@ -1988,6 +1998,16 @@ P.career=()=>{
  <a class="tint" href="#projects/emp"><div class="bnV"><b>&gt;65</b>${ARW}</div><span>корпоративных партнёров</span></a>
  <div><div class="bnV"><b>70%</b></div><span>${s['70%']}</span></div></div></section>`};
 document.addEventListener('click',e=>{const b=e.target.closest('#crMore');if(!b)return;const w=$('#crW');const o=w.classList.toggle('cut');b.textContent=o?`Показать все ${LGW.length}`:'Свернуть'});
+/* «Партнёры» по Figma «Партнёры: Light/Dark» (1604:17551, 1604:18385), 13.12.
+   Ключевые партнёры (логотип или текст) и организации-партнёры одной стеной без дублей; форматы сотрудничества карточками. Данные — вкладка partners 10071. */
+const PTN={key:[[0,'Альфа-Банк'],[8,'ДРТ'],[34,'СКБ Контур'],[11,'Технологии Доверия — Аудит'],[14,'АЦ «Эксперт»'],[9,'Б1 — Аудит'],[1,'Сбербанк']],
+ orgs:['АО «КЭПТ»','ООО «АГ «Капитал»','УФНС России по Свердловской области'],
+ fmt:[['pen','Проектирование образовательной программы'],['bulb','Реализация проектной деятельности'],['check','Места для учебной и производственной практики'],['case','Трудоустройство выпускников']]};
+P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
+ const cells=[...PTN.key.map(([k,n])=>k==null?`<div class="c"><div class="ptO">${n}</div></div>`:`<div class="c" title="${esc(n)}"><div class="lgm" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`),...PTN.orgs.map(n=>`<div class="c"><div class="ptO">${n}</div></div>`)];
+ const n=cells.length,ex=c=>(c-n%c)%c,mx=Math.max(ex(6),ex(4),ex(2));for(let i=0;i<mx;i++)cells.push(`<div class="c e${i<ex(6)?' x6':''}${i<ex(4)?' x4':''}${i<ex(2)?' x2':''}" aria-hidden="true"></div>`);
+ return `<section class="sec"><h2 class="rvh crH">Партнёры <span>программы</span></h2><div class="crW ptW">${cells.join('')}</div></section>
+<section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="ptF" style="--n:${Math.min(PTN.fmt.length,4)}">${PTN.fmt.map(([ic,t])=>`<div><i style="--i:url(ic/${ic}.svg)"></i><span>${t}</span></div>`).join('')}</div></section>`};
 
 
 /* преподаватели: группы по первой преподавательской должности */
@@ -2226,7 +2246,7 @@ const SV=[
 <p>Студентка 4 курса программы «Мировая экономика и международный бизнес» <strong>Елизавета Ларикова</strong> стала победительницей престижного стипендиального конкурса фонда «Система». В конкурсе приняли участие 18 000 студентов со всей России, а стипендиатами стали всего 60 человек. Елизавета участвовала в направлении «Технологии в креативных индустриях и народных промыслах». Её проект посвящён созданию нейронной сети для генерации QR-кодов в стиле российских региональных орнаментов.</p>
 <blockquote class="svQ"><p>«Мне было особенно интересно исследовать, как AI может помогать сохранять и переосмыслять культурное наследие России. В проекте я работала не только с технической частью, но и просчитывала KPI и устойчивость решения. Хотелось показать, что технологии могут быть одновременно культурно значимыми и экономически эффективными».</p><footer>Елизавета Ларикова, студентка 4 курса программы</footer></blockquote>`]];
 P.own=()=>`<section class="sec dkSec"><div class="svT">${SV.map(([h,b,l=2])=>(h?`<h${l+2}>${h}</h${l+2}>`:'')+b).join('')}</div></section>`;
-const TABS=[['overview','Обзор'],['trajectories','Траектории'],['career','Карьера'],['projects','Проекты'],['teachers','Преподаватели'],['people','Отзывы'],['events','События'],['docs','Документы'],['own','Своя страница']];
+const TABS=[['overview','Обзор'],['trajectories','Траектории'],['career','Карьера'],['partners','Партнёры'],['projects','Проекты'],['teachers','Преподаватели'],['people','Отзывы'],['events','События'],['docs','Документы'],['own','Своя страница']];
 const MINE=new Set(['career','people','events']);
 $('#tabs').innerHTML=TABS.map(([id,t])=>`<a class="tab" role="tab" href="#${id}" data-go="${id}" aria-selected="false"><span>${t}</span></a>`).join('');
 $('#pages').innerHTML=TABS.map(([id])=>`<div class="page" id="pg-${id}" role="tabpanel"></div>`).join('');
