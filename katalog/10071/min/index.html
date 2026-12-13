@@ -1189,6 +1189,42 @@ html .nhP .v{text-align:left}
 #pages>.page>.sec:first-of-type>.sh:first-child,#pages>.page>.sec>.rvh:first-child{margin-top:var(--spacing-40)}
 @media (max-width:1023px){#pages>.page>.sec:first-of-type>.sh:first-child,#pages>.page>.sec>.rvh:first-child{margin-top:var(--spacing-24)}}
 @media (max-width:767px){#pages>.page>.sec:first-of-type>.sh:first-child,#pages>.page>.sec>.rvh:first-child{margin-top:var(--spacing-16)}}
+/* 13.12, правки Василисы по «Обзору» на телефоне */
+.pqH,.pqRl{display:none}
+@media (max-width:767px){
+html .crumbs{overflow-x:auto;scrollbar-width:none;padding-block:var(--spacing-12) var(--spacing-16)}
+html .crumbs::-webkit-scrollbar{display:none}
+html .crumbs>span:last-child{flex:none;overflow:visible;text-overflow:clip}
+html .p5w .p5pl{gap:var(--spacing-6)}
+html .p5w .p5p{height:28px}
+html .qx{padding:var(--spacing-12) var(--spacing-16);gap:var(--spacing-12)}
+html .mK .d2-lead{padding:var(--spacing-16);gap:0;column-gap:var(--spacing-16);grid-template-columns:96px minmax(0,1fr);grid-template-rows:1fr auto auto auto;align-content:start;grid-template-areas:"ph cap" "ph nm" "rg rg" "ct ct"}
+html .mK .d2-lead .d2-tx{display:contents}
+html .mK .d2-lead .pw{grid-area:ph;width:96px;height:128px;align-self:start}
+html .mK .d2-lead .pw img{width:96px;height:128px;object-fit:cover;border-radius:var(--radius-12)}
+html .mK .d2-lead .d2-cap{grid-area:cap;align-self:end;font-size:14px;line-height:20px}
+html .mK .d2-lead .d2-nm{grid-area:nm;align-self:start;font:600 20px/26px var(--font-family-base);margin-top:var(--spacing-4)}
+html .mK .d2-lead .d2-rg{grid-area:rg;margin-top:var(--spacing-16);font:500 16px/24px var(--font-family-base)}
+html .mK .d2-lead .d2-ct{grid-area:ct;padding-top:var(--spacing-12);font-size:14px;line-height:20px}
+html .mK .d2-as{padding:var(--spacing-16);gap:var(--spacing-16);grid-template-columns:64px minmax(0,1fr)}
+html .mK .d2-as>img{width:64px;height:85px}
+html .mK .d2-as .nm{font-size:16px;line-height:22px}
+html .mK .d2-as .rl,html .mK .d2-as .ct{font-size:14px;line-height:20px}
+html .opA .opL{font:500 20px/28px var(--font-family-base)}
+html .pqRow.pqK{grid-template-columns:minmax(0,1fr) auto auto;column-gap:var(--spacing-20);row-gap:var(--spacing-8);padding:var(--spacing-16) var(--spacing-20)}
+html .pqK .pqY{grid-column:1/-1;font:600 20px/28px var(--font-family-base)}
+html .pqK .pqH,html .pqK .pqRl{display:block}
+html .pqK .pqH{font:500 12px/16px var(--font-family-base);color:var(--color-text-tertiary);text-align:right}
+html .pqK .pqRl{font:var(--text-body-m);color:var(--color-text-secondary)}
+html .pqK .pqD{border:0;padding-left:0}
+html .pqK .pqS,html .pqK .pqV{text-align:right;font:600 16px/24px var(--font-family-base);color:var(--color-text-primary)}
+html .pqK .pqS::before,html .pqK .pqV::before{display:none}
+html .pqK .pqN{grid-column:2/-1;text-align:right}
+html .pqK .pqC{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--color-border-primary);padding-top:var(--spacing-12);margin-top:var(--spacing-4);font:600 16px/24px var(--font-family-base);color:var(--color-text-primary)}
+html .pqK .pqC::before{display:inline;font:var(--text-body-m);color:var(--color-text-secondary)}
+html body:has(.tray:not([hidden])){padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+
 
 
 </style></head><body>
@@ -1416,7 +1452,7 @@ return {body,init,open}})();
 /* ── «Приём прошлых лет» в «Обзоре» (09.12, priem-obzor.py) */
 const PQ=(()=>{const A=[{y:'2025',b:{n:'18',s:'283'},p:{n:'110',s:'240',c:'370 000 ₽'}}];
 const V=(v,c)=>v==null||v===''?'<div></div>':`<div class="${c||''}">${v}</div>`;
-const card=()=>!A.length?'':`<section class="sec pqSec" id="priem"><h2 class="pqT">Приём прошлых лет</h2><div class="pqRow pqHd" aria-hidden="true"><div></div><div class="pqD"><b>Бюджет</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div class="pqD"><b>Платное</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div><b>&nbsp;</b><span>Стоимость</span></div></div><div class="pqL">${A.map(a=>`<div class="pqRow pqK"><div class="pqY">${a.y}</div>${a.b?`<div class="pqD pqS" data-l="Бюджет, проходной балл">${a.b.s||'—'}</div><div class="pqV" data-l="Бюджет, мест">${a.b.n}</div>`:'<div class="pqD pqN">Бюджетных мест не было</div>'}${a.p?`<div class="pqD pqS" data-l="Платное, проходной балл">${a.p.s||'—'}</div><div class="pqV" data-l="Платное, мест">${a.p.n}</div><div class="pqV pqC" data-l="Стоимость">${a.p.c||'—'}</div>`:''}</div>`).join('')}</div></section>`;
+const card=()=>!A.length?'':`<section class="sec pqSec" id="priem"><h2 class="pqT">Приём прошлых лет</h2><div class="pqRow pqHd" aria-hidden="true"><div></div><div class="pqD"><b>Бюджет</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div class="pqD"><b>Платное</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div><b>&nbsp;</b><span>Стоимость</span></div></div><div class="pqL">${A.map(a=>`<div class="pqRow pqK"><div class="pqY">${a.y}</div><div class="pqH"></div><div class="pqH">Проходной балл</div><div class="pqH">Мест</div>${a.b?`<div class="pqRl">Бюджет</div><div class="pqD pqS" data-l="Бюджет, проходной балл">${a.b.s||'—'}</div><div class="pqV" data-l="Бюджет, мест">${a.b.n}</div>`:'<div class="pqRl">Бюджет</div><div class="pqD pqN">Бюджетных мест не было</div>'}${a.p?`<div class="pqRl">Платное</div><div class="pqD pqS" data-l="Платное, проходной балл">${a.p.s||'—'}</div><div class="pqV" data-l="Платное, мест">${a.p.n}</div><div class="pqV pqC" data-l="Стоимость">${a.p.c||'—'}</div>`:''}</div>`).join('')}</div></section>`;
 return {card}})();
 const _pqOv=P.overview;P.overview=()=>{const h=_pqOv();const i=h.indexOf('</section>');return h+PQ.card()};
 P.docs=()=>`<section class="sec dkSec"><div id="dyw">${docsBody(D.doc_years[0])}</div></section>`;
@@ -1452,9 +1488,9 @@ function init(id){
  const show=el=>{cur=el;tt.textContent=el.dataset.tip;tt.classList.add('on');const r=el.getBoundingClientRect(),w=tt.offsetWidth,h=tt.offsetHeight;
   let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-12)y=r.top-h-8;tt.style.left=x+'px';tt.style.top=y+'px'};
  const hide=()=>{cur=null;tt.classList.remove('on')};
- document.addEventListener('pointerover',e=>{const el=e.target.closest('[data-tip]');if(el&&el!==cur)show(el);else if(!el&&cur)hide()});
+ const noTip=(el,e)=>el&&el.matches('.p5cm,.btn.cm')&&el.getAttribute('aria-disabled')!=='true'&&((e&&e.pointerType==='touch')||matchMedia('(hover:none)').matches)?null:el;document.addEventListener('pointerover',e=>{const el=noTip(e.target.closest('[data-tip]'),e);if(el&&el!==cur)show(el);else if(!el&&cur)hide()});
  addEventListener('scroll',hide,{passive:true});addEventListener('keydown',e=>e.key==='Escape'&&hide());
- document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');el?show(el):hide()})})();
+ document.addEventListener('focusin',e=>{const el=noTip(e.target.closest('[data-tip]'));el?show(el):hide()})})();
 document.addEventListener('click',e=>{const b=e.target.closest('.btn.cm,.p5cm');if(!b)return;if(b.getAttribute('aria-disabled')==='true')return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.dataset.tip=on?'Убрать из сравнения':'Сравнить';b.setAttribute('aria-label',b.dataset.tip);const tt=$('#tt');if(tt.classList.contains('on')){tt.textContent=b.dataset.tip;const r=b.getBoundingClientRect(),w=tt.offsetWidth;tt.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+'px'}});
 $('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
 /* типографика: число + слово не разрываются (ревью 20.11) */
