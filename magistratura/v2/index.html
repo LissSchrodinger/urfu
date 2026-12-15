@@ -1701,15 +1701,9 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 #ls .e10 .ebt:hover{background:none;color:var(--color-text-accent-hover)}
 #ls .e10 .ebt:focus-visible{outline-offset:4px}
 
-/* 15.12 окно консультации: «Категория вопроса» (из формы УрФУ «Магистратура УрФУ», Василиса: из основы — только она) и согласие на обработку ПДн.
-   Выбор — нативный select в виде поля 48 (на телефоне — системный список); согласие — Checkbox ДС 20 (рамка 2 border/field-hover, наведение track/accent, выбран — заливка + белая галочка 16), подпись 14/20 через 8 (Василиса 15.12: 12 много).
-   Без согласия не отправляется: рамка чекбокса border/danger + ошибка 12/16 под подписью. Тексты согласия и ошибок — мои (заглушка), ссылка — политика ПДн УрФУ на ozi.urfu.ru. */
-.cbox .cfl>.csw{position:relative;display:block;left:auto;top:auto;margin:0;font:inherit;color:inherit;pointer-events:auto;transform:none;transition:none}
-.cbox .csw select{appearance:none;-webkit-appearance:none;width:100%;height:48px;box-sizing:border-box;border:0;border-radius:12px;padding:0 44px 0 16px;font:400 16px/24px Golos;color:var(--color-text-primary);background:var(--color-surface-primary);box-shadow:inset 0 0 0 1px var(--color-border-field);cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;transition:box-shadow .2s}
-.cbox .csw select:hover:not(:focus){box-shadow:inset 0 0 0 1px var(--color-border-field-hover)}
-.cbox .csw select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--color-text-primary)}
-.cbox .cfl.bad .csw select{box-shadow:inset 0 0 0 1px var(--color-border-danger)}
-.cbox .csw svg{position:absolute;right:16px;top:14px;color:var(--color-text-secondary);pointer-events:none}
+/* 15.12 окно консультации: согласие на обработку ПДн («Категорию вопроса» Василиса убрала 15.12).
+   Согласие — Checkbox ДС 20 (рамка 2 border/field-hover, наведение track/accent, выбран — заливка + белая галочка 16), подпись 14/20 через 8 (Василиса 15.12: 12 много).
+   Без согласия не отправляется: рамка чекбокса border/danger + ошибка 12/16 под подписью. Тексты согласия и ошибки — мои (заглушка), ссылка — политика ПДн УрФУ на ozi.urfu.ru. */
 .cbox .cagr{margin:16px 0 12px}
 .cbox .cchk{position:relative;display:flex;align-items:flex-start;gap:8px;font:400 14px/20px Golos;color:var(--color-text-secondary);cursor:pointer}
 .cbox .cchk input{position:absolute;left:0;top:0;width:20px;height:20px;margin:0;opacity:0;box-shadow:none;padding:0;cursor:pointer}
@@ -1841,7 +1835,6 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
     <p class="cl">Оставь контакты — приёмная комиссия ответит на вопросы о поступлении.</p>
     <label class="cfl"><span class="cflt">Имя</span><input type="text" name="n" autocomplete="name" required aria-describedby="cerr-n"><em class="cer" id="cerr-n" hidden></em></label>
     <label class="cfl"><span class="cflt">Телефон или почта</span><input type="text" name="c" autocomplete="email" inputmode="email" required aria-describedby="cerr-c"><em class="cer" id="cerr-c" hidden></em></label>
-    <label class="cfl"><span class="cflt">Категория вопроса</span><span class="csw"><select name="k" required aria-describedby="cerr-k"><option value=""></option><option>Выбор образовательной программы</option></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><em class="cer" id="cerr-k" hidden></em></label>
     <label class="cfl"><span class="cflt">Вопрос <i>(необязательно)</i></span><textarea name="q" rows="3"></textarea></label>
     <div class="cagr"><label class="cchk"><input type="checkbox" name="agree" required aria-describedby="cerr-agree"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.5 6.5 11 3 7.5"/></svg></i><span>Соглашаюсь на&nbsp;<a href="https://ozi.urfu.ru/ru/obshchaja-informacija/politika-obrabotki-personalnykh-dannykh/" target="_blank" rel="noopener">обработку персональных данных</a></span></label><em class="cer" id="cerr-agree" hidden></em></div>
     <button class="btn c" type="submit">Отправить</button>
@@ -2178,7 +2171,7 @@ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))clo
 document.addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape')close();
  if(e.key==='Tab'){const q=[...m.querySelectorAll('button,input,textarea,a[href]')].filter(x=>!x.closest('[hidden]'));const a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 /* 02.12 ДС: ошибки полей — под полем, при уходе из поля и по «Отправить», после исправления исчезают */
-const ERR={k:v=>v?'':'Выбери категорию вопроса',agree:v=>v?'':'Отметь согласие, чтобы отправить заявку',n:v=>v.trim()?'':'Напиши, как к тебе обращаться',c:v=>{v=v.trim();if(!v)return 'Оставь телефон или почту';const d=v.replace(/\D/g,'');return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^[\d\s()+\-]+$/.test(v)&&d.length>=10&&d.length<=12)?'':'Проверь номер или почту'}};
+const ERR={agree:v=>v?'':'Отметь согласие, чтобы отправить заявку',n:v=>v.trim()?'':'Напиши, как к тебе обращаться',c:v=>{v=v.trim();if(!v)return 'Оставь телефон или почту';const d=v.replace(/\D/g,'');return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^[\d\s()+\-]+$/.test(v)&&d.length>=10&&d.length<=12)?'':'Проверь номер или почту'}};
 const chk=(i,show)=>{const fn=ERR[i.name];if(!fn)return true;const m2=fn(i.type==='checkbox'?i.checked:i.value),el=f.querySelector('#cerr-'+i.name),lb=i.closest('.cfl,.cagr');if(show||!el.hidden){el.textContent=m2;el.hidden=!m2;lb.classList.toggle('bad',!!m2);i.setAttribute('aria-invalid',!!m2)}return !m2};
 f.querySelectorAll('input,select').forEach(i=>{i.addEventListener('blur',()=>chk(i,!!i.dataset.t));i.addEventListener(i.tagName==='INPUT'&&i.type!=='checkbox'?'input':'change',()=>{i.dataset.t=1;chk(i,false)})});
 f.addEventListener('reset',()=>setTimeout(()=>f.querySelectorAll('.cer').forEach(el=>{el.hidden=true;const l=el.closest('.cfl,.cagr');l.classList.remove('bad');delete l.querySelector('input,select').dataset.t}),0));
