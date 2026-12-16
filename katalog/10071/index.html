@@ -2076,7 +2076,7 @@ function drawTeachers(){const box=$('#tlist');if(!box)return;const PH=window.PH|
  box.innerHTML=L.length?L.map(([t,i])=>{const p=PH[t.name];
   return `<div class="card tC" role="button" tabindex="0" data-t="${i}" aria-labelledby="tN${i}"><div class="tCH"><div class="tPh">${p?`<img src="${p}" alt="">`:`<span>${ini(t.name)}</span>`}</div>
   <div class="tTx"><div class="tN" id="tN${i}">${esc(t.name)}</div><div class="tM">${esc([t.jobs.join(', '),t.st].filter(Boolean).join(', '))}</div>${t.aw.length?`<div class="tAi">${awIcons(t)}</div>`:''}</div></div>
-  ${t.disc.length?`<div class="tCD">${esc(tDisc(t).join(', '))}</div>`:''}</div>`}).join(''):`<div class="tNo" role="status"><svg viewBox="0 0 48 48"><path d="M27 17 17 27M17 17l10 10"/><circle cx="22" cy="22" r="16"/><path d="m42 42-8.6-8.6"/></svg><div><b>Никого не нашли</b><span>Проверь, как написана фамилия</span></div></div>`;
+  ${t.disc.length?`<div class="tCD">${esc(tDisc(t).join(', '))}</div>`:''}</div>`}).join(''):`<div class="tNo" role="status"><svg viewBox="0 0 48 48"><path d="M27 17 17 27M17 17l10 10"/><circle cx="22" cy="22" r="16"/><path d="m42 42-8.6-8.6"/></svg><div><b>Никого не нашли</b><span>Проверь написание или сократи запрос</span></div></div>`;
  box.onclick=e=>{const r=e.target.closest('.tC');if(r)tOpen(+r.dataset.t,r)};
  box.onkeydown=e=>{const r=e.target.closest('.tC');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tOpen(+r.dataset.t,r)}};
  const inp=$('#tq');if(inp&&!inp.dataset.b){inp.dataset.b=1;inp.addEventListener('input',drawTeachers)}}
