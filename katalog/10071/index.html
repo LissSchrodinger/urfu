@@ -1148,7 +1148,8 @@ html .tShT{gap:0}html .tShN{margin-bottom:var(--spacing-8)}.tShG{display:flex;fl
 .tAi{display:flex;flex-wrap:wrap;gap:var(--spacing-4);margin-top:var(--spacing-4)}
 .tAi img{height:24px;width:auto;display:block}
 .tCD{font:var(--text-body-s);color:var(--color-text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tNo{grid-column:1/-1;font:var(--text-body-m);color:var(--color-text-tertiary)}
+/* пустой поиск — EmptyState ДС 1256:1589 без действия, по центру выдачи (Василиса 16.12); подзаголовок временный */
+.tNo{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:var(--spacing-16);padding-block:var(--spacing-64);text-align:center}.tNo svg{width:48px;height:48px;fill:none;stroke:var(--color-text-tertiary);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.tNo b{display:block;font:var(--text-title-l);font-weight:500;color:var(--color-text-primary)}.tNo span{display:block;margin-top:var(--spacing-4);font:var(--text-body-m);color:var(--color-text-secondary)}
 .tAwT td.ic img{width:20px;height:20px;object-fit:contain;display:block}
 @media (max-width:1023px){.tWrap{grid-template-columns:minmax(0,1fr);gap:var(--spacing-24)}.tSide{position:static;padding-right:0}.tGrid{grid-column:auto}}
 @media (max-width:767px){.tGrid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8)}.tC{padding:var(--spacing-16);gap:var(--spacing-16)}.tCH{grid-template-columns:56px minmax(0,1fr);gap:var(--spacing-12)}.tC .tPh{width:56px;height:75px}.tSide{gap:var(--spacing-16)}}
@@ -2075,7 +2076,7 @@ function drawTeachers(){const box=$('#tlist');if(!box)return;const PH=window.PH|
  box.innerHTML=L.length?L.map(([t,i])=>{const p=PH[t.name];
   return `<div class="card tC" role="button" tabindex="0" data-t="${i}" aria-labelledby="tN${i}"><div class="tCH"><div class="tPh">${p?`<img src="${p}" alt="">`:`<span>${ini(t.name)}</span>`}</div>
   <div class="tTx"><div class="tN" id="tN${i}">${esc(t.name)}</div><div class="tM">${esc([t.jobs.join(', '),t.st].filter(Boolean).join(', '))}</div>${t.aw.length?`<div class="tAi">${awIcons(t)}</div>`:''}</div></div>
-  ${t.disc.length?`<div class="tCD">${esc(tDisc(t).join(', '))}</div>`:''}</div>`}).join(''):`<p class="tNo">Никого не нашли</p>`;
+  ${t.disc.length?`<div class="tCD">${esc(tDisc(t).join(', '))}</div>`:''}</div>`}).join(''):`<div class="tNo" role="status"><svg viewBox="0 0 48 48"><path d="M27 17 17 27M17 17l10 10"/><circle cx="22" cy="22" r="16"/><path d="m42 42-8.6-8.6"/></svg><div><b>Никого не нашли</b><span>Проверь, как написана фамилия</span></div></div>`;
  box.onclick=e=>{const r=e.target.closest('.tC');if(r)tOpen(+r.dataset.t,r)};
  box.onkeydown=e=>{const r=e.target.closest('.tC');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tOpen(+r.dataset.t,r)}};
  const inp=$('#tq');if(inp&&!inp.dataset.b){inp.dataset.b=1;inp.addEventListener('input',drawTeachers)}}
