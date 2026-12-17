@@ -1312,6 +1312,8 @@ html.fsh-lock{overflow:hidden}
 
 /* 20.11 · Василиса: крупные заголовки баннеров одного размера — финал = кадр «новые знания» (120 при 1440) */
 .fin .h1{font-size:calc(var(--u)*120)!important;line-height:calc(var(--u)*110)!important}/* 11.12: пропорция 88/96 как на 1440 и в Figma (было 108/120) */
+/* 17.12 Василиса: на 1024–1439 финал считается от 96 (как на 1440), без скачка на 1440 */
+@media (max-width:1439px){.fin .h1{font-size:calc(var(--u)*96)!important;line-height:calc(var(--u)*88)!important}}
 @media (max-width:1023px){.fin .h1{font-size:56px!important;line-height:60px!important}}
 @media (max-width:767px){.fin .h1{font-size:40px!important;line-height:48px!important}}
 
@@ -1392,7 +1394,7 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .zh2 .sp4 .ln{margin-top:auto}
 @media (max-width:1439px){.zh2 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:24px!important}.zh2 .sp4 h3{min-height:64px!important;margin:24px 0 16px!important}}
 @media (max-width:767px){.zh2 .steps{grid-template-columns:1fr!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:16px!important}.zh2 .sp4 h3{min-height:0!important;margin:16px 0!important}.zh2 .sp4 dl,.zh2 .sp4 .tags{margin-bottom:16px!important}}
-@media (min-width:1024px) and (max-width:1439px){.zh2 .sp4 .k{font-size:120px!important}}
+@media (min-width:1024px) and (max-width:1439px){.zh2 .sp4 .k{font-size:120px!important;line-height:108px!important}}/* 17.12 Василиса: 120/108, как в Figma */
 /* ===== ревью «Отзывов» (20.11, Василиса): стрелки справа ===== */
 /* планшет: стрелки в строке с заголовком, по его низу */
 @media (min-width:768px) and (max-width:1023px){#reviews .zh{flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:space-between;gap:16px}#reviews .zh .st{min-width:0;flex:1 1 auto}#reviews .nav2{flex:none}}
