@@ -192,7 +192,7 @@ button.btn{border:0;font-family:Golos;cursor:pointer}
 }
 /* отступ раздела сверху и снизу: десктоп 160 · малый десктоп 120 · планшет 96 · телефон 72 (19.11; 120 и 160 добавлены в шкалу раскладки) */
 :root{--spacing-section:120px} /* 02.12 ДС: 1440 — 120 */
-@media (max-width:1279px){:root{--spacing-section:120px}}
+@media (max-width:1439px){:root{--spacing-section:120px}}
 @media (max-width:1023px){:root{--spacing-section:96px}}
 @media (max-width:767px){:root{--spacing-section:72px}}
 
@@ -418,7 +418,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .ft a:hover{text-decoration:underline;text-underline-offset:4px}
 .ft .bt{margin-top:28px;display:flex;justify-content:space-between;align-items:center;font:400 14px/20px Golos;color:var(--color-text-on-media-tertiary)}
 .ft .bt .so{display:flex;gap:24px;color:var(--color-text-on-media);font-weight:500}
-@media (max-width:1279px){.st{font-size:40px;line-height:48px}.dip-h .st{font-size:40px;line-height:48px}.dg{grid-template-columns:minmax(0,1fr) 400px}.vg{grid-template-columns:620px 1fr}.fin .h1{font-size:72px;line-height:72px}}
+@media (max-width:1439px){.st{font-size:40px;line-height:48px}.dip-h .st{font-size:40px;line-height:48px}.dg{grid-template-columns:minmax(0,1fr) 400px}.vg{grid-template-columns:620px 1fr}.fin .h1{font-size:72px;line-height:72px}}
 
 .tr.wk h3{font-size:24px;line-height:32px}
 .who .av{overflow:hidden;padding:0}.who .av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -565,7 +565,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .slg>svg.rays4{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
 .slg .sll{position:absolute;right:72px;bottom:88px;z-index:1;font:400 96px/88px Bounded;text-transform:lowercase}
 .slg .slc{position:absolute;left:72px;top:88px;z-index:1;margin:0;font:400 32px/40px Bounded}
-@media (max-width:1279px){.slg .sll{font-size:72px;line-height:72px}}
+@media (max-width:1439px){.slg .sll{font-size:72px;line-height:72px}}
 .panel{position:relative;overflow:hidden}
 .panel>.wrap{position:relative;z-index:1}
 .pfan{position:absolute;width:560px;height:560px;z-index:0;pointer-events:none;opacity:.9}
@@ -1285,16 +1285,16 @@ html.fsh-lock{overflow:hidden}
 
 @media (max-width:370px){.zc .cg h3{font-size:14px!important}}
 /* FAQ на узком экране — без нумерации 01–0N, ответ от левого края (11.12: до 1279, как на планшете) */
-@media (max-width:1279px){
+@media (max-width:1439px){
 #fq .fi .n{display:none}
 #fq .fi button{grid-template-columns:1fr 40px;column-gap:16px}
 #fq .fi .ans>div{padding-left:0}
 }
 
 /* 19.11 шаг 6: малый десктоп 1024–1279 — заголовки разделов 56/60 (72 не влезали в строку), шапка раздела переносится (сегмент уровней выходил за окно) */
-@media (min-width:1024px) and (max-width:1279px){.st{font-size:56px!important;line-height:60px!important}}
-@media (max-width:1279px){.zh,.shr{flex-wrap:wrap}}
-@media (max-width:1279px){.ft::before{top:-112px}}
+@media (min-width:1024px) and (max-width:1439px){.st{font-size:56px!important;line-height:60px!important}}
+@media (max-width:1439px){.zh,.shr{flex-wrap:wrap}}
+@media (max-width:1439px){.ft::before{top:-112px}}
 @media (max-width:1023px){.ft::before{top:-48px}}   /* на узких кнопки финала ближе к подвалу */
 /* 20.11 планшет 768–1023: фильтры программ — «Все области» тянется на всю свободную ширину, контролы 44 px (зона нажатия HIG), заголовок → сегмент 24 */
 @media (min-width:768px) and (max-width:1023px){
@@ -1390,9 +1390,9 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .zh2 .sp4 dd:last-child{margin-bottom:0}
 .zh2 .sp4 .tags{margin:0 0 24px!important}
 .zh2 .sp4 .ln{margin-top:auto}
-@media (max-width:1279px){.zh2 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:24px!important}.zh2 .sp4 h3{min-height:64px!important;margin:24px 0 16px!important}}
+@media (max-width:1439px){.zh2 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:24px!important}.zh2 .sp4 h3{min-height:64px!important;margin:24px 0 16px!important}}
 @media (max-width:767px){.zh2 .steps{grid-template-columns:1fr!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:16px!important}.zh2 .sp4 h3{min-height:0!important;margin:16px 0!important}.zh2 .sp4 dl,.zh2 .sp4 .tags{margin-bottom:16px!important}}
-@media (min-width:1024px) and (max-width:1279px){.zh2 .sp4 .k{font-size:120px!important}}
+@media (min-width:1024px) and (max-width:1439px){.zh2 .sp4 .k{font-size:120px!important}}
 /* ===== ревью «Отзывов» (20.11, Василиса): стрелки справа ===== */
 /* планшет: стрелки в строке с заголовком, по его низу */
 @media (min-width:768px) and (max-width:1023px){#reviews .zh{flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:space-between;gap:16px}#reviews .zh .st{min-width:0;flex:1 1 auto}#reviews .nav2{flex:none}}
@@ -1439,8 +1439,8 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .cbox .btn,.cok .btn{height:56px}
 .cbox .cfl>span i{color:var(--color-text-hint)} /* 01.12 Василиса: «(необязательно)» бледнее */
 
-/* 11.12 Василиса: 1024–1279 — как на планшете (граница 1280 из шкалы 19.11, нового брейкпоинта нет) */
-@media (min-width:1024px) and (max-width:1279px){
+/* 11.12 Василиса: 1024–1279 — как на планшете; 17.12 Василиса: граница сдвинута на 1440 — 1024–1439 как 1024 */
+@media (min-width:1024px) and (max-width:1439px){
 /* первый экран: даты под кнопками; экран выше на 100 (кнопки 56 → кнопки + 48 + даты 52) */
 .hM{height:calc(var(--u)*800 + 100px)!important}
 .hM .bar{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:48px}
@@ -1470,7 +1470,7 @@ main.n2 .fqg .st,.fqg .st{position:static;margin-top:0!important}
 .top .acts .btn,main.n2 .fin .acts .btn{height:56px;padding:0 24px;font:600 18px/24px Golos,sans-serif}
 
 /* 1440: финал 96/88 */
-@media (min-width:1280px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
+@media (min-width:1440px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
 }
 
 /* «Программы» от 1024: фильтры и поиск 48 (medium), пагинация 16/24 */
@@ -1590,7 +1590,7 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 @media (max-width:767px){.hM .h1{line-height:48px}.hM .t2{margin-top:16px}.hM .bar{margin-top:32px}}
 /* ===== 10.12 сверка с Figma, п. 11–13: трекинг по стилям ДС (display/m −3 %, остальные 0); слоган сравнения на 768 — title/xl/medium 28/36 ===== */
 .st{letter-spacing:0!important}
-@media (min-width:1280px){.st{letter-spacing:-.03em!important}}
+@media (min-width:1440px){.st{letter-spacing:-.03em!important}}
 .kt .h1,main.n2 .fin .h1,.fin .h1{letter-spacing:0!important}
 @media (min-width:768px) and (max-width:1023px){#compare .zh .slz{font-size:28px!important;line-height:36px!important}}
 /* ===== 10.12 сверка с Figma, п. 14, 63: отзывы — полный текст 18/24 text/secondary (ширина 760); цитата → «Читать полностью» 24; подпись автора строками 20; аватар по верху имени ===== */
@@ -1660,13 +1660,13 @@ main.n2 .fi .ans>div{padding-right:64px}
 main.n2 .fi .ans p{margin:0!important;max-width:none}
 main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>:first-child{margin-top:0!important;margin-bottom:0!important}
 /* 1440: колонка заголовка 540, как в макете */
-@media (min-width:1280px){main.n2 .fqg{grid-template-columns:540px minmax(0,1fr)}}
+@media (min-width:1440px){main.n2 .fqg{grid-template-columns:540px minmax(0,1fr)}}
 /* 10.12 вечер: запас под хвост «у» у градиентной строки не двигает раскладку (было +2–3 px на 768 и 375) */
 .zh .slz span+span{margin-bottom:-.08em}
 /* 10.12 вечер, 768 и 375: у первой строки сравнения нет своей линии (её закрывает линия шапки), как в Figma — значения и примечание на 1 px выше */
 @media (max-width:1023px){#compare .cg dl>div:first-child>dt{border-top-width:0}}
 /* 10.12 вечер, 768–1023: строка «191 программа» высотой 28 без отступа сверху, как в Figma (было 38 → карточки на 10 px ниже) */
-@media (min-width:768px) and (max-width:1279px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}} /* 11.12: и на 1024–1279 */
+@media (min-width:768px) and (max-width:1439px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}} /* 11.12: и на 1024–1279 */
 /* 10.12 вечер, «Как поступить» до 1023: цифра на 1 px ниже (верх цифры = 16 на 768, 8 на 375, как в Figma); 768–1023: сроки → ссылки 24, как в Figma */
 @media (max-width:1023px){.zh2 .sp4 .k{margin-top:-8px!important}}
 @media (min-width:768px) and (max-width:1023px){.zh2 .sp4 dl{margin-bottom:24px!important}}
@@ -2314,7 +2314,7 @@ if(ah&&b){const set=o=>{ah.classList.toggle('open',o);b.setAttribute('aria-expan
  ah.querySelectorAll('.anv a').forEach(a=>a.addEventListener('click',()=>set(false)));
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  ah.addEventListener('click',e=>{if(e.target===ah)set(false)})}
-const mq=matchMedia('(max-width:1279px)');let keep=null; /* 11.12: карточки до 1280 */
+const mq=matchMedia('(max-width:1439px)');let keep=null; /* 11.12: карточки до 1280 */
 const ap=()=>{if(typeof S==='undefined'||typeof draw!=='function')return;
  if(mq.matches){if(S.v!=='cards'){keep=S.v;S.v='cards';draw()}}
  else if(keep){S.v=keep;keep=null;draw()}};
