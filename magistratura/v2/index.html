@@ -1726,7 +1726,7 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 .cbox .csw select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--color-text-primary)}
 .cbox .cfl.bad .csw select,.cbox .cfl.bad .csw select:hover{box-shadow:inset 0 0 0 1px var(--color-border-danger)!important}
 .cbox .csw svg{position:absolute;right:16px;top:14px;color:var(--color-text-secondary);pointer-events:none}
-/* 16.12 Василиса: на десктопе окно шире (640), «Имя» и «Телефон или почта» в одну строку — окно ниже. На телефоне поля друг под другом. */
+/* 16.12 Василиса: на десктопе окно шире (640), «Имя» и «Телефон или почта» в одну строку (17.12: «ФИО» и «Почта») — окно ниже. На телефоне поля друг под другом. */
 .cbox .crow{display:block}
 @media (min-width:768px){.cbox{width:min(640px,100%)}.cbox .crow{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}}
 /* 16.12 Василиса: свой список вместо системного (Figma ДС: SelectFieldOption 1729:783, SelectFieldMenu 1729:784, показ 1729:837 / 1729:968).
@@ -1863,7 +1863,7 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
     <div><dt>Телефон</dt><dd><a href="tel:+73433754474">+7 (343) 375 44 74</a></dd></div>
     <div><dt>Адрес</dt><dd>Екатеринбург, ул. Мира, 19, каб. ГУК-100</dd></div>
   </dl>
-  <div class="bt"><span>Уральский федеральный университет</span><span class="so"><a href="https://vk.ru/abiturient_urfu" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/id6660003190_gos" target="_blank" rel="noopener">MAX</a></span></div>
+  <div class="bt"><span>© ФГАОУ ВО «УрФУ имени первого Президента России Б.Н. Ельцина», 2026</span><span class="so"><a href="https://vk.ru/abiturient_urfu" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/id6660003190_gos" target="_blank" rel="noopener">MAX</a></span></div>
 </div></footer>
 
 <div class="cons" id="cons" hidden><div class="cbox" role="dialog" aria-modal="true" aria-labelledby="consT">
@@ -1872,8 +1872,8 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
     <h2 id="consT">Получить консультацию</h2>
     <p class="cl">Оставь контакты — приёмная комиссия ответит на вопросы о поступлении.</p>
     <div class="crow">
-    <label class="cfl"><span class="cflt">Имя</span><input type="text" name="n" autocomplete="name" required aria-describedby="cerr-n"><em class="cer" id="cerr-n" hidden></em></label>
-    <label class="cfl"><span class="cflt">Телефон или почта</span><input type="text" name="c" autocomplete="email" inputmode="email" required aria-describedby="cerr-c"><em class="cer" id="cerr-c" hidden></em></label>
+    <label class="cfl"><span class="cflt">ФИО</span><input type="text" name="n" autocomplete="name" required aria-describedby="cerr-n"><em class="cer" id="cerr-n" hidden></em></label>
+    <label class="cfl"><span class="cflt">Почта</span><input type="email" name="c" autocomplete="email" inputmode="email" required aria-describedby="cerr-c"><em class="cer" id="cerr-c" hidden></em></label>
     </div>
     <label class="cfl"><span class="cflt" id="csl-t">Институт</span><span class="csw"><select name="i" required aria-describedby="cerr-i" tabindex="-1" aria-hidden="true"><option value=""></option></select><button type="button" class="csb" id="csb-i" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="csl-t csb-i"><span></span></button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><em class="cer" id="cerr-i" hidden></em></label>
     <label class="cfl"><span class="cflt">Вопрос <i>(необязательно)</i></span><textarea name="q" rows="3"></textarea></label>
@@ -2243,7 +2243,7 @@ addEventListener('resize',pos);m.addEventListener('scroll',pos,true);
 f.addEventListener('reset',()=>setTimeout(()=>{sync();close(false)},0));
 si.addEventListener('focus',()=>bt.focus());sync()}}
 /* 02.12 ДС: ошибки полей — под полем, при уходе из поля и по «Отправить», после исправления исчезают */
-const ERR={i:v=>v?'':'Выбери институт',agree:v=>v?'':'Отметь согласие, чтобы отправить заявку',n:v=>v.trim()?'':'Напиши, как к тебе обращаться',c:v=>{v=v.trim();if(!v)return 'Оставь телефон или почту';const d=v.replace(/\D/g,'');return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^[\d\s()+\-]+$/.test(v)&&d.length>=10&&d.length<=12)?'':'Проверь номер или почту'}};
+const ERR={i:v=>v?'':'Выбери институт',agree:v=>v?'':'Отметь согласие, чтобы отправить заявку',n:v=>v.trim()?'':'Напиши фамилию, имя и отчество',c:v=>{v=v.trim();if(!v)return 'Оставь почту';return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Проверь почту'}};
 const chk=(i,show)=>{const fn=ERR[i.name];if(!fn)return true;const m2=fn(i.type==='checkbox'?i.checked:i.value),el=f.querySelector('#cerr-'+i.name),lb=i.closest('.cfl,.cagr');if(show||!el.hidden){el.textContent=m2;el.hidden=!m2;lb.classList.toggle('bad',!!m2);i.setAttribute('aria-invalid',!!m2)}return !m2};
 f.querySelectorAll('input,select').forEach(i=>{i.addEventListener('blur',()=>chk(i,!!i.dataset.t));i.addEventListener(i.tagName==='INPUT'&&i.type!=='checkbox'?'input':'change',()=>{i.dataset.t=1;chk(i,false)})});
 f.addEventListener('reset',()=>setTimeout(()=>f.querySelectorAll('.cer').forEach(el=>{el.hidden=true;const l=el.closest('.cfl,.cagr');l.classList.remove('bad');delete l.querySelector('input,select').dataset.t}),0));
