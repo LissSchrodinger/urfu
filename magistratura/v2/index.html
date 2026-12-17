@@ -192,7 +192,7 @@ button.btn{border:0;font-family:Golos;cursor:pointer}
 }
 /* отступ раздела сверху и снизу: десктоп 160 · малый десктоп 120 · планшет 96 · телефон 72 (19.11; 120 и 160 добавлены в шкалу раскладки) */
 :root{--spacing-section:120px} /* 02.12 ДС: 1440 — 120 */
-@media (max-width:1279px){:root{--spacing-section:120px}}
+@media (max-width:1439px){:root{--spacing-section:120px}}
 @media (max-width:1023px){:root{--spacing-section:96px}}
 @media (max-width:767px){:root{--spacing-section:72px}}
 
@@ -418,7 +418,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .ft a:hover{text-decoration:underline;text-underline-offset:4px}
 .ft .bt{margin-top:28px;display:flex;justify-content:space-between;align-items:center;font:400 14px/20px Golos;color:var(--color-text-on-media-tertiary)}
 .ft .bt .so{display:flex;gap:24px;color:var(--color-text-on-media);font-weight:500}
-@media (max-width:1279px){.st{font-size:40px;line-height:48px}.dip-h .st{font-size:40px;line-height:48px}.dg{grid-template-columns:minmax(0,1fr) 400px}.vg{grid-template-columns:620px 1fr}.fin .h1{font-size:72px;line-height:72px}}
+@media (max-width:1439px){.st{font-size:40px;line-height:48px}.dip-h .st{font-size:40px;line-height:48px}.dg{grid-template-columns:minmax(0,1fr) 400px}.vg{grid-template-columns:620px 1fr}.fin .h1{font-size:72px;line-height:72px}}
 
 .tr.wk h3{font-size:24px;line-height:32px}
 .who .av{overflow:hidden;padding:0}.who .av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -492,7 +492,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .ah .logo{height:32px;width:auto;display:block}
 .ah .logo path{transition:fill .35s}
 .anv{display:flex;align-self:stretch;gap:32px}
-.anv a{position:relative;display:flex;align-items:center;font:500 14px/20px Golos,var(--font);color:var(--color-text-secondary);text-decoration:none;transition:color .25s}
+.anv a{position:relative;display:flex;align-items:center;font:500 16px/24px Golos,var(--font);color:var(--color-text-secondary);text-decoration:none;transition:color .25s}
 .anv a:hover{color:var(--color-text-accent)}
 .anv a::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .anv a.on{color:var(--color-text-primary)}.anv a.on::after{transform:scaleX(1)}
@@ -565,7 +565,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .slg>svg.rays4{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
 .slg .sll{position:absolute;right:72px;bottom:88px;z-index:1;font:400 96px/88px Bounded;text-transform:lowercase}
 .slg .slc{position:absolute;left:72px;top:88px;z-index:1;margin:0;font:400 32px/40px Bounded}
-@media (max-width:1279px){.slg .sll{font-size:72px;line-height:72px}}
+@media (max-width:1439px){.slg .sll{font-size:72px;line-height:72px}}
 .panel{position:relative;overflow:hidden}
 .panel>.wrap{position:relative;z-index:1}
 .pfan{position:absolute;width:560px;height:560px;z-index:0;pointer-events:none;opacity:.9}
@@ -1285,16 +1285,16 @@ html.fsh-lock{overflow:hidden}
 
 @media (max-width:370px){.zc .cg h3{font-size:14px!important}}
 /* FAQ на узком экране — без нумерации 01–0N, ответ от левого края (11.12: до 1279, как на планшете) */
-@media (max-width:1279px){
+@media (max-width:1439px){
 #fq .fi .n{display:none}
 #fq .fi button{grid-template-columns:1fr 40px;column-gap:16px}
 #fq .fi .ans>div{padding-left:0}
 }
 
 /* 19.11 шаг 6: малый десктоп 1024–1279 — заголовки разделов 56/60 (72 не влезали в строку), шапка раздела переносится (сегмент уровней выходил за окно) */
-@media (min-width:1024px) and (max-width:1279px){.st{font-size:56px!important;line-height:60px!important}}
-@media (max-width:1279px){.zh,.shr{flex-wrap:wrap}}
-@media (max-width:1279px){.ft::before{top:-112px}}
+@media (min-width:1024px) and (max-width:1439px){.st{font-size:56px!important;line-height:60px!important}}
+@media (max-width:1439px){.zh,.shr{flex-wrap:wrap}}
+@media (max-width:1439px){.ft::before{top:-112px}}
 @media (max-width:1023px){.ft::before{top:-48px}}   /* на узких кнопки финала ближе к подвалу */
 /* 20.11 планшет 768–1023: фильтры программ — «Все области» тянется на всю свободную ширину, контролы 44 px (зона нажатия HIG), заголовок → сегмент 24 */
 @media (min-width:768px) and (max-width:1023px){
@@ -1312,6 +1312,8 @@ html.fsh-lock{overflow:hidden}
 
 /* 20.11 · Василиса: крупные заголовки баннеров одного размера — финал = кадр «новые знания» (120 при 1440) */
 .fin .h1{font-size:calc(var(--u)*120)!important;line-height:calc(var(--u)*110)!important}/* 11.12: пропорция 88/96 как на 1440 и в Figma (было 108/120) */
+/* 17.12 Василиса: на 1024–1439 финал считается от 96 (как на 1440), без скачка на 1440 */
+@media (max-width:1439px){.fin .h1{font-size:calc(var(--u)*96)!important;line-height:calc(var(--u)*88)!important}}
 @media (max-width:1023px){.fin .h1{font-size:56px!important;line-height:60px!important}}
 @media (max-width:767px){.fin .h1{font-size:40px!important;line-height:48px!important}}
 
@@ -1390,9 +1392,9 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .zh2 .sp4 dd:last-child{margin-bottom:0}
 .zh2 .sp4 .tags{margin:0 0 24px!important}
 .zh2 .sp4 .ln{margin-top:auto}
-@media (max-width:1279px){.zh2 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:24px!important}.zh2 .sp4 h3{min-height:64px!important;margin:24px 0 16px!important}}
+@media (max-width:1439px){.zh2 .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:24px!important}.zh2 .sp4 h3{min-height:64px!important;margin:24px 0 16px!important}}
 @media (max-width:767px){.zh2 .steps{grid-template-columns:1fr!important}.zh2 .sp4,.zh2 .sp4+.sp4{padding:16px!important}.zh2 .sp4 h3{min-height:0!important;margin:16px 0!important}.zh2 .sp4 dl,.zh2 .sp4 .tags{margin-bottom:16px!important}}
-@media (min-width:1024px) and (max-width:1279px){.zh2 .sp4 .k{font-size:120px!important}}
+@media (min-width:1024px) and (max-width:1439px){.zh2 .sp4 .k{font-size:120px!important;line-height:108px!important}}/* 17.12 Василиса: 120/108, как в Figma */
 /* ===== ревью «Отзывов» (20.11, Василиса): стрелки справа ===== */
 /* планшет: стрелки в строке с заголовком, по его низу */
 @media (min-width:768px) and (max-width:1023px){#reviews .zh{flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end!important;justify-content:space-between;gap:16px}#reviews .zh .st{min-width:0;flex:1 1 auto}#reviews .nav2{flex:none}}
@@ -1439,9 +1441,11 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 .cbox .btn,.cok .btn{height:56px}
 .cbox .cfl>span i{color:var(--color-text-hint)} /* 01.12 Василиса: «(необязательно)» бледнее */
 
-/* 11.12 Василиса: 1024–1279 — как на планшете (граница 1280 из шкалы 19.11, нового брейкпоинта нет) */
-@media (min-width:1024px) and (max-width:1279px){
+/* 11.12 Василиса: 1024–1279 — как на планшете; 17.12 Василиса: граница сдвинута на 1440 — 1024–1439 как 1024 */
+@media (min-width:1024px) and (max-width:1439px){
 /* первый экран: даты под кнопками; экран выше на 100 (кнопки 56 → кнопки + 48 + даты 52) */
+/* 17.12 Василиса: первый экран со срезом вписывается в высоту окна (даты не уходят за край на 1280×720, 1366×768), как правило 11.12 для ≥1441; не меньше размеров 1024 */
+.top,.top .hM{--u:max(calc(1024px/1440),min(calc(100vw/1440),calc((100vh - 100px)/896)))!important}
 .hM{height:calc(var(--u)*800 + 100px)!important}
 .hM .bar{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:48px}
 .hM .bar .dates{gap:32px}
@@ -1470,7 +1474,7 @@ main.n2 .fqg .st,.fqg .st{position:static;margin-top:0!important}
 .top .acts .btn,main.n2 .fin .acts .btn{height:56px;padding:0 24px;font:600 18px/24px Golos,sans-serif}
 
 /* 1440: финал 96/88 */
-@media (min-width:1280px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
+@media (min-width:1440px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
 }
 
 /* «Программы» от 1024: фильтры и поиск 48 (medium), пагинация 16/24 */
@@ -1590,7 +1594,7 @@ main.n2 .zr .rs q,main.n2 .zr .rs p{line-height:24px}
 @media (max-width:767px){.hM .h1{line-height:48px}.hM .t2{margin-top:16px}.hM .bar{margin-top:32px}}
 /* ===== 10.12 сверка с Figma, п. 11–13: трекинг по стилям ДС (display/m −3 %, остальные 0); слоган сравнения на 768 — title/xl/medium 28/36 ===== */
 .st{letter-spacing:0!important}
-@media (min-width:1280px){.st{letter-spacing:-.03em!important}}
+@media (min-width:1440px){.st{letter-spacing:-.03em!important}}
 .kt .h1,main.n2 .fin .h1,.fin .h1{letter-spacing:0!important}
 @media (min-width:768px) and (max-width:1023px){#compare .zh .slz{font-size:28px!important;line-height:36px!important}}
 /* ===== 10.12 сверка с Figma, п. 14, 63: отзывы — полный текст 18/24 text/secondary (ширина 760); цитата → «Читать полностью» 24; подпись автора строками 20; аватар по верху имени ===== */
@@ -1659,14 +1663,14 @@ main.n2 .fi.op{padding-bottom:24px!important}
 main.n2 .fi .ans>div{padding-right:64px}
 main.n2 .fi .ans p{margin:0!important;max-width:none}
 main.n2 .fi .ans>div>:first-child,main.n2 .fi .ans>div>:last-child,#fq .ans>div>:first-child{margin-top:0!important;margin-bottom:0!important}
-/* 1440: колонка заголовка 540, как в макете */
-@media (min-width:1280px){main.n2 .fqg{grid-template-columns:540px minmax(0,1fr)}}
+/* 11.12, Василиса: первый экран и кадры растут вместе с окном, пока не упрутся в ширину 1920 или в высоту окна: в окно вписывается первый экран вместе со срезом, 896 (кнопки и срез видны); меньше размера 1440 не становятся. Блок по центру, фон тянется. 17.12: правило вернулось — 11.12 его затёр параллельный коммит 56f9267 */ @media (min-width:1441px){:root,.hM{--u:max(1px,min(calc(100vw/1440),calc(1920px/1440),calc(100vh/896)))!important}.hM{max-width:calc(var(--u)*1440);margin-inline:auto;--pad:max(40px,calc((var(--u)*1440 - 1360px)/2))!important}.top>svg.rays{height:calc(var(--u)*908)!important}.top:before{top:calc(var(--u)*640)!important;height:calc(var(--u)*270)!important}} /* 1440: колонка заголовка 540, как в макете */
+@media (min-width:1440px){main.n2 .fqg{grid-template-columns:540px minmax(0,1fr)}}
 /* 10.12 вечер: запас под хвост «у» у градиентной строки не двигает раскладку (было +2–3 px на 768 и 375) */
 .zh .slz span+span{margin-bottom:-.08em}
 /* 10.12 вечер, 768 и 375: у первой строки сравнения нет своей линии (её закрывает линия шапки), как в Figma — значения и примечание на 1 px выше */
 @media (max-width:1023px){#compare .cg dl>div:first-child>dt{border-top-width:0}}
 /* 10.12 вечер, 768–1023: строка «191 программа» высотой 28 без отступа сверху, как в Figma (было 38 → карточки на 10 px ниже) */
-@media (min-width:768px) and (max-width:1279px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}} /* 11.12: и на 1024–1279 */
+@media (min-width:768px) and (max-width:1439px){.lcnt{padding-top:0}.lcnt .cnt{height:28px}} /* 11.12: и на 1024–1279 */
 /* 10.12 вечер, «Как поступить» до 1023: цифра на 1 px ниже (верх цифры = 16 на 768, 8 на 375, как в Figma); 768–1023: сроки → ссылки 24, как в Figma */
 @media (max-width:1023px){.zh2 .sp4 .k{margin-top:-8px!important}}
 @media (min-width:768px) and (max-width:1023px){.zh2 .sp4 dl{margin-bottom:24px!important}}
@@ -1726,7 +1730,7 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 .cbox .csw select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--color-text-primary)}
 .cbox .cfl.bad .csw select,.cbox .cfl.bad .csw select:hover{box-shadow:inset 0 0 0 1px var(--color-border-danger)!important}
 .cbox .csw svg{position:absolute;right:16px;top:14px;color:var(--color-text-secondary);pointer-events:none}
-/* 16.12 Василиса: на десктопе окно шире (640), «Имя» и «Телефон или почта» в одну строку — окно ниже. На телефоне поля друг под другом. */
+/* 16.12 Василиса: на десктопе окно шире (640), «Имя» и «Телефон или почта» в одну строку (17.12: «ФИО» и «Почта») — окно ниже. На телефоне поля друг под другом. */
 .cbox .crow{display:block}
 @media (min-width:768px){.cbox{width:min(640px,100%)}.cbox .crow{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}}
 /* 16.12 Василиса: свой список вместо системного (Figma ДС: SelectFieldOption 1729:783, SelectFieldMenu 1729:784, показ 1729:837 / 1729:968).
@@ -1863,7 +1867,7 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
     <div><dt>Телефон</dt><dd><a href="tel:+73433754474">+7 (343) 375 44 74</a></dd></div>
     <div><dt>Адрес</dt><dd>Екатеринбург, ул. Мира, 19, каб. ГУК-100</dd></div>
   </dl>
-  <div class="bt"><span>Уральский федеральный университет</span><span class="so"><a href="https://vk.ru/abiturient_urfu" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/id6660003190_gos" target="_blank" rel="noopener">MAX</a></span></div>
+  <div class="bt"><span>© ФГАОУ ВО «УрФУ имени первого Президента России Б.Н. Ельцина», 2026</span><span class="so"><a href="https://vk.ru/abiturient_urfu" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/id6660003190_gos" target="_blank" rel="noopener">MAX</a></span></div>
 </div></footer>
 
 <div class="cons" id="cons" hidden><div class="cbox" role="dialog" aria-modal="true" aria-labelledby="consT">
@@ -1872,8 +1876,8 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
     <h2 id="consT">Получить консультацию</h2>
     <p class="cl">Оставь контакты — приёмная комиссия ответит на вопросы о поступлении.</p>
     <div class="crow">
-    <label class="cfl"><span class="cflt">Имя</span><input type="text" name="n" autocomplete="name" required aria-describedby="cerr-n"><em class="cer" id="cerr-n" hidden></em></label>
-    <label class="cfl"><span class="cflt">Телефон или почта</span><input type="text" name="c" autocomplete="email" inputmode="email" required aria-describedby="cerr-c"><em class="cer" id="cerr-c" hidden></em></label>
+    <label class="cfl"><span class="cflt">ФИО</span><input type="text" name="n" autocomplete="name" required aria-describedby="cerr-n"><em class="cer" id="cerr-n" hidden></em></label>
+    <label class="cfl"><span class="cflt">Почта</span><input type="email" name="c" autocomplete="email" inputmode="email" required aria-describedby="cerr-c"><em class="cer" id="cerr-c" hidden></em></label>
     </div>
     <label class="cfl"><span class="cflt" id="csl-t">Институт</span><span class="csw"><select name="i" required aria-describedby="cerr-i" tabindex="-1" aria-hidden="true"><option value=""></option></select><button type="button" class="csb" id="csb-i" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="csl-t csb-i"><span></span></button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><em class="cer" id="cerr-i" hidden></em></label>
     <label class="cfl"><span class="cflt">Вопрос <i>(необязательно)</i></span><textarea name="q" rows="3"></textarea></label>
@@ -2243,7 +2247,7 @@ addEventListener('resize',pos);m.addEventListener('scroll',pos,true);
 f.addEventListener('reset',()=>setTimeout(()=>{sync();close(false)},0));
 si.addEventListener('focus',()=>bt.focus());sync()}}
 /* 02.12 ДС: ошибки полей — под полем, при уходе из поля и по «Отправить», после исправления исчезают */
-const ERR={i:v=>v?'':'Выбери институт',agree:v=>v?'':'Отметь согласие, чтобы отправить заявку',n:v=>v.trim()?'':'Напиши, как к тебе обращаться',c:v=>{v=v.trim();if(!v)return 'Оставь телефон или почту';const d=v.replace(/\D/g,'');return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^[\d\s()+\-]+$/.test(v)&&d.length>=10&&d.length<=12)?'':'Проверь номер или почту'}};
+const ERR={i:v=>v?'':'Выбери институт',agree:v=>v?'':'Отметь согласие, чтобы отправить заявку',n:v=>v.trim()?'':'Напиши фамилию, имя и отчество',c:v=>{v=v.trim();if(!v)return 'Оставь почту';return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Проверь почту'}};
 const chk=(i,show)=>{const fn=ERR[i.name];if(!fn)return true;const m2=fn(i.type==='checkbox'?i.checked:i.value),el=f.querySelector('#cerr-'+i.name),lb=i.closest('.cfl,.cagr');if(show||!el.hidden){el.textContent=m2;el.hidden=!m2;lb.classList.toggle('bad',!!m2);i.setAttribute('aria-invalid',!!m2)}return !m2};
 f.querySelectorAll('input,select').forEach(i=>{i.addEventListener('blur',()=>chk(i,!!i.dataset.t));i.addEventListener(i.tagName==='INPUT'&&i.type!=='checkbox'?'input':'change',()=>{i.dataset.t=1;chk(i,false)})});
 f.addEventListener('reset',()=>setTimeout(()=>f.querySelectorAll('.cer').forEach(el=>{el.hidden=true;const l=el.closest('.cfl,.cagr');l.classList.remove('bad');delete l.querySelector('input,select').dataset.t}),0));
@@ -2314,7 +2318,7 @@ if(ah&&b){const set=o=>{ah.classList.toggle('open',o);b.setAttribute('aria-expan
  ah.querySelectorAll('.anv a').forEach(a=>a.addEventListener('click',()=>set(false)));
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  ah.addEventListener('click',e=>{if(e.target===ah)set(false)})}
-const mq=matchMedia('(max-width:1279px)');let keep=null; /* 11.12: карточки до 1280 */
+const mq=matchMedia('(max-width:1439px)');let keep=null; /* 11.12: карточки до 1280 */
 const ap=()=>{if(typeof S==='undefined'||typeof draw!=='function')return;
  if(mq.matches){if(S.v!=='cards'){keep=S.v;S.v='cards';draw()}}
  else if(keep){S.v=keep;keep=null;draw()}};
