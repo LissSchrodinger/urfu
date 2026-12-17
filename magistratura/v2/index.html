@@ -1442,6 +1442,8 @@ html .zh2 .sp4 .ln a:after,.cgo:after{background:var(--color-text-accent)!import
 /* 11.12 Василиса: 1024–1279 — как на планшете; 17.12 Василиса: граница сдвинута на 1440 — 1024–1439 как 1024 */
 @media (min-width:1024px) and (max-width:1439px){
 /* первый экран: даты под кнопками; экран выше на 100 (кнопки 56 → кнопки + 48 + даты 52) */
+/* 17.12 Василиса: первый экран со срезом вписывается в высоту окна (даты не уходят за край на 1280×720, 1366×768), как правило 11.12 для ≥1441; не меньше размеров 1024 */
+.top,.top .hM{--u:max(calc(1024px/1440),min(calc(100vw/1440),calc((100vh - 100px)/896)))!important}
 .hM{height:calc(var(--u)*800 + 100px)!important}
 .hM .bar{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:48px}
 .hM .bar .dates{gap:32px}
