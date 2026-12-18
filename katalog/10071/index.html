@@ -456,7 +456,6 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .crR1 .accent .bnA{color:var(--color-track-first-on-highlight)}
 .crTl{gap:var(--spacing-24)!important}
 .crTl .t{font:var(--text-title-m);font-weight:600}
-.crTl .crSub{margin-top:var(--spacing-4);font:var(--text-body-m);color:var(--color-text-secondary)}
 .crSem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--spacing-16) 4px}
 .crSem>div{display:flex;flex-direction:column;gap:var(--spacing-8)}
 .crSem .h{font:var(--text-body-m);color:var(--color-text-tertiary);white-space:nowrap}
@@ -2119,7 +2118,7 @@ P.career=()=>{
  <div class="crP">${[0,1].map(c=>`<div class="crPk">${D.prof.map((p,i)=>[p,i]).filter(([,i])=>i%2==c).map(([p,i])=>`<div class="crPv" style="order:${i}"><div class="t">${p[0]}</div><div class="x"><p>${prDesc(p)}</p><button class="more" type="button" aria-expanded="false" hidden><span>Читать полностью</span>${tri}</button></div></div>`).join('')}</div>`).join('')}</div></section>
 <section class="sec crS"><h2 class="crT">Практика и стажировки</h2>
  <div class="bn crR1"><a class="accent" href="#projects/emp"><div class="bnV"><b>50+</b>${ARW}</div><span>компаний-партнёров: реальные проекты в течение 7 семестров</span></a>
-  <div class="w2 crTl"><div><div class="t">Практики по семестрам</div><div class="crSub">Проектный практикум — с 1-го семестра</div></div>
+  <div class="w2 crTl"><div class="t">Практики по семестрам</div>
    <div class="crSem">${[1,2,3,4,5,6,7,8].map(n=>`<div><div class="h">${n} сем.</div><i class="${PRC[n]?'on':''}"></i><div class="p">${PRC[n]||''}</div></div>`).join('')}</div></div></div></section>
 <section class="crS crTb"><div class="crTbl">${[
   ['<b>2 диплома</b>: УрФУ и партнёрской бизнес-школы — KEDGE (Франция), Пфорцхайм (Германия) или Загреб (Хорватия)',L(SRC+'pages/double/','Второй диплом')],
