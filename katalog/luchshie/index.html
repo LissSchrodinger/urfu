@@ -1600,6 +1600,8 @@ const G={1:'<path d="M14 8.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2
 const SH={1:'Общий',2:'Учебный',4:'Научный',8:'Внеучебный'};/* короткие названия — как в столбцах на programms.edu.urfu.ru */
 const MDF={1:'obshchiy',2:'uchebnyy',4:'nauchnyy',8:'vneuchebnyy'};/* 18.12: медали в стиле медалей преподавателей (ДС, раздел «медали») */
 const MD=(i,t)=>`<img class="md" src="md/${MDF[i]}.png" width="80" height="80" ${t?`alt="${t}" data-tip="${t}"`:'alt="" aria-hidden="true"'}>`;
+/* 18.12 (Василиса): без точек-разделителей; семестр в скобках */
+const SEM=t=>t.replace(', ',' (')+')';
 const S={v:'st',i:'',p:'',s:D.sems[0][0],c:'',y:'',r:0,q:'',pg:1};
 const P=D.progs, PER=30;
 const IH=D.inst.indexOf(D.instHas);
@@ -1612,9 +1614,9 @@ const lvn=l=>D.lvn[l];
 function fill(){
  $('#fi').innerHTML=opt('','Все институты',S.i==='')+D.inst.map((n,k)=>opt(k,n,S.i==String(k))).join('');
  const ps=S.i===''||S.i==String(IH)?P.map((p,k)=>[p,k]):[];
- $('#fp').innerHTML=opt('','Все программы',S.p==='')+ps.map(([p,k])=>opt(k,`${p[1]} · ${lvn(p[3]).toLowerCase()}`,S.p==String(k))).join('');
+ $('#fp').innerHTML=opt('','Все программы',S.p==='')+ps.map(([p,k])=>opt(k,`${p[1]} (${lvn(p[3]).toLowerCase()})`,S.p==String(k))).join('');
  $('#fp').disabled=S.i!==''&&S.i!=String(IH);
- if(S.v==='st'){$('#fs').innerHTML=D.sems.map(([k,t])=>opt(k,t.replace(', ',' · '),S.s===k)).join('');$('#fs').setAttribute('aria-label','Семестр');$('#fsl').textContent='Семестр';
+ if(S.v==='st'){$('#fs').innerHTML=D.sems.map(([k,t])=>opt(k,SEM(t),S.s===k)).join('');$('#fs').setAttribute('aria-label','Семестр');$('#fsl').textContent='Семестр';
   $('#fcg').hidden=false;$('#fc').innerHTML=opt('','Все курсы',S.c==='')+[1,2,3,4,5].map(c=>opt(c,c+' курс',S.c==String(c))).join('')}
  else{const ys=[...new Set(D.gr.map(g=>g[2]))].sort((a,b)=>b-a);$('#fs').innerHTML=opt('','Все годы',S.y==='')+ys.map(y=>opt(y,'Выпуск '+y,S.y==String(y))).join('');$('#fs').setAttribute('aria-label','Год выпуска');$('#fsl').textContent='Год выпуска';$('#fcg').hidden=true}
  ['#fi','#fp','#fc'].forEach(s=>$(s).classList.toggle('on',!!$(s).value));
@@ -1665,9 +1667,9 @@ function render(){
  if(!n){const [ic,t,p,b]=empty();h=`<div class="lsE">${ic}<h3>${t}</h3><p>${p}</p>${b}</div>`}
  else{
   const word=S.v==='st'?plural(n,'студент','студента','студентов'):plural(n,'выпускник','выпускника','выпускников');
-  const ctx=S.v==='st'?D.sems.find(x=>x[0]===S.s)[1]:(S.y?'выпуск '+S.y:'все годы');
+  const ctx=S.v==='st'?SEM(D.sems.find(x=>x[0]===S.s)[1]):(S.y?'выпуск '+S.y:'все годы');
   h=`<div class="lsMeta"><span><b>${n.toLocaleString('ru')} ${word}</b></span><span>${ctx}</span></div><table class="lsT"><thead><tr><th>Имя</th>${S.v==='st'?'<th>Рейтинги</th>':''}${showP?'<th>Программа</th>':''}<th>${S.v==='st'?'Курс':'Выпуск'}</th></tr></thead><tbody>`+
-  sl.map(x=>{const k=S.v==='st'?x[2]:x[1],p=P[k];return `<tr><td class="lsN"><b>${hl(x[0])}</b></td>${S.v==='st'?`<td class="lsM">${R.filter(([b])=>x[3]&b).map(([b,t])=>MD(b,t)).join('')}</td>`:''}${showP?`<td class="lsP lv-${p[3]}"><a href="https://programms.edu.urfu.ru/ru/${p[0]}/" target="_blank" rel="noopener">${p[1]}</a><span>${lvn(p[3])} · ${p[2].split(' ')[0]}</span></td>`:''}<td class="lsC">${S.v==='st'?x[1]+' курс':x[2]}</td></tr>`}).join('')+'</tbody></table>';
+  sl.map(x=>{const k=S.v==='st'?x[2]:x[1],p=P[k];return `<tr><td class="lsN"><b>${hl(x[0])}</b></td>${S.v==='st'?`<td class="lsM">${R.filter(([b])=>x[3]&b).map(([b,t])=>MD(b,t)).join('')}</td>`:''}${showP?`<td class="lsP lv-${p[3]}"><a href="https://programms.edu.urfu.ru/ru/${p[0]}/" target="_blank" rel="noopener">${p[1]}</a><span>${lvn(p[3])}, ${p[2].split(' ')[0]}</span></td>`:''}<td class="lsC">${S.v==='st'?x[1]+' курс':x[2]}</td></tr>`}).join('')+'</tbody></table>';
   if(pages>1){const pg=[];for(let i=1;i<=pages;i++){if(i==1||i==pages||Math.abs(i-S.pg)<=1)pg.push(i);else if(pg[pg.length-1]!=='…')pg.push('…')}
    /* 18.12 (Василиса): пагинация — компонент со страницы программы (Проекты): стрелки, номера, «1–30 из 81» */
    const ar=(p,l,dis)=>`<button type="button" class="pjPg" data-pg="${p}" aria-label="${l}"${dis?' disabled':''}><svg class="i" viewBox="0 0 20 20">${l==='Назад'?'<path d="M12 5l-5 5 5 5"/>':'<path d="M8 5l5 5-5 5"/>'}</svg></button>`;
@@ -1705,7 +1707,7 @@ const WOW={last:'',cur:null};/* короткие названия — как в 
 const ME=(()=>{const s=D.sems[0][0];return D.st[s].filter(x=>x[2]===P.findIndex(p=>p[0]==='10071')).sort((a,b)=>[1,2,4,8].filter(k=>b[3]&k).length-[1,2,4,8].filter(k=>a[3]&k).length)[0]})();
 function me(){const on=document.documentElement.dataset.auth==='1',el=$('#me');if(!on||!ME){el.innerHTML='';el.hidden=true;return}
  const x=ME,p=P[x[2]],sem=D.sems[0][1],rs=R.filter(([b])=>x[3]&b),nm=x[0].split(' ')[1]||x[0];
- el.hidden=false;el.innerHTML=`<div class="lsW" role="status"><div class="lsWt"><span class="lsWk">Поздравляем, ${nm}!</span><h3>Вы в списках 10&nbsp;% лучших студентов</h3><p>${sem[0].toUpperCase()+sem.slice(1)} · ${p[1]}, ${x[1]} курс</p></div><div class="lsWm">${rs.map(([b,t],i)=>`<figure style="--i:${i}">${MD(b,t)}<figcaption>${SH[b]}</figcaption></figure>`).join('')}</div></div>`;
+ el.hidden=false;el.innerHTML=`<div class="lsW" role="status"><div class="lsWt"><span class="lsWk">Поздравляем, ${nm}!</span><h3>Вы в списках 10&nbsp;% лучших студентов</h3><p>${SEM(sem)}, ${p[1]}, ${x[1]} курс</p></div><div class="lsWm">${rs.map(([b,t],i)=>`<figure style="--i:${i}">${MD(b,t)}<figcaption>${SH[b]}</figcaption></figure>`).join('')}</div></div>`;
  if(!WOW.last){WOW.last=1;requestAnimationFrame(confetti)}}
 if(new URLSearchParams(location.search).get('me')==='1')document.documentElement.dataset.auth='1';
 const __auth=()=>{const r=document.documentElement;r.dataset.auth=r.dataset.auth==='1'?'0':'1';me();if(r.dataset.auth==='1')WOW.last=0,me()};
