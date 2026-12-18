@@ -1818,7 +1818,10 @@ function fill(){
 }
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
 function chips(){const c=$('#ch');if(!c)return;const it=[];
- S.I.forEach(v=>it.push(['I',v,D.inst[+v]]));S.P.forEach(v=>it.push(['P',v,P[+v][1]]));[...S.C].sort().forEach(v=>it.push(['C',v,v+' курс']));
+ S.I.forEach(v=>it.push(['I',v,D.inst[+v]]));S.P.forEach(v=>it.push(['P',v,P[+v][1]]));
+ /* 19.12 (Василиса): у семестра тоже есть тег, когда выбран не последний; × возвращает последний */
+ if(S.v==='st'&&S.s!==D.sems[0][0])it.push(['s',S.s,SEM(D.sems.find(x=>x[0]===S.s)[1])]);
+ [...S.C].sort().forEach(v=>it.push(['C',v,v+' курс']));
  const X='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4 4 12"/></svg>';
  c.innerHTML=it.map(([k,v,tx])=>`<span class="fchip"><span>${tx}</span><button type="button" data-chip="${k}" data-cv="${v}" aria-label="Убрать: ${tx}">${X}</button></span>`).join('')+(it.length?'<button type="button" class="reset" data-act="freset">Сбросить всё</button>':'');
  c.hidden=!it.length}
@@ -1899,9 +1902,9 @@ document.addEventListener('click',e=>{
  else if(t.dataset.r){S.r=+t.dataset.r;S.pg=1;render()}
  else if(t.dataset.pg){S.pg=+t.dataset.pg;render();$('#bar').scrollIntoView({behavior:'smooth'})}
  else if(t.id==='qx'){S.q='';$('#q').value='';render();$('#q').focus()}
- else if(t.id==='rs'||t.dataset.act==='reset'){Object.assign(S,{y:'',r:0,q:'',pg:1});S.I.clear();S.P.clear();S.C.clear();$('#q').value='';render()}
- else if(t.dataset.chip){S[t.dataset.chip].delete(t.dataset.cv);S.pg=1;render()}
- else if(t.dataset.act==='freset'){S.I.clear();S.P.clear();S.C.clear();S.pg=1;render()}
+ else if(t.id==='rs'||t.dataset.act==='reset'){Object.assign(S,{s:D.sems[0][0],y:'',r:0,q:'',pg:1});S.I.clear();S.P.clear();S.C.clear();$('#q').value='';render()}
+ else if(t.dataset.chip){if(t.dataset.chip==='s')S.s=D.sems[0][0];else S[t.dataset.chip].delete(t.dataset.cv);S.pg=1;render()}
+ else if(t.dataset.act==='freset'){S.s=D.sems[0][0];S.I.clear();S.P.clear();S.C.clear();S.pg=1;render()}
  else if(t.dataset.act==='sem'){S.s=t.dataset.s;render()}
  else if(t.dataset.act==='allr'){S.r=0;render()}
  else if(t.dataset.act==='tost'){S.v='st';document.querySelectorAll('.seg [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='st'));render()}
@@ -1951,7 +1954,7 @@ let shA=[];const setO=o=>{const was=f.classList.contains('open');shA.forEach(a=>
 b.addEventListener('click',()=>setO(b.getAttribute('aria-expanded')!=='true'));fab.addEventListener('click',()=>setO(true));
 shb.addEventListener('click',()=>setO(false));document.getElementById('shx').addEventListener('click',()=>setO(false));document.getElementById('shg').addEventListener('click',()=>setO(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('open')&&!f.querySelector('.dd[aria-expanded=true]'))setO(false)},true);/* capture: Escape сначала закрывает список, потом шторку */
-const cnt=()=>{const k=[...f.querySelectorAll('select')].filter(s=>(s.multiple?s.selectedOptions.length>0:s.selectedIndex>0)&&!s.closest('[hidden]')&&s.id!=='fs').length;n.textContent=k;n.hidden=!k;const fn=document.querySelector('.lsFabN');if(fn){fn.textContent=k;fn.hidden=!k}const sr=document.querySelector('.lsShR');if(sr)sr.disabled=!k};
+const cnt=()=>{const k=[...f.querySelectorAll('select')].filter(s=>(s.multiple?s.selectedOptions.length>0:s.selectedIndex>0)&&!s.closest('[hidden]')).length;n.textContent=k;n.hidden=!k;const fn=document.querySelector('.lsFabN');if(fn){fn.textContent=k;fn.hidden=!k}const sr=document.querySelector('.lsShR');if(sr)sr.disabled=!k};
 new MutationObserver(cnt).observe(document.getElementById('res'),{childList:true});cnt()})();
 
 /* 18.12 (Василиса): наши дропдауны вместо системных */
