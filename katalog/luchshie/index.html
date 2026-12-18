@@ -1541,7 +1541,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  <h1 class="lsH1">Гордимся<span>студентами</span></h1>
  <div class="lsHR"><p class="lsLead" id="lead"></p></div>
 </section>
-<details class="lsProto"><summary>Прототип</summary><p>В списках только программы Института экономики и управления. Поздравление показывается вошедшему студенту — это гипотеза.</p><button class="lsAuth" id="auth" aria-pressed="false">Показать как для вошедшего студента</button></details>
+<!-- 18.12 (Василиса): плашка «Прототип» убрана; поздравление вошедшему — по ссылке ?me=1 -->
 <div class="pad" id="me" hidden></div>
 <div class="pad lsMain">
 <div id="kpi"></div>
@@ -1657,7 +1657,7 @@ function render(){
  }
  $('#res').innerHTML=h;
  $('#qx').hidden=!S.q;
- const q=new URLSearchParams();if(S.p)q.set('p',P[+S.p][0]);if(S.v==='gr')q.set('v','gr');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
+ const q=new URLSearchParams();if(S.p)q.set('p',P[+S.p][0]);if(S.v==='gr')q.set('v','gr');if(document.documentElement.dataset.auth==='1')q.set('me','1');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
@@ -1684,11 +1684,12 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WOW={last:'',cur:null};/* короткие названия — как в столбцах на programms.edu.urfu.ru */
 /* гипотеза 18.12 (Василиса): вошедший студент видит поздравление под заголовком, если он есть в списках последнего семестра. В прототипе вход имитируется переключателем */
 const ME=(()=>{const s=D.sems[0][0];return D.st[s].filter(x=>x[2]===P.findIndex(p=>p[0]==='10071')).sort((a,b)=>[1,2,4,8].filter(k=>b[3]&k).length-[1,2,4,8].filter(k=>a[3]&k).length)[0]})();
-function me(){const on=document.documentElement.dataset.auth==='1',el=$('#me');$('#auth').setAttribute('aria-pressed',on);if(!on||!ME){el.innerHTML='';el.hidden=true;return}
+function me(){const on=document.documentElement.dataset.auth==='1',el=$('#me');if(!on||!ME){el.innerHTML='';el.hidden=true;return}
  const x=ME,p=P[x[2]],sem=D.sems[0][1],rs=R.filter(([b])=>x[3]&b),nm=x[0].split(' ')[1]||x[0];
  el.hidden=false;el.innerHTML=`<div class="lsW" role="status"><div class="lsWt"><span class="lsWk">Поздравляем, ${nm}!</span><h3>Вы в списках 10&nbsp;% лучших студентов</h3><p>${sem[0].toUpperCase()+sem.slice(1)} · ${p[1]}, ${x[1]} курс</p></div><div class="lsWm">${rs.map(([b,t],i)=>`<figure style="--i:${i}">${MD(b,t)}<figcaption>${SH[b]}</figcaption></figure>`).join('')}</div></div>`;
  if(!WOW.last){WOW.last=1;requestAnimationFrame(confetti)}}
-$('#auth').onclick=()=>{const r=document.documentElement;r.dataset.auth=r.dataset.auth==='1'?'0':'1';me();if(r.dataset.auth==='1')WOW.last=0,me()};
+if(new URLSearchParams(location.search).get('me')==='1')document.documentElement.dataset.auth='1';
+const __auth=()=>{const r=document.documentElement;r.dataset.auth=r.dataset.auth==='1'?'0':'1';me();if(r.dataset.auth==='1')WOW.last=0,me()};
 function confetti(){if(RM)return;const c=document.createElement('canvas'),d=devicePixelRatio||1;c.className='lsCf';c.width=innerWidth*d;c.height=innerHeight*d;document.body.appendChild(c);const g=c.getContext('2d');g.scale(d,d);
  const col=['#F08A3A','#3BAA8A','#4A8FD8','#E85A82','#F9C74F'],w=document.querySelector('.lsW'),r=w?w.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
  const ps=Array.from({length:140},()=>({x:r.left+r.width*.2+Math.random()*r.width*.6,y:r.top+r.height*.3,vx:(Math.random()-.5)*9,vy:-Math.random()*11-4,s:4+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.3,c:col[Math.random()*col.length|0],f:Math.random()<.5}));
