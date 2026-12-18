@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лучшие студенты и выпускники УрФУ</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap"><style>
+<!doctype html><html lang="ru"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лучшие студенты УрФУ</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,500&display=swap"><style>
 /* УрФУ · tokens.css — ядро ДС + тема каталога. Версия 1.2 (18.11.2026: gray/90 #1A1A1F → #1D1D22, + surface/control, border/secondary — обводка контролов).
    Решения: 02-resheniya.md, «Общее», 18.11 (шкалы, 11 серых).
    Уровни: Primitive (сырые значения) → Semantic (роли, Light/Dark).
@@ -1496,10 +1496,10 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
   <div class="r"><button class="lang">RU <svg class="i s" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
   <button class="ib" id="theme" aria-label="Тема"><svg class="i" viewBox="0 0 20 20"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg></button></div>
 </header>
-<nav class="crumbs pad" aria-label="Навигация"><a href="../">Каталог</a><span>/</span><span>Лучшие студенты и выпускники</span></nav>
+<nav class="crumbs pad" aria-label="Навигация"><a href="../">Каталог</a><span>/</span><span>Лучшие студенты</span></nav>
 <main>
 <section class="lsHero pad">
- <h1 class="lsH1">Гордимся<span>студентами и выпускниками</span></h1>
+ <h1 class="lsH1">Гордимся<span>студентами</span></h1>
  <div class="lsHR"><p class="lsLead" id="lead"></p></div>
 </section>
 <details class="lsProto"><summary>Прототип</summary><p>В списках только программы Института экономики и управления. Поздравление показывается вошедшему студенту — это гипотеза.</p><button class="lsAuth" id="auth" aria-pressed="false">Показать как для вошедшего студента</button></details>
@@ -1511,7 +1511,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  <input id="q" type="search" placeholder="Фамилия или имя" autocomplete="off" aria-label="Поиск по фамилии или имени"><button class="x" id="qx" hidden aria-label="Очистить"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
 </div>
 <div class="lsF">
-  <div class="seg" role="group" aria-label="Кого показать"><button data-v="st" aria-pressed="true">Студенты</button><button data-v="gr" aria-pressed="false">Выпускники</button></div>
+  
   <div class="sel"><select id="fi" aria-label="Институт"></select></div>
   <div class="sel"><select id="fp" aria-label="Программа"></select></div>
   <div class="sel"><select id="fs" aria-label="Семестр"></select></div>
@@ -1549,7 +1549,7 @@ const IH=D.inst.indexOf(D.instHas);
 /* deep link ?p=10071 из «Обзора» программы */
 const u=new URLSearchParams(location.search);
 if(u.get('p')){const k=P.findIndex(x=>x[0]==u.get('p'));if(k>=0){S.p=String(k);S.i=String(IH)}}
-if(u.get('v')==='gr')S.v='gr';
+/* 18.12 (Василиса): выпускники перенесены в «Отзывы» программы */
 const opt=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
 const lvn=l=>D.lvn[l];
 function fill(){
