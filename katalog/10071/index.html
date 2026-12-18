@@ -2554,39 +2554,6 @@ addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=s.g
 document.addEventListener('pointerleave',off,{passive:true});
 })();
 </script>
-<style>/* год набора — выпадающий список в теге окна (ревью 14.12) */
-.p5yw{position:relative;display:inline-flex}
-.p5yr{border:0;color:inherit;cursor:pointer;gap:var(--spacing-4);padding-right:var(--spacing-8);transition:background .2s}
-.p5yr:hover,.p5yr[aria-expanded=true]{background:var(--color-surface-hover-on-media)}
-.p5yr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
-.p5yr[aria-expanded=true] svg{transform:rotate(180deg)}
-.p5ym{position:absolute;z-index:5;top:calc(100% + var(--spacing-8));left:0;min-width:136px;padding:var(--spacing-4);border-radius:var(--radius-12);background:var(--color-surface-primary);box-shadow:var(--effect-shadow-l);display:flex;flex-direction:column;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
-.p5ym.on{opacity:1;transform:none;pointer-events:auto}
-.p5ym button{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-12);height:36px;padding:0 var(--spacing-12);border:0;border-radius:var(--radius-8);background:none;font:var(--text-body-s);font-weight:500;color:var(--color-text-primary);cursor:pointer;text-align:left}
-.p5ym button:hover{background:var(--color-surface-hover)}
-.p5ym button svg{width:16px;height:16px;fill:none;stroke:var(--lv);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
-.p5ym button[aria-selected=true]{font-weight:600}.p5ym button[aria-selected=true] svg{visibility:visible}
-</style>
-<script>/* Год набора в теге окна — выпадающий список (ревью 14.12, заказчик): тот же выбор, что сегмент годов в «Документах», и в обе стороны.
-   Пока меняет только «Документы»: данных паспорта по прошлым годам на сайте показов нет. */
-(()=>{const pl=document.querySelector('.p5w .p5pl');if(!pl||typeof D==='undefined'||!D.doc_years||D.doc_years.length<2)return;
-const tag=[...pl.querySelectorAll('.p5p')].find(x=>/^\d{4}$/.test(x.textContent.trim()));if(!tag)return;
-let cur=tag.textContent.trim();if(!D.doc_years.includes(cur))cur=D.doc_years[0];
-const CH='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>',OK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-const wr=document.createElement('span');wr.className='p5yw';
-wr.innerHTML=`<button type="button" class="p5p p5yr" aria-haspopup="listbox" aria-expanded="false" aria-label="Год набора"><span>${cur}</span>${CH}</button><div class="p5ym" role="listbox"></div>`;
-tag.replaceWith(wr);const b=wr.firstChild,m=wr.lastChild;
-const draw=()=>{b.firstChild.textContent=cur;m.innerHTML=D.doc_years.map(y=>`<button type="button" role="option" aria-selected="${y===cur}" data-y="${y}">${y}${OK}</button>`).join('')};
-const tog=on=>{b.setAttribute('aria-expanded',on);m.classList.toggle('on',on)};
-draw();
-b.addEventListener('click',e=>{e.stopPropagation();tog(!m.classList.contains('on'))});
-m.addEventListener('click',e=>{const o=e.target.closest('[data-y]');if(!o)return;e.stopPropagation();cur=o.dataset.y;draw();tog(false);
- const sb=document.querySelector(`#dy button[data-y="${cur}"]`);if(sb)sb.click()});
-document.addEventListener('click',e=>{if(!wr.contains(e.target))tog(false);const sb=e.target.closest('#dy button[data-y]');if(sb&&sb.dataset.y!==cur){cur=sb.dataset.y;draw()}});
-addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
-P.docs=()=>`<section class="sec dkSec"><div id="dyw">${docsBody(cur)}</div></section>`;
-})();
-</script>
 <script>/* Отзывы: фото не загрузилось — инициалы, как у преподавателей (16.12) */(()=>{const fx=t=>{if(t.tagName==='IMG'&&t.dataset.ini!=null){const s=document.createElement('span');s.className=t.className+' phI';s.setAttribute('aria-hidden','true');s.textContent=t.dataset.ini;t.replaceWith(s)}};document.addEventListener('error',e=>fx(e.target),true);const sc=()=>document.querySelectorAll('img[data-ini]').forEach(i=>{if(i.complete&&!i.naturalWidth)fx(i)});sc();addEventListener('load',sc);addEventListener('hashchange',()=>setTimeout(sc,300))})();</script>
 <script>/* «Гордимся студентами»: у конца списка гасим затухание (14.12) */document.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('gsScr')){t.classList.toggle('end',t.scrollTop+t.clientHeight>=t.scrollHeight-2);t.classList.toggle('st',t.scrollTop>1)}},true);</script>
 </body></html>
