@@ -1929,7 +1929,7 @@ const tt=$('#tt');document.addEventListener('mouseover',e=>{const m=e.target.clo
 render();me();
 (()=>{const b=document.getElementById('fb'),f=document.getElementById('ff'),n=document.getElementById('fbn');if(!b)return;
 /* 18.12 (Василиса): на телефоне фильтры — круглая кнопка, закреплённая снизу, как в сравнении программ; открывает шторку */
-const fab=document.createElement('button');fab.type='button';fab.className='lsFab';fab.setAttribute('aria-label','Фильтры');fab.setAttribute('aria-haspopup','dialog');fab.innerHTML=b.querySelector('svg').outerHTML+'<b class="lsFabN" hidden></b>';document.body.appendChild(fab);
+const fab=document.createElement('button');fab.type='button';fab.className='lsFab';fab.setAttribute('aria-label','Фильтры');fab.setAttribute('aria-haspopup','dialog');fab.innerHTML='<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>'+/* 18.12: иконка как у .fab в сравнении */'<b class="lsFabN" hidden></b>';document.body.appendChild(fab);
 const shb=document.getElementById('shb');
 const setO=o=>{f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);shb.hidden=!o;document.documentElement.classList.toggle('lsShOn',o)};
 b.addEventListener('click',()=>setO(!f.classList.contains('open')));fab.addEventListener('click',()=>setO(true));
