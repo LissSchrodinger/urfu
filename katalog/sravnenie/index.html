@@ -445,8 +445,7 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
 /* Настройки сравнения на телефоне и планшете: плавающая кнопка появляется вместе с липкой полосой, открывает шторку (вариант Б, Василиса 13.12) */
 .fab{position:fixed;right:var(--spacing-16);bottom:calc(var(--spacing-24) + env(safe-area-inset-bottom));z-index:35;width:56px;height:56px;border-radius:50%;display:none;place-items:center;background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:var(--effect-shadow-l);transform:scale(.6);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility .2s}
 .fab.on{transform:none;opacity:1;visibility:visible}
-/* 18.12 (Василиса): число изменённых настроек вместо точки, как .lsFabN в «Лучших студентах» */
-.fabN{position:absolute;top:calc(-1*var(--spacing-4));right:calc(-1*var(--spacing-4));min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--color-surface-primary);color:var(--color-text-primary);font-size:12px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--color-surface-inverse)}.fabN[hidden]{display:none}
+.fdot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--color-track-accent);box-shadow:0 0 0 2px var(--color-surface-inverse)}
 .shS{position:fixed;inset:0;z-index:60}
 .shB{position:absolute;inset:0;background:var(--color-overlay-primary);-webkit-backdrop-filter:blur(var(--blur-6));backdrop-filter:blur(var(--blur-6))}
 .shP{position:absolute;left:0;right:0;bottom:0;max-height:85vh;overflow:auto;background:var(--color-surface-elevated);border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-20) calc(var(--spacing-24) + env(safe-area-inset-bottom))}
@@ -536,7 +535,7 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
     </div>
   </div>
   <div id="tbl"></div>
-  <button type="button" class="fab" id="fab" data-sh aria-label="Настроить сравнение" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg><b class="fabN" hidden></b></button>
+  <button type="button" class="fab" id="fab" data-sh aria-label="Настроить сравнение" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg><i class="fdot" hidden></i></button>
   <div class="shS" id="shS" hidden><div class="shB" data-shx></div><div class="shP" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab" aria-hidden="true"></div><div class="shH"><h2 id="shT">Настроить сравнение</h2><button type="button" class="shX" data-shx aria-label="Закрыть"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div><label class="sw"><input type="checkbox" id="diff2"><span></span>Только различия</label><div class="shL" id="shL"></div></div></div>
 </div>
 <footer class="uf uf-k"><div class="ufIn">
@@ -660,7 +659,7 @@ function after(open){
   sx=Math.min(sx,Math.max(max,0));cs.forEach(c=>c.scrollLeft=sx);edges();stuck();
   {const hb=$('hadd'),ps=document.querySelectorAll('#tbl .head .pc').length,can=P.some(p=>(p.path||'first')===path&&!sel.includes(p.id));hb.parentElement.hidden=false;const full=ps>=5;hb.toggleAttribute('data-add',!full);full?hb.setAttribute('aria-disabled','true'):hb.removeAttribute('aria-disabled');$('tipf2').hidden=!full;hb.setAttribute('aria-expanded',adding)}
   if(mobile())document.documentElement.style.overflow=adding?'hidden':($('shS').hidden?'':'hidden');
-  {const b=$('fab').querySelector('.fabN'),k=(st.diff?1:0)+st.off.length;b.textContent=k;b.hidden=!k}$('fab').classList.toggle('on',!!document.querySelector('#tbl .pc'));if(!$('shS').hidden)sheet();
+  $('fab').querySelector('.fdot').hidden=!(st.diff||st.off.length);$('fab').classList.toggle('on',!!document.querySelector('#tbl .pc'));if(!$('shS').hidden)sheet();
 }
 // поиск «+» висит под кнопкой «+», правые края совпадают
 function placeAdd(){
