@@ -1729,7 +1729,9 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  html.lsShOn{overflow:hidden}
  .lsMain .lsF.open .pop{box-sizing:border-box;scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))}
  .lsT tr:hover td{background:none}
- .lsT td.lsM{align-self:start;padding-top:2px}
+ /* 19.12 (Василиса): ширину делят только имя и медали, программа, направление и курс — на всю строку */
+ .lsT tr{column-gap:var(--spacing-12)}.lsT td.lsM{align-self:start;padding-top:2px;grid-row:1}
+ .lsT td.lsN{grid-column:1;grid-row:1}.lsT td.lsP,.lsT td.lsC{grid-column:1/-1}
 }
 </style></head><body>
 <header class="top pad">
