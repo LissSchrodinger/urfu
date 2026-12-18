@@ -521,7 +521,7 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 @media (max-width:1199px){.ptK{grid-template-columns:repeat(2,minmax(0,1fr))}.ptR{grid-template-columns:minmax(0,1fr)}.ptOr{height:auto;padding:var(--spacing-24) var(--spacing-24) var(--spacing-24) var(--spacing-20)}.ptOr .crL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-12)}}
 @media (max-width:1023px){.ptS{--w:72px;--pd:32px}.ptC h3{font:var(--text-heading-s);font-weight:600}.ptGs.sec.ptGs{margin-top:var(--spacing-96)}}
 @media (max-width:767px){.ptK,.ptOr .crL{grid-template-columns:minmax(0,1fr)}.ptCd{padding:var(--spacing-16)}.ptOr{padding:var(--spacing-20) var(--spacing-20) var(--spacing-20) var(--spacing-16)}
- .ptS{--pd:20px;flex-direction:column;height:auto;gap:var(--spacing-8)}.ptP{flex:none;display:grid;grid-template-rows:64px 0fr;transition:grid-template-rows .4s}.ptP.on{grid-template-rows:0 1fr}
+ .ptOl{max-height:320px}.ptS{--pd:20px;flex-direction:column;height:auto;gap:var(--spacing-8)}.ptP{flex:none;display:grid;grid-template-rows:64px 0fr;transition:grid-template-rows .4s}.ptP.on{grid-template-rows:0 1fr}
  .ptB{position:relative;flex-direction:row;padding:0 var(--spacing-20);min-height:0;overflow:hidden}.ptB .v{writing-mode:horizontal-tb;transform:none;font:var(--text-body-l);font-weight:600}.ptB .n{font:var(--text-body-l);font-weight:600}
  .ptC{position:relative;left:auto;bottom:auto;width:auto;min-height:0;overflow:hidden;padding:0 var(--pd)}.ptP.on .ptC{padding:var(--spacing-64) var(--pd) var(--pd)}
  .ptBg{font-size:240px;line-height:240px;letter-spacing:-12px}.ptC .d{font:var(--text-body-m)}
@@ -2116,6 +2116,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#crMore');if(!b)
 const PTN={key:[[0,'Альфа-Банк'],[8,'ДРТ'],[34,'СКБ Контур'],[11,'Технологии Доверия — Аудит'],[14,'АЦ «Эксперт»'],[9,'Б1 — Аудит'],[1,'Сбербанк']],
  txt:'Проектирование образовательной программы, реализация проектной деятельности, организация и предоставление мест для прохождения учебной и/или производственной практики, трудоустройство выпускников',
  orgs:['Технологии Доверия — Аудит','Сбербанк','АО «КЭПТ»','Б1 — Аудит','ООО «АГ «Капитал»','АЦ «Эксперт»','УФНС России по Свердловской области'],
+/* ПРИМЕР: названия из макета Ксении, у программы 10071 их на сайте УрФУ нет среди организаций-партнёров. Показывают скролл длинного списка (Василиса, 18.12). Для настоящих данных — очистить массив. */
+orgsDemo:['Альфа-Банк','Контур','enix','УЦСБ','Банк ВТБ (ПАО)','ООО «Газпром трансгаз Екатеринбург»','АТОМ'],
  fmt:[['Проектирование','образовательной программы','Программу создаём и обновляем вместе с компаниями-партнёрами. Специалисты из компаний не только помогают формировать учебный план — они сами ведут часть курсов и участвуют в образовательном процессе. Вы учитесь на актуальных задачах, которые реально встретятся в работе.'],
   ['Реализация','проектной деятельности','Вы работаете над реальными проектами компаний-партнёров, а не только над учебными заданиями. Заказчик — действующая компания со своими задачами и сроками. К выпуску у вас — портфолио настоящих работ.'],
   ['Места для практики','учебной и производственной','На практике вы применяете знания из программы к рабочим задачам. Вы знакомитесь с тем, как устроена работа в компании, пробуете себя в профессиональной роли и лучше понимаете, чем хотите заниматься дальше.'],
@@ -2124,7 +2126,7 @@ P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
  return `<section class="sec"><h2 class="rvh crH">Ключевые <span>партнёры</span></h2>
 <div class="ptK">${PTN.key.map(([k,n],i)=>`<article class="ptCd"><div class="ptLg" role="img" aria-label="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"></div><div class="ptTx" id="ptT${i}"><p>${PTN.txt}</p></div><button type="button" class="more ptMr" aria-expanded="false" aria-controls="ptT${i}"><span>Читать полностью</span>${tri}</button></article>`).join('')}</div></section>
 <section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="ptR">
-<div class="ptOr"><div class="ptOl"><ul class="crL" aria-label="Организации-партнёры">${PTN.orgs.map(n=>`<li>${n}</li>`).join('')}</ul></div></div>
+<div class="ptOr"><div class="ptOl"><ul class="crL" aria-label="Организации-партнёры">${PTN.orgs.map(n=>`<li>${n}</li>`).join('')}${PTN.orgsDemo.map(n=>`<li data-demo>${n}</li>`).join('')}</ul></div></div>
 <div class="ptS" id="ptS" style="--n:${PTN.fmt.length}">${PTN.fmt.map(([t,d,x],k)=>`<div class="ptP s${k+1}${k?'':' on'}"><button type="button" class="ptB" aria-expanded="${!k}" aria-controls="ptC${k}"><span class="v">${t}</span><span class="n" aria-hidden="true">${pd(k+1)}</span></button><div class="ptBg" aria-hidden="true">${pd(k+1)}</div><div class="ptC" id="ptC${k}"><h3>${t}</h3><div class="d">${d}</div><p>${x}</p></div></div>`).join('')}</div></div></section>
 <section class="sec ptGs"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
 <div class="crW ptG cut" id="ptG">${LGW.map((n,k)=>`<div class="c"><div class="lgm" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
