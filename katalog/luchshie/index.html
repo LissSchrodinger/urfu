@@ -215,7 +215,7 @@
 :root,[data-track=first]{--color-track-accent:var(--color-track-first-link); --color-track-button:var(--color-track-first-button); --color-track-on-button:var(--color-track-first-on-button); --color-track-tint:var(--color-track-first-tint); --color-track-tint-hover:var(--color-track-first-tint-hover); --color-track-glass:var(--color-surface-glass-on-media); --color-track-button-hover:var(--color-track-first-button-hover);}
 [data-track=diploma]{--color-track-accent:var(--color-track-diploma-link); --color-track-button:var(--color-track-diploma-button); --color-track-on-button:var(--color-track-diploma-on-button); --color-track-tint:var(--color-track-diploma-tint); --color-track-tint-hover:var(--color-track-diploma-tint-hover); --color-track-glass:var(--color-surface-glass-on-media); --color-track-button-hover:var(--color-track-diploma-button-hover);}
 [data-track=science]{--color-track-accent:var(--color-track-science-link); --color-track-button:var(--color-track-science-button); --color-track-on-button:var(--color-track-science-on-button); --color-track-tint:var(--color-track-science-tint); --color-track-tint-hover:var(--color-track-science-tint-hover); --color-track-glass:var(--color-surface-glass-on-media); --color-track-button-hover:var(--color-track-science-button-hover);}
-:root{--spacing-56:56px;--spacing-120:120px;--spacing-160:160px;--blur-3:3px;--blur-10:10px;--blur-12:12px;--blur-24:24px;--border-width-1:1px;--border-width-2:2px;--motion-duration-fast:200ms;--motion-duration-base:300ms;--motion-duration-slow:500ms;--motion-duration-slower:700ms;--motion-easing-out:cubic-bezier(.2,.8,.2,1);--motion-easing-standard:cubic-bezier(.4,0,.2,1)}
+:root{--spacing-56:56px;--spacing-120:120px;--spacing-160:160px;--blur-3:3px;--blur-6:6px;--blur-10:10px;--blur-12:12px;--blur-24:24px;--border-width-1:1px;--border-width-2:2px;--motion-duration-fast:200ms;--motion-duration-base:300ms;--motion-duration-slow:500ms;--motion-duration-slower:700ms;--motion-easing-out:cubic-bezier(.2,.8,.2,1);--motion-easing-standard:cubic-bezier(.4,0,.2,1)}
 :root{--effect-shadow-s:0 1px 4px #14141614;--effect-shadow-m:0 12px 32px #1414161f;--effect-shadow-l:0 28px 70px -12px #1414164d,0 6px 18px -6px #1414161f;--effect-shadow-field:0 18px 40px -24px #1414164d;--effect-shadow-sticky:0 12px 32px -12px #1414161f;--effect-shadow-sticky-up:0 -16px 32px -16px #1414164d;--effect-shadow-hover:0 6px 24px #14141614;}
 :root{--text-caption-s:12px/16px var(--font-family-base);--tracking-caption-s:0em;--text-body-s:14px/20px var(--font-family-base);--tracking-body-s:0em;--text-body-m:16px/24px var(--font-family-base);--tracking-body-m:0em;--text-title-s:18px/24px var(--font-family-base);--tracking-title-s:0em;--text-title-m:20px/28px var(--font-family-base);--tracking-title-m:0em;--text-title-l:24px/32px var(--font-family-base);--tracking-title-l:0em;--text-title-xl:28px/36px var(--font-family-base);--tracking-title-xl:0em;--text-heading-s:32px/40px var(--font-family-base);--tracking-heading-s:-0.01em;--text-heading-m:40px/48px var(--font-family-base);--tracking-heading-m:-0.01em;--text-heading-l:56px/60px var(--font-family-base);--tracking-heading-l:-0.02em;--text-display-2xs:32px/40px var(--font-family-base);--tracking-display-2xs:0em;--text-display-xs:40px/48px var(--font-family-base);--tracking-display-xs:0em;--text-display-s:56px/60px var(--font-family-base);--tracking-display-s:0em;--text-display-m:72px/72px var(--font-family-base);--tracking-display-m:-0.03em;--text-display-l:96px/88px var(--font-family-base);--tracking-display-l:0em;--text-display-xl:120px/108px var(--font-family-base);--tracking-display-xl:0em;--text-display-2xl:160px/160px var(--font-family-base);--tracking-display-2xl:0em;}
 /* ── /ДС УрФУ */
@@ -879,7 +879,7 @@ mark{background:var(--color-accent-tint);color:inherit;border-radius:var(--radiu
 .dkG[aria-current]{box-shadow:inset 0 0 0 2px var(--color-level-bachelor-accent)}
 .dkG .mt{font:var(--text-body-s);font-weight:600} .dkG .ms2{display:block;margin-top:var(--spacing-4);font-weight:400;color:var(--color-text-tertiary)} .dkG .cap{margin-top:auto}
 .dkPass{padding:var(--spacing-4) var(--spacing-28)}
-.dkOv{position:fixed;inset:0;z-index:60;background:var(--color-overlay-primary);opacity:0;transition:opacity .3s}
+.dkOv{position:fixed;inset:0;z-index:60;background:var(--color-overlay-primary);-webkit-backdrop-filter:blur(var(--blur-6));backdrop-filter:blur(var(--blur-6));opacity:0;transition:opacity .3s}
 .dkOv.on{opacity:1}
 .dkSheet{position:fixed;top:12px;right:12px;bottom:12px;width:560px;z-index:61;background:var(--color-surface-primary);border-radius:var(--radius-24);padding:var(--spacing-28);overflow:auto;box-shadow:var(--effect-shadow-l);transform:translateX(calc(100% + 24px));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .dkSheet.on{transform:none} .dkSheet:focus{outline:none}
@@ -1650,7 +1650,8 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 .lsF .sel .dd .ddc{width:20px;height:20px;flex:none;margin-left:auto;color:var(--color-text-tertiary);transition:transform .3s}
 .lsF .sel .dd[aria-expanded=true] .ddc{transform:rotate(180deg)}
 .lsF .sel .dd:disabled{background:var(--color-surface-secondary);opacity:1}
-.lsF .pop{padding:6px;border-radius:var(--radius-16);background:var(--color-surface-primary);box-shadow:var(--effect-shadow-m)}
+/* 19.12 (Василиса): сверху и снизу 10, по бокам 6 — до чекбокса 18 со всех сторон, как SelectMenu в ДС */
+.lsF .pop{padding:var(--spacing-10) var(--spacing-6);border-radius:var(--radius-16);background:var(--color-surface-primary);box-shadow:var(--effect-shadow-m)}
 .lsF .pop button{align-items:flex-start;gap:var(--spacing-12);padding:var(--spacing-8) var(--spacing-12);border-radius:var(--radius-8);font-size:14px;font-weight:400;line-height:20px;color:var(--color-text-primary)}
 .lsF .pop button:hover,.lsF .pop button:focus-visible{background:var(--color-surface-hover)}
 .lsF .pop button[aria-selected=true]{font-weight:500}
@@ -1658,7 +1659,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 .lsF .pop button:hover .cbx,.lsF .pop button:focus-visible .cbx{box-shadow:inset 0 0 0 2px var(--color-text-primary)}
 .lsF .pop[aria-multiselectable] button[aria-selected=true] .cbx{background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:none}
 .lsF .pop .cbx svg{width:16px;height:16px}
-.lsF .pop .ddr{font-weight:500;color:var(--color-text-secondary);background:var(--color-surface-primary);bottom:-6px;margin-top:var(--spacing-4);padding-top:var(--spacing-8)}
+.lsF .pop .ddr{font-weight:500;color:var(--color-text-secondary);background:var(--color-surface-primary);bottom:calc(-1*var(--spacing-10));margin-top:var(--spacing-4);padding-block:var(--spacing-8) var(--spacing-10);border-radius:0}
 .lsF .pop::-webkit-scrollbar-thumb{border-color:var(--color-surface-primary)}
 .lsCh{gap:var(--spacing-8)}
 .lsCh .fchip{height:32px;padding:0 var(--spacing-4) 0 var(--spacing-12);gap:var(--spacing-4);border-radius:var(--radius-8);background:var(--color-surface-primary);box-shadow:none;font-size:14px;font-weight:500;line-height:20px}
@@ -1710,9 +1711,9 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  .lsFab{display:grid;place-items:center;position:fixed;right:var(--spacing-16);bottom:calc(var(--spacing-24) + env(safe-area-inset-bottom));z-index:35;width:56px;height:56px;border-radius:50%;background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:var(--effect-shadow-l)}
  .lsFab svg{width:20px;height:20px}
  .lsFabN{position:absolute;top:calc(-1*var(--spacing-4));right:calc(-1*var(--spacing-4));min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--color-surface-primary);color:var(--color-text-primary);font-size:12px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--color-surface-inverse)}
- .lsShB:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:var(--color-overlay-primary)}
+ .lsShB:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:var(--color-overlay-primary);-webkit-backdrop-filter:blur(var(--blur-6));backdrop-filter:blur(var(--blur-6))}/* 18.12 (Василиса): оверлей затемняет и размывает, как в магистратуре */
  .lsMain .lsF.open{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0!important;max-height:85vh;overflow:auto;overscroll-behavior:contain;background:var(--color-bg-primary);border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-16) 0}
- /* 18.12 (Василиса): «Сбросить» и «Показать» внизу шторки, как в магистратуре, без числа */
+ /* 18.12 (Василиса): «Сбросить» и «Показать» внизу шторки, как в магистратуре */
  .lsMain .lsF.open .lsShF{display:flex;gap:var(--spacing-8);position:sticky;bottom:0;z-index:2;margin:var(--spacing-8) calc(-1*var(--spacing-16)) 0;padding:var(--spacing-12) var(--spacing-16) calc(var(--spacing-16) + env(safe-area-inset-bottom));background:var(--color-bg-primary);border-top:1px solid var(--color-border-primary)}
  .lsShF button{all:unset;box-sizing:border-box;height:48px;padding:0 var(--spacing-16);border-radius:var(--radius-12);font:var(--text-body-s);font-weight:500;text-align:center;cursor:pointer}
  .lsShR{flex:none;color:var(--color-text-primary)}
@@ -1727,8 +1728,11 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  .lsMain .lsF.open .pop{position:static;width:auto;max-width:none;margin-top:var(--spacing-4);box-shadow:none;background:var(--color-surface-primary)}
  .lsMain .lsF.open .pop .ddr{background:none;position:static}
  html.lsShOn{overflow:hidden}
+ .lsMain .lsF.open .pop{box-sizing:border-box;scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))}
  .lsT tr:hover td{background:none}
- .lsT td.lsM{align-self:start;padding-top:2px}
+ /* 19.12 (Василиса): ширину делят только имя и медали, программа, направление и курс — на всю строку */
+ .lsT tr{column-gap:var(--spacing-12)}.lsT td.lsM{align-self:start;padding-top:2px;grid-row:1}
+ .lsT td.lsN{grid-column:1;grid-row:1}.lsT td.lsP,.lsT td.lsC{grid-column:1/-1}
 }
 </style></head><body>
 <header class="top pad">
@@ -1817,7 +1821,10 @@ function fill(){
 }
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
 function chips(){const c=$('#ch');if(!c)return;const it=[];
- S.I.forEach(v=>it.push(['I',v,D.inst[+v]]));S.P.forEach(v=>it.push(['P',v,P[+v][1]]));[...S.C].sort().forEach(v=>it.push(['C',v,v+' курс']));
+ S.I.forEach(v=>it.push(['I',v,D.inst[+v]]));S.P.forEach(v=>it.push(['P',v,P[+v][1]]));
+ /* 19.12 (Василиса): у семестра тоже есть тег, когда выбран не последний; × возвращает последний */
+ if(S.v==='st'&&S.s!==D.sems[0][0])it.push(['s',S.s,SEM(D.sems.find(x=>x[0]===S.s)[1])]);
+ [...S.C].sort().forEach(v=>it.push(['C',v,v+' курс']));
  const X='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4 4 12"/></svg>';
  c.innerHTML=it.map(([k,v,tx])=>`<span class="fchip"><span>${tx}</span><button type="button" data-chip="${k}" data-cv="${v}" aria-label="Убрать: ${tx}">${X}</button></span>`).join('')+(it.length?'<button type="button" class="reset" data-act="freset">Сбросить всё</button>':'');
  c.hidden=!it.length}
@@ -1888,6 +1895,7 @@ function render(){
   else h+='<div class="lsPg"></div>';
  }
  $('#res').innerHTML=h;
+ $('#shg').textContent='Показать '+n.toLocaleString('ru');/* 18.12 (Василиса): число найденных на кнопке шторки */
  $('#qx').hidden=!S.q;
  const q=new URLSearchParams();if(S.P.size===1)q.set('p',P[+[...S.P][0]][0]);if(S.v==='gr')q.set('v','gr');if(document.documentElement.dataset.auth==='1')q.set('me','1');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
 }
@@ -1897,9 +1905,9 @@ document.addEventListener('click',e=>{
  else if(t.dataset.r){S.r=+t.dataset.r;S.pg=1;render()}
  else if(t.dataset.pg){S.pg=+t.dataset.pg;render();$('#bar').scrollIntoView({behavior:'smooth'})}
  else if(t.id==='qx'){S.q='';$('#q').value='';render();$('#q').focus()}
- else if(t.id==='rs'||t.dataset.act==='reset'){Object.assign(S,{y:'',r:0,q:'',pg:1});S.I.clear();S.P.clear();S.C.clear();$('#q').value='';render()}
- else if(t.dataset.chip){S[t.dataset.chip].delete(t.dataset.cv);S.pg=1;render()}
- else if(t.dataset.act==='freset'){S.I.clear();S.P.clear();S.C.clear();S.pg=1;render()}
+ else if(t.id==='rs'||t.dataset.act==='reset'){Object.assign(S,{s:D.sems[0][0],y:'',r:0,q:'',pg:1});S.I.clear();S.P.clear();S.C.clear();$('#q').value='';render()}
+ else if(t.dataset.chip){if(t.dataset.chip==='s')S.s=D.sems[0][0];else S[t.dataset.chip].delete(t.dataset.cv);S.pg=1;render()}
+ else if(t.dataset.act==='freset'){S.s=D.sems[0][0];S.I.clear();S.P.clear();S.C.clear();S.pg=1;render()}
  else if(t.dataset.act==='sem'){S.s=t.dataset.s;render()}
  else if(t.dataset.act==='allr'){S.r=0;render()}
  else if(t.dataset.act==='tost'){S.v='st';document.querySelectorAll('.seg [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='st'));render()}
@@ -1938,16 +1946,28 @@ render();me();
 /* 18.12 (Василиса): на телефоне фильтры — круглая кнопка, закреплённая снизу, как в сравнении программ; открывает шторку */
 const fab=document.createElement('button');fab.type='button';fab.className='lsFab';fab.setAttribute('aria-label','Фильтры');fab.setAttribute('aria-haspopup','dialog');fab.innerHTML='<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>'+/* 18.12: иконка как у .fab в сравнении */'<b class="lsFabN" hidden></b>';document.body.appendChild(fab);
 const shb=document.getElementById('shb');
-const setO=o=>{f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);shb.hidden=!o;document.documentElement.classList.toggle('lsShOn',o)};
-b.addEventListener('click',()=>setO(!f.classList.contains('open')));fab.addEventListener('click',()=>setO(true));
+/* 18.12 (Василиса): шторка выезжает и уезжает мягко, оверлей проявляется; 350 мс и кривая — как в магистратуре */
+let shA=[];const setO=o=>{const was=f.classList.contains('open');shA.forEach(a=>a.cancel());shA=[];b.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('lsShOn',o);
+ const end=()=>{f.classList.toggle('open',o);shb.hidden=!o};
+ if(RM||!matchMedia('(max-width:760px)').matches||(!o&&!was)){end();return}
+ if(o)end();const t={duration:350,easing:'cubic-bezier(.2,.8,.2,1)',fill:o?'none':'forwards'};
+ const kf=(x,y)=>o?[x,y]:[y,x];
+ shA=[f.animate(kf({transform:'translateY(100%)'},{transform:'none'}),t),shb.animate(kf({opacity:0},{opacity:1}),t)];
+ if(!o){const own=shA;own[0].onfinish=()=>{if(shA!==own)return;end();own.forEach(a=>a.cancel());shA=[]}}};
+b.addEventListener('click',()=>setO(b.getAttribute('aria-expanded')!=='true'));fab.addEventListener('click',()=>setO(true));
 shb.addEventListener('click',()=>setO(false));document.getElementById('shx').addEventListener('click',()=>setO(false));document.getElementById('shg').addEventListener('click',()=>setO(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('open')&&!f.querySelector('.dd[aria-expanded=true]'))setO(false)},true);/* capture: Escape сначала закрывает список, потом шторку */
-const cnt=()=>{const k=[...f.querySelectorAll('select')].filter(s=>(s.multiple?s.selectedOptions.length>0:s.selectedIndex>0)&&!s.closest('[hidden]')&&s.id!=='fs').length;n.textContent=k;n.hidden=!k;const fn=document.querySelector('.lsFabN');if(fn){fn.textContent=k;fn.hidden=!k}const sr=document.querySelector('.lsShR');if(sr)sr.disabled=!k};
+const cnt=()=>{const k=[...f.querySelectorAll('select')].filter(s=>(s.multiple?s.selectedOptions.length>0:s.selectedIndex>0)&&!s.closest('[hidden]')).length;n.textContent=k;n.hidden=!k;const fn=document.querySelector('.lsFabN');if(fn){fn.textContent=k;fn.hidden=!k}const sr=document.querySelector('.lsShR');if(sr)sr.disabled=!k};
 new MutationObserver(cnt).observe(document.getElementById('res'),{childList:true});cnt()})();
 
 /* 18.12 (Василиса): наши дропдауны вместо системных */
 (()=>{const CK='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7.2l2.6 2.6L11 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const closeAll=()=>document.querySelectorAll('.lsF .pop').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')});
+ /* 18.12 (Василиса): списки раскрываются мягко. Телефон — высотой, десктоп — проявление со сдвигом; закрытие чуть быстрее */
+ const mob=()=>matchMedia('(max-width:760px)').matches,EZ=()=>mob()?'cubic-bezier(.4,0,.2,1)':'cubic-bezier(.2,.8,.2,1)';
+ const kfs=x=>mob()?[{height:'0px',paddingTop:'0px',paddingBottom:'0px',marginTop:'0px',opacity:0,overflow:'hidden'},{height:x.offsetHeight+'px',opacity:1,overflow:'hidden'}]:[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}];
+ const show=x=>{if(x._a){x._a.cancel();x._a=null}x.hidden=false;if(RM)return;const a=x._a=x.animate(kfs(x),{duration:mob()?350:250,easing:EZ()});a.onfinish=()=>{if(x._a!==a)return;x._a=null;if(mob())x.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+ const hide=x=>{if(x.hidden||x._c)return;if(x._a){x._a.cancel();x._a=null}if(RM){x.hidden=true;return}x._c=true;const a=x._a=x.animate(kfs(x).reverse(),{duration:mob()?250:150,easing:EZ(),fill:'forwards'});a.onfinish=a.oncancel=()=>{x._c=false;if(x._a===a){x._a=null;x.hidden=true;a.oncancel=null;a.cancel()}}};
+ const closeAll=()=>document.querySelectorAll('.lsF .pop').forEach(x=>{x.previousElementSibling.setAttribute('aria-expanded','false');hide(x)});
  document.querySelectorAll('.lsF .sel select').forEach(s=>{const w=s.parentNode;s.tabIndex=-1;s.setAttribute('aria-hidden','true');
   const b=document.createElement('button');b.type='button';b.className='dd';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',s.getAttribute('aria-label')||'');
   const p=document.createElement('div');p.className='pop';p.setAttribute('role','listbox');p.hidden=true;s.after(b,p);
@@ -1956,9 +1976,9 @@ const lb=s.multiple?s.dataset.nm:(o?o.textContent:'');b.innerHTML='<span class="
   new MutationObserver(sync).observe(s,{childList:true,attributes:true,subtree:true});s.addEventListener('change',sync);sync();
   const fillP=()=>{if(s.multiple){p.setAttribute('aria-multiselectable','true');p.innerHTML=[...s.options].map((o,i)=>`<button type="button" role="option" data-oi="${i}" aria-selected="${o.selected}"><i class="cbx">${o.selected?CK:''}</i><span>${o.textContent}</span></button>`).join('')+(s.selectedOptions.length?'<button type="button" class="ddr" data-clr>Сбросить</button>':'')}
    else p.innerHTML=[...s.options].map((o,i)=>`<button type="button" role="option" data-oi="${i}" aria-selected="${i===s.selectedIndex}">${o.textContent}${i===s.selectedIndex?CK:''}</button>`).join('')};
-  b.addEventListener('click',e=>{e.stopPropagation();const was=!p.hidden;closeAll();if(was)return;
+  b.addEventListener('click',e=>{e.stopPropagation();const was=b.getAttribute('aria-expanded')==='true';closeAll();if(was)return;
    fillP();
-   p.hidden=false;b.setAttribute('aria-expanded','true');(p.querySelector('[aria-selected=true]')||p.firstChild)?.focus({preventScroll:true})});
+   b.setAttribute('aria-expanded','true');show(p);(p.querySelector('[aria-selected=true]')||p.firstChild)?.focus({preventScroll:true})});
   p.addEventListener('click',e=>{e.stopPropagation();
    if(s.multiple){if(e.target.closest('[data-clr]'))[...s.options].forEach(o=>o.selected=false);else{const o=e.target.closest('[data-oi]');if(!o)return;const op=s.options[+o.dataset.oi];op.selected=!op.selected}
     const fi=[...p.querySelectorAll('button')].indexOf(e.target.closest('button'));s.dispatchEvent(new Event('change',{bubbles:true}));fillP();const nb=p.querySelectorAll('button')[Math.min(fi,p.querySelectorAll('button').length-1)];nb&&nb.focus({preventScroll:true});return}
