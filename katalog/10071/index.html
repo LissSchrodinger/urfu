@@ -500,8 +500,8 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .ptP.on{flex-grow:1}
 .ptP::before{content:"";position:absolute;inset:0;background:var(--o);opacity:0;-webkit-mask:linear-gradient(to bottom right,transparent 14%,#000 86%);mask:linear-gradient(to bottom right,transparent 14%,#000 86%);transition:opacity .4s}
 .ptP.on::before{opacity:var(--oo)}
-.ptP.s1{--b:var(--color-track-tint);--o:var(--color-track-button);--oo:.24;--g:var(--color-track-accent);--go:.16;--x:var(--color-text-primary);--xs:var(--color-text-on-tint-secondary);--l:var(--color-track-accent)}
-.ptP.s2{--b:var(--color-track-tint-hover);--o:var(--color-track-button);--oo:.24;--g:var(--color-track-accent);--go:.16;--x:var(--color-text-primary);--xs:var(--color-text-on-tint-secondary);--l:var(--color-track-accent)}
+.ptP.s1{--b:var(--color-track-tint);--o:var(--color-track-button);--oo:.24;--g:var(--color-track-accent);--go:.16;--x:var(--color-text-primary);--xs:var(--color-text-secondary);--l:var(--color-track-accent)}
+.ptP.s2{--b:var(--color-track-tint-hover);--o:var(--color-track-button);--oo:.24;--g:var(--color-track-accent);--go:.16;--x:var(--color-text-primary);--xs:var(--color-text-secondary);--l:var(--color-track-accent)}
 .ptP.s3{--b:var(--color-track-first-highlight);--o:var(--color-track-button);--oo:1;--g:var(--color-track-first-strong);--go:.14;--x:var(--color-track-first-on-highlight);--xs:color-mix(in srgb,var(--x) 72%,transparent);--l:var(--x)}
 .ptP.s4{--b:var(--color-track-button);--o:var(--color-track-button-hover);--oo:1;--g:var(--color-track-on-button);--go:.11;--x:var(--color-track-on-button);--xs:color-mix(in srgb,var(--x) 72%,transparent);--l:var(--x)}
 .ptB{position:absolute;inset:0;z-index:2;width:100%;padding:var(--spacing-24) 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:none;border:0;color:inherit;cursor:pointer;transition:opacity .25s .15s}
@@ -513,18 +513,18 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .ptP.on .ptBg{opacity:var(--go)}
 .ptC{position:absolute;left:var(--pd);bottom:var(--pd);width:min(580px,calc(100cqw - (var(--n) - 1)*(var(--w) + 12px) - 2*var(--pd)));color:var(--x);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .ptP.on .ptC{opacity:1;visibility:visible;transition:opacity .35s .2s,visibility 0s}
-.ptC h3{margin:0;font:var(--text-display-xs);font-weight:600}.ptC .d{margin-top:var(--spacing-6);font:var(--text-title-m);font-weight:400;color:var(--xs)}.ptC p{margin:var(--spacing-12) 0 0;font:var(--text-body-m)}
+.ptC h3{margin:0;font:var(--text-display-xs);font-weight:600}.ptC .d{margin-top:var(--spacing-6);font:var(--text-title-l);font-weight:500;color:var(--xs)}.ptC p{margin:var(--spacing-12) 0 0;font:var(--text-body-s)}
 .ptGs.sec.ptGs{margin-top:var(--spacing-120)}
 .crW.ptG{grid-template-columns:repeat(4,minmax(0,1fr))}
 .crW.ptG .c:nth-child(6n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW.ptG .c:nth-child(4n){box-shadow:none}
 .crW.ptG.cut .c:nth-child(n+17){display:none}.crW.ptG:not(.cut) .c{display:grid}
 @media (max-width:1199px){.ptK{grid-template-columns:repeat(2,minmax(0,1fr))}.ptR{grid-template-columns:minmax(0,1fr)}.ptOr{height:auto;padding:var(--spacing-24) var(--spacing-24) var(--spacing-24) var(--spacing-20)}.ptOr .crL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-12)}}
-@media (max-width:1023px){.ptS{--w:72px;--pd:32px}.ptC h3{font:var(--text-heading-s);font-weight:600}.ptGs.sec.ptGs{margin-top:var(--spacing-96)}}
+@media (max-width:1023px){.ptS{--w:72px;--pd:32px}.ptC h3{font:var(--text-heading-s);font-weight:600}.ptC .d{font:var(--text-title-m);font-weight:500}.ptGs.sec.ptGs{margin-top:var(--spacing-96)}}
 @media (max-width:767px){.ptK,.ptOr .crL{grid-template-columns:minmax(0,1fr)}.ptCd{padding:var(--spacing-16)}.ptOr{padding:var(--spacing-20) var(--spacing-20) var(--spacing-20) var(--spacing-16)}
  .ptOl{max-height:320px}.ptS{--pd:20px;flex-direction:column;height:auto;gap:var(--spacing-8)}.ptP{flex:none;display:grid;grid-template-rows:64px 0fr;transition:grid-template-rows .4s}.ptP.on{grid-template-rows:0 1fr}
  .ptB{position:relative;flex-direction:row;padding:0 var(--spacing-20);min-height:0;overflow:hidden}.ptB .v{writing-mode:horizontal-tb;transform:none;font:var(--text-body-l);font-weight:600}.ptB .n{font:var(--text-body-l);font-weight:600}
  .ptC{position:relative;left:auto;bottom:auto;width:auto;min-height:0;overflow:hidden;padding:0 var(--pd)}.ptP.on .ptC{padding:var(--spacing-64) var(--pd) var(--pd)}
- .ptBg{font-size:240px;line-height:240px;letter-spacing:-12px}.ptC .d{font:var(--text-body-m)}
+ .ptBg{font-size:240px;line-height:240px;letter-spacing:-12px}.ptC .d{font:var(--text-title-s);font-weight:500}
  .ptGs.sec.ptGs{margin-top:var(--spacing-56)}.crW.ptG{grid-template-columns:repeat(2,minmax(0,1fr))}.crW.ptG .c:nth-child(4n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW.ptG .c:nth-child(2n){box-shadow:none}.crW.ptG.cut .c:nth-child(n+9){display:none}}
 @media (prefers-reduced-motion:reduce){.ptP,.ptP::before,.ptB,.ptBg,.ptC,.ptTx{transition:none!important}}
 /* планшет */
@@ -2125,9 +2125,9 @@ orgsDemo:['Альфа-Банк','Контур','enix','УЦСБ','Банк ВТ�
 P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
  return `<section class="sec"><h2 class="rvh crH">Ключевые <span>партнёры</span></h2>
 <div class="ptK">${PTN.key.map(([k,n],i)=>`<article class="ptCd"><div class="ptLg" role="img" aria-label="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"></div><div class="ptTx" id="ptT${i}"><p>${PTN.txt}</p></div><button type="button" class="more ptMr" aria-expanded="false" aria-controls="ptT${i}"><span>Читать полностью</span>${tri}</button></article>`).join('')}</div></section>
-<section class="sec crS"><h2 class="crT">Как партнёры участвуют в программе</h2><div class="ptR">
+<section class="sec crS"><h2 class="crT">Как партнёры участвуют в&nbsp;программе</h2><div class="ptR">
 <div class="ptOr"><div class="ptOl"><ul class="crL" aria-label="Организации-партнёры">${PTN.orgs.map(n=>`<li>${n}</li>`).join('')}${PTN.orgsDemo.map(n=>`<li data-demo>${n}</li>`).join('')}</ul></div></div>
-<div class="ptS" id="ptS" style="--n:${PTN.fmt.length}">${PTN.fmt.map(([t,d,x],k)=>`<div class="ptP s${k+1}${k?'':' on'}"><button type="button" class="ptB" aria-expanded="${!k}" aria-controls="ptC${k}"><span class="v">${t}</span><span class="n" aria-hidden="true">${pd(k+1)}</span></button><div class="ptBg" aria-hidden="true">${pd(k+1)}</div><div class="ptC" id="ptC${k}"><h3>${t}</h3><div class="d">${d}</div><p>${x}</p></div></div>`).join('')}</div></div></section>
+<div class="ptS" id="ptS" style="--n:${PTN.fmt.length}">${PTN.fmt.map(([t,d,x],k)=>`<div class="ptP s${k+1}${k?'':' on'}"><button type="button" class="ptB" aria-expanded="${!k}" aria-controls="ptC${k}"><span class="v">${t}</span><span class="n" aria-hidden="true">${pd(k+1)}</span></button><div class="ptBg" aria-hidden="true">${pd(k+1)}</div><div class="ptC" id="ptC${k}"><h3>${t}</h3><div class="d">${d}</div><p>${x.replace(/(^|[\s(«])([а-яё]{1,2}) (?=\S)/gi,"$1$2\u00a0").replace(/ —/g,"\u00a0—")}</p></div></div>`).join('')}</div></div></section>
 <section class="sec ptGs"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
 <div class="crW ptG cut" id="ptG">${LGW.map((n,k)=>`<div class="c"><div class="lgm" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
 <div class="crMore"><button type="button" class="btn s sm" id="ptGm" aria-expanded="false">Показать все ${LGW.length}</button></div></section>`};
