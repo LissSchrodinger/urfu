@@ -1650,7 +1650,8 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 .lsF .sel .dd .ddc{width:20px;height:20px;flex:none;margin-left:auto;color:var(--color-text-tertiary);transition:transform .3s}
 .lsF .sel .dd[aria-expanded=true] .ddc{transform:rotate(180deg)}
 .lsF .sel .dd:disabled{background:var(--color-surface-secondary);opacity:1}
-.lsF .pop{padding:6px;border-radius:var(--radius-16);background:var(--color-surface-primary);box-shadow:var(--effect-shadow-m)}
+/* 19.12 (Василиса): сверху и снизу 10, по бокам 6 — до чекбокса 18 со всех сторон, как SelectMenu в ДС */
+.lsF .pop{padding:var(--spacing-10) var(--spacing-6);border-radius:var(--radius-16);background:var(--color-surface-primary);box-shadow:var(--effect-shadow-m)}
 .lsF .pop button{align-items:flex-start;gap:var(--spacing-12);padding:var(--spacing-8) var(--spacing-12);border-radius:var(--radius-8);font-size:14px;font-weight:400;line-height:20px;color:var(--color-text-primary)}
 .lsF .pop button:hover,.lsF .pop button:focus-visible{background:var(--color-surface-hover)}
 .lsF .pop button[aria-selected=true]{font-weight:500}
@@ -1658,7 +1659,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 .lsF .pop button:hover .cbx,.lsF .pop button:focus-visible .cbx{box-shadow:inset 0 0 0 2px var(--color-text-primary)}
 .lsF .pop[aria-multiselectable] button[aria-selected=true] .cbx{background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:none}
 .lsF .pop .cbx svg{width:16px;height:16px}
-.lsF .pop .ddr{font-weight:500;color:var(--color-text-secondary);background:var(--color-surface-primary);bottom:-6px;margin-top:var(--spacing-4);padding-top:var(--spacing-8)}
+.lsF .pop .ddr{font-weight:500;color:var(--color-text-secondary);background:var(--color-surface-primary);bottom:calc(-1*var(--spacing-10));margin-top:var(--spacing-4);padding-block:var(--spacing-8) var(--spacing-10);border-radius:0}
 .lsF .pop::-webkit-scrollbar-thumb{border-color:var(--color-surface-primary)}
 .lsCh{gap:var(--spacing-8)}
 .lsCh .fchip{height:32px;padding:0 var(--spacing-4) 0 var(--spacing-12);gap:var(--spacing-4);border-radius:var(--radius-8);background:var(--color-surface-primary);box-shadow:none;font-size:14px;font-weight:500;line-height:20px}
