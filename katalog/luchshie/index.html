@@ -1278,7 +1278,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 .lsKc b{display:block;font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .lsKc i{display:block;font-style:normal;font:var(--text-body-s);color:var(--color-text-secondary);margin-top:2px}
 .lsKc[data-zero] b{color:var(--color-text-disabled)}
-.md{flex:none;display:inline-block;width:28px;height:28px;color:var(--c)}
+.md{flex:none;display:inline-block;width:28px;height:28px;vertical-align:middle}
 .md .bg{fill:var(--t)}
 .lsBar{position:sticky;top:0;z-index:5;background:var(--color-bg-primary);padding-block:var(--spacing-16)}
 .lsBar.st{box-shadow:0 12px 24px -20px rgb(0 0 0/.35)}
@@ -1372,7 +1372,8 @@ const $=s=>document.querySelector(s);
 const R=[[1,'Общий рейтинг','общий'],[2,'Учебная деятельность','учебный'],[4,'Научная деятельность','научный'],[8,'Внеучебная деятельность','внеучебный']];
 /* медали: звезда, книга, колба, флаг — придуманы Claude (18.12) */
 const G={1:'<path d="M14 8.6l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z"/>',2:'<path d="M14 11.2c-1.4-1-3-1.4-4.8-1.4v7.6c1.8 0 3.4.4 4.8 1.4 1.4-1 3-1.4 4.8-1.4V9.8c-1.8 0-3.4.4-4.8 1.4zM14 11.2v7.6"/>',4:'<path d="M12.2 8.8h3.6M12.8 8.8v3.6l-3.2 5.4a1 1 0 0 0 .9 1.5h7a1 1 0 0 0 .9-1.5l-3.2-5.4V8.8M11 15.6h6"/>',8:'<path d="M10.6 19.2V8.8M10.6 9.4c2.2-1 3.6 1 6.8 0v5c-3.2 1-4.6-1-6.8 0"/>'};
-const MD=(i,t)=>`<svg class="md" viewBox="0 0 28 28" style="--c:var(--md-${i});--t:var(--md-${i}t)" ${t?`role="img" aria-label="${t}" data-tip="${t}"`:'aria-hidden="true"'}><circle class="bg" cx="14" cy="14" r="13"/><circle cx="14" cy="14" r="10.25" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${G[i]}</g></svg>`;
+const MDF={1:'obshchiy',2:'uchebnyy',4:'nauchnyy',8:'vneuchebnyy'};/* 18.12: медали в стиле медалей преподавателей (ДС, раздел «медали») */
+const MD=(i,t)=>`<img class="md" src="md/${MDF[i]}.png" width="80" height="80" ${t?`alt="${t}" data-tip="${t}"`:'alt="" aria-hidden="true"'}>`;
 const S={v:'st',i:'',p:'',s:D.sems[0][0],c:'',y:'',r:0,q:'',pg:1};
 const P=D.progs, PER=30;
 const IH=D.inst.indexOf(D.instHas);
