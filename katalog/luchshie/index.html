@@ -1712,7 +1712,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  .lsFabN{position:absolute;top:calc(-1*var(--spacing-4));right:calc(-1*var(--spacing-4));min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--color-surface-primary);color:var(--color-text-primary);font-size:12px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--color-surface-inverse)}
  .lsShB:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:var(--color-overlay-primary);-webkit-backdrop-filter:blur(var(--blur-6));backdrop-filter:blur(var(--blur-6))}/* 18.12 (Василиса): оверлей затемняет и размывает, как в магистратуре */
  .lsMain .lsF.open{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0!important;max-height:85vh;overflow:auto;overscroll-behavior:contain;background:var(--color-bg-primary);border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-16) 0}
- /* 18.12 (Василиса): «Сбросить» и «Показать» внизу шторки, как в магистратуре, без числа */
+ /* 18.12 (Василиса): «Сбросить» и «Показать» внизу шторки, как в магистратуре */
  .lsMain .lsF.open .lsShF{display:flex;gap:var(--spacing-8);position:sticky;bottom:0;z-index:2;margin:var(--spacing-8) calc(-1*var(--spacing-16)) 0;padding:var(--spacing-12) var(--spacing-16) calc(var(--spacing-16) + env(safe-area-inset-bottom));background:var(--color-bg-primary);border-top:1px solid var(--color-border-primary)}
  .lsShF button{all:unset;box-sizing:border-box;height:48px;padding:0 var(--spacing-16);border-radius:var(--radius-12);font:var(--text-body-s);font-weight:500;text-align:center;cursor:pointer}
  .lsShR{flex:none;color:var(--color-text-primary)}
@@ -1889,6 +1889,7 @@ function render(){
   else h+='<div class="lsPg"></div>';
  }
  $('#res').innerHTML=h;
+ $('#shg').textContent='Показать '+n.toLocaleString('ru');/* 18.12 (Василиса): число найденных на кнопке шторки */
  $('#qx').hidden=!S.q;
  const q=new URLSearchParams();if(S.P.size===1)q.set('p',P[+[...S.P][0]][0]);if(S.v==='gr')q.set('v','gr');if(document.documentElement.dataset.auth==='1')q.set('me','1');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
 }
