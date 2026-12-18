@@ -445,7 +445,8 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
 /* Настройки сравнения на телефоне и планшете: плавающая кнопка появляется вместе с липкой полосой, открывает шторку (вариант Б, Василиса 13.12) */
 .fab{position:fixed;right:var(--spacing-16);bottom:calc(var(--spacing-24) + env(safe-area-inset-bottom));z-index:35;width:56px;height:56px;border-radius:50%;display:none;place-items:center;background:var(--color-surface-inverse);color:var(--color-text-inverse);box-shadow:var(--effect-shadow-l);transform:scale(.6);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility .2s}
 .fab.on{transform:none;opacity:1;visibility:visible}
-.fdot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--color-track-accent);box-shadow:0 0 0 2px var(--color-surface-inverse)}
+/* 18.12 (Василиса): кружок как у числа в «Лучших студентах», только залитый; FloatingButton badge=dot */
+.fdot{position:absolute;top:calc(-1*var(--spacing-4));right:calc(-1*var(--spacing-4));width:20px;height:20px;border-radius:50%;background:var(--color-track-accent);box-shadow:0 0 0 2px var(--color-surface-inverse)}
 .shS{position:fixed;inset:0;z-index:60}
 .shB{position:absolute;inset:0;background:var(--color-overlay-primary);-webkit-backdrop-filter:blur(var(--blur-6));backdrop-filter:blur(var(--blur-6))}
 .shP{position:absolute;left:0;right:0;bottom:0;max-height:85vh;overflow:auto;background:var(--color-surface-elevated);border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-20) calc(var(--spacing-24) + env(safe-area-inset-bottom))}
