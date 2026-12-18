@@ -1703,7 +1703,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 /* мобильная: подсказка «Фамилия или имя» обрезалась — место под крестик держим только когда что-то введено */
 .lsS input:placeholder-shown{padding-right:var(--spacing-12)!important}
 /* 18.12 (Василиса): телефон — поиск во всю строку, фильтры — плавающая кнопка снизу справа (как .fab в сравнении), шторка снизу */
-.lsShH,.lsShB,.lsFab{display:none}
+.lsShH,.lsShB,.lsShF,.lsFab{display:none}
 @media (max-width:760px){
  .lsBar .lsFb{display:none!important}
  .lsBar .lsS{flex:1 1 auto}
@@ -1711,7 +1711,14 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
  .lsFab svg{width:20px;height:20px}
  .lsFabN{position:absolute;top:calc(-1*var(--spacing-4));right:calc(-1*var(--spacing-4));min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--color-surface-primary);color:var(--color-text-primary);font-size:12px;font-weight:600;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--color-surface-inverse)}
  .lsShB:not([hidden]){display:block;position:fixed;inset:0;z-index:59;background:var(--color-overlay-primary)}
- .lsMain .lsF.open{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0!important;max-height:85vh;overflow:auto;overscroll-behavior:contain;background:var(--color-bg-primary);border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-16) calc(var(--spacing-24) + env(safe-area-inset-bottom))}
+ .lsMain .lsF.open{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0!important;max-height:85vh;overflow:auto;overscroll-behavior:contain;background:var(--color-bg-primary);border-radius:var(--radius-24) var(--radius-24) 0 0;padding:var(--spacing-12) var(--spacing-16) 0}
+ /* 18.12 (Василиса): «Сбросить» и «Показать» внизу шторки, как в магистратуре, без числа */
+ .lsMain .lsF.open .lsShF{display:flex;gap:var(--spacing-8);position:sticky;bottom:0;z-index:2;margin:var(--spacing-8) calc(-1*var(--spacing-16)) 0;padding:var(--spacing-12) var(--spacing-16) calc(var(--spacing-16) + env(safe-area-inset-bottom));background:var(--color-bg-primary);border-top:1px solid var(--color-border-primary)}
+ .lsShF button{all:unset;box-sizing:border-box;height:48px;padding:0 var(--spacing-16);border-radius:var(--radius-12);font:var(--text-body-s);font-weight:500;text-align:center;cursor:pointer}
+ .lsShR{flex:none;color:var(--color-text-primary)}
+ .lsShF .lsShR:disabled{color:var(--color-text-disabled);cursor:default}
+ .lsShF .lsShG{flex:1 1 auto;background:var(--color-surface-inverse);color:var(--color-text-inverse)}
+ .lsShF button:focus-visible{outline:2px solid var(--color-border-focus);outline-offset:2px}
  .lsMain .lsF.open .lsShH{display:flex;align-items:center;justify-content:space-between;padding:var(--spacing-8) 0}
  .lsShH h2{margin:0;font:var(--text-title-m);font-weight:600}
  .lsShX{width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;color:var(--color-text-secondary)}
@@ -1754,6 +1761,7 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
   <div class="sel"><select id="fs" aria-label="Семестр"></select></div>
   <div class="sel" id="fcg"><select id="fc" multiple aria-label="Курс" data-ph="Все курсы" data-nm="Курс"></select></div>
   <button class="lsReset" id="rs" hidden>Сбросить</button><span id="fsl" hidden></span>
+  <div class="lsShF"><button type="button" class="lsShR" data-act="freset" disabled>Сбросить</button><button type="button" class="lsShG" id="shg">Показать</button></div>
 </div>
 </div>
 <div class="lsCh" id="ch" hidden></div>
@@ -1932,9 +1940,9 @@ const fab=document.createElement('button');fab.type='button';fab.className='lsFa
 const shb=document.getElementById('shb');
 const setO=o=>{f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);shb.hidden=!o;document.documentElement.classList.toggle('lsShOn',o)};
 b.addEventListener('click',()=>setO(!f.classList.contains('open')));fab.addEventListener('click',()=>setO(true));
-shb.addEventListener('click',()=>setO(false));document.getElementById('shx').addEventListener('click',()=>setO(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('open')&&!f.querySelector('.dd[aria-expanded=true]'))setO(false)});
-const cnt=()=>{const k=[...f.querySelectorAll('select')].filter(s=>(s.multiple?s.selectedOptions.length>0:s.selectedIndex>0)&&!s.closest('[hidden]')&&s.id!=='fs').length;n.textContent=k;n.hidden=!k;const fn=document.querySelector('.lsFabN');if(fn){fn.textContent=k;fn.hidden=!k}};
+shb.addEventListener('click',()=>setO(false));document.getElementById('shx').addEventListener('click',()=>setO(false));document.getElementById('shg').addEventListener('click',()=>setO(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('open')&&!f.querySelector('.dd[aria-expanded=true]'))setO(false)},true);/* capture: Escape сначала закрывает список, потом шторку */
+const cnt=()=>{const k=[...f.querySelectorAll('select')].filter(s=>(s.multiple?s.selectedOptions.length>0:s.selectedIndex>0)&&!s.closest('[hidden]')&&s.id!=='fs').length;n.textContent=k;n.hidden=!k;const fn=document.querySelector('.lsFabN');if(fn){fn.textContent=k;fn.hidden=!k}const sr=document.querySelector('.lsShR');if(sr)sr.disabled=!k};
 new MutationObserver(cnt).observe(document.getElementById('res'),{childList:true});cnt()})();
 
 /* 18.12 (Василиса): наши дропдауны вместо системных */
