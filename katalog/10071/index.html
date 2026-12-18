@@ -2112,6 +2112,7 @@ P.career=()=>{
  const s=Object.fromEntries(D.stats.flatMap(g=>g[1]).map(x=>[x[0],x[1]]));
  const ARW='<svg class="bnA" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 22L22 10M22 20V10H12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const PRC={4:'Практика I',6:'Практика II',8:'Практика III'};
+ const prjSub=()=>{const k=D.plan.findIndex(s=>s[1].some(d=>d[2]=='prj'));if(k<0)return '';const n=k+1;return `<div class="crSub">Проектная работа — ${n==2?'со':'с'} ${n}-го семестра</div>`}; /* 18.12: первый семестр с проектной дисциплиной из учебного плана */
  setTimeout(crFit,0);(document.fonts?document.fonts.ready:Promise.resolve()).then(crFit);
  const lgN=LGW.length, lgVis=18;
  return `
@@ -2119,7 +2120,7 @@ P.career=()=>{
  <div class="crP">${[0,1].map(c=>`<div class="crPk">${D.prof.map((p,i)=>[p,i]).filter(([,i])=>i%2==c).map(([p,i])=>`<div class="crPv" style="order:${i}"><div class="t">${p[0]}</div><div class="x"><p>${prDesc(p)}</p><button class="more" type="button" aria-expanded="false" hidden><span>Читать полностью</span>${tri}</button></div></div>`).join('')}</div>`).join('')}</div></section>
 <section class="sec crS"><h2 class="crT">Практика и стажировки</h2>
  <div class="bn crR1"><a class="accent" href="#projects/emp"><div class="bnV"><b>50+</b>${ARW}</div><span>компаний-партнёров: реальные проекты в течение 7 семестров</span></a>
-  <div class="w2 crTl"><div><div class="t">Практики по семестрам</div><div class="crSub">Проектный практикум — с 1-го семестра</div></div>
+  <div class="w2 crTl"><div><div class="t">Практики по семестрам</div>${prjSub()}</div>
    <div class="crSem">${[1,2,3,4,5,6,7,8].map(n=>`<div><div class="h">${n} сем.</div><i class="${PRC[n]?'on':''}"></i><div class="p">${PRC[n]||''}</div></div>`).join('')}</div></div></div></section>
 <section class="crS crTb"><div class="crTbl">${[
   ['<b>2 диплома</b>: УрФУ и партнёрской бизнес-школы — KEDGE (Франция), Пфорцхайм (Германия) или Загреб (Хорватия)',L(SRC+'pages/double/','Второй диплом')],
