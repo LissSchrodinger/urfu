@@ -1335,6 +1335,11 @@ button.kcS[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--color-border-foc
 @keyframes tsInM{from{transform:translateY(16px);opacity:0}}
 @media (max-width:767px){.tst{left:var(--spacing-16);right:var(--spacing-16);transform:none;bottom:calc(var(--spacing-16) + env(safe-area-inset-bottom,0px));height:auto;min-height:56px;padding:var(--spacing-6) var(--spacing-6) var(--spacing-6) var(--spacing-16);gap:var(--spacing-8);white-space:normal;background:var(--color-surface-elevated);-webkit-backdrop-filter:none;backdrop-filter:none;animation-name:tsInM}.tst span{flex:1}.tst .tu{height:44px}}
 @media (prefers-reduced-motion:reduce){.tst{animation:none}}
+/* Выпадающие списки как в Figma (Василиса, 19.12): поле списка 8 и поле строки 8, до текста везде 16; разделитель отдельной строкой; полоса прокрутки 4 в правом поле (SelectScrollbar) */
+html .kcMenu,html .pop{padding:var(--spacing-8)}
+html .kcOp,html .pop button,html .vC .pop button{padding:var(--spacing-8)}
+@supports (scrollbar-gutter:stable){@media (hover:hover) and (pointer:fine){html .kcMenu{scrollbar-width:auto;scrollbar-color:auto;scrollbar-gutter:stable;padding-right:0}html .kcMenu::-webkit-scrollbar{width:8px}html .kcMenu::-webkit-scrollbar-track{background:none;margin:var(--spacing-16) 0}html .kcMenu::-webkit-scrollbar-thumb,html .kcMenu::-webkit-scrollbar-thumb:hover{background:var(--color-border-secondary) content-box;border:2px solid transparent;border-radius:var(--radius-full)}}}
+@supports not selector(::-webkit-scrollbar){html .kcMenu{scrollbar-gutter:auto;padding-right:var(--spacing-8);scrollbar-width:thin;scrollbar-color:var(--color-border-secondary) transparent}}
 </style><script>
 /* v51 (Василиса 12.11): предметы ЕГЭ — тремя буквами во всех видах; полный список с баллами — по «i». Третий вид — таблица. */
 const SH51={'Русский язык':'Рус','Математика':'Мат','Информатика':'Инф','Физика':'Физ','Обществознание':'Общ','История':'Ист','Иностранный язык':'ИнЯ','Химия':'Хим','Биология':'Био','География':'Гео','Литература':'Лит','Творческое':'Твр'};

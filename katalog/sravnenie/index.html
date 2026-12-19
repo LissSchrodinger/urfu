@@ -518,7 +518,15 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
 .ufS{gap:var(--spacing-8)}.ufS a{display:inline-flex;align-items:center;gap:10px}.ufS svg{flex:none;width:24px;height:24px}
 
 @media (max-width:767px){.ufS{grid-template-columns:173px 150px;column-gap:var(--spacing-12);row-gap:var(--spacing-12)}}
-
+/* Выпадающие списки как в Figma (Василиса, 19.12): поле списка 8 и поле строки 8, до текста везде 16; разделитель отдельной строкой; полоса прокрутки 4 в правом поле (SelectScrollbar) */
+html .lp,html .pop:not(.add){padding:var(--spacing-8)}
+html .lp button,html .pop:not(.add) .ck{padding:var(--spacing-8)}
+html .pop:not(.add) h3{margin:0;padding:var(--spacing-8) var(--spacing-8) 0}
+html .pop:not(.add) h3:not(:first-child){padding-top:var(--spacing-16)}
+html .pop .reset{position:relative;isolation:isolate;display:block;width:100%;box-sizing:border-box;margin:0 0 calc(-1*var(--spacing-8))!important;padding:25px var(--spacing-8) 16px!important;border:0!important;border-radius:0!important;background:var(--color-surface-primary)!important;font-size:14px;line-height:20px;text-align:left}
+html .pop .reset::before{content:"";position:absolute;left:var(--spacing-8);right:var(--spacing-8);top:var(--spacing-8);height:1px;background:var(--color-border-primary)}
+html .pop .reset::after{content:"";position:absolute;z-index:-1;inset:17px 0 var(--spacing-8);border-radius:var(--radius-8);transition:background .2s}
+html .pop .reset:hover:not(:disabled)::after{background:var(--color-surface-hover)}
 </style></head>
 <body>
 <header class="hA">
