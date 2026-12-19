@@ -1734,6 +1734,23 @@ html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}
 html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}
 html .nhP .v{text-align:left}
 }
+/* 19.12 (Василиса): шапка программы на планшете и 1024 — до 1280 окно программы во всю ширину, институт и карточка приёма под ним; в карточке две колонки: формы | экзамены и проходной, кнопки снизу. Причина: колонка 460 сжимала окно, название обрезалось */
+@media (min-width:768px) and (max-width:1279px){
+html:not([data-head=old]) .p5r{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+html:not([data-head=old]) .p5r>.p5w{grid-column:1;grid-row:auto;min-height:400px}
+html:not([data-head=old]) .p5r>.qx{grid-column:1;grid-row:auto}
+html:not([data-head=old]) .p5r>.p5s{grid-column:1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:var(--spacing-40)}
+html .p5s>.p5fm{grid-column:1;grid-row:1/4;margin:0;align-self:start}
+html .p5s>h3.qh:not(.nhF){grid-column:2;grid-row:1;margin-top:0}
+html .p5s>.qe{grid-column:2;grid-row:2}
+html .p5s>.nhP{grid-column:2;grid-row:3;align-self:start}
+html .p5s>.p5a{grid-column:1/-1;grid-row:4;margin-top:0}
+html .p5s>.p5a .p5b2{flex:none}
+}
+@media (min-width:768px) and (max-width:1023px){html .p5w h1{font:600 48px/56px var(--font-family-base)}html .pjPH{font-weight:600}
+html .p5fm button .nr{flex-wrap:wrap;column-gap:var(--spacing-12);row-gap:var(--spacing-2)}html .p5fm button .nr>b,html .p5fm button .nr .k{white-space:nowrap}
+html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}html .nhP .v{text-align:left}}
+@media (min-width:1024px) and (max-width:1279px){html .sec.mK{grid-template-columns:minmax(0,1fr)}html .mK .fq{padding:var(--spacing-24) 0 0}}
 /* 13.12: от подчёркивания таба до содержимого видно 40 (десктоп, планшет) и 32 (телефон): 16 внутри полосы + отступ страницы. Табы принадлежат содержимому, поэтому зазор меньше отступа между разделами */
 #pages>.page{padding-top:var(--spacing-24)}
 @media (max-width:767px){#pages>.page{padding-top:var(--spacing-16)}}
