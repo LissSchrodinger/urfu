@@ -1362,15 +1362,16 @@ html .opMore svg.tri,html .more svg.tri{width:10px;height:7px;fill:currentColor;
 .svQ p{margin:0;font:var(--text-title-m);font-weight:500}
 .svQ footer{margin-top:var(--spacing-12);font:var(--text-body-s);color:var(--color-text-tertiary)}
 .svI{display:block;margin:var(--spacing-32) 0;max-width:100%;border-radius:var(--radius-20)}
-.svG{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-12);margin:var(--spacing-32) 0}
-.svG img{width:100%;aspect-ratio:4/3;border-radius:var(--radius-20);object-fit:cover;background:var(--color-surface-primary)}
+/* Галерея как ImageGrid в Figma: зазор 8, радиус 16; 3 в ряд, 5 как 2+3, дальше повтор (Василиса, 20.12) */
+.svG{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-8);margin:var(--spacing-32) 0}.svG img{grid-column:span 3}.svG:has(img:nth-child(5)) img:nth-child(5n+3),.svG:has(img:nth-child(5)) img:nth-child(5n+4),.svG:has(img:nth-child(5)) img:nth-child(5n),.svG:has(img:nth-child(3):last-child) img{grid-column:span 2}
+.svG img{width:100%;aspect-ratio:4/3;border-radius:var(--radius-16);object-fit:cover;background:var(--color-surface-primary)}
 .svG img.c{object-fit:contain}
 .svTb{margin:var(--spacing-24) 0 var(--spacing-32);border-radius:var(--radius-20);background:var(--color-surface-primary);overflow-x:auto}
 .svTb table{width:100%;border-collapse:collapse;font:var(--text-body-s)}
 .svTb td{padding:var(--spacing-12) var(--spacing-20);vertical-align:top;text-align:left;box-shadow:inset 0 -1px 0 var(--color-border-primary);width:50%}
 .svTb tr:last-child td{box-shadow:none}
 .svTb td p{margin:0}
-@media (max-width:767px){.svG{grid-template-columns:1fr}.svT h3,.svT h4{margin-top:var(--spacing-48)}}
+@media (max-width:767px){.svG{display:flex;flex-direction:column}.svT h3,.svT h4{margin-top:var(--spacing-48)}}
 
 /* ── Подвал (05.12, содержание — подвал programms.edu.urfu.ru) */
 .page{padding-bottom:0}
