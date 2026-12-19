@@ -644,9 +644,14 @@ mark{background:color-mix(in srgb,var(--pc) var(--tint-ds-hover),transparent)}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--spacing-12)}
 .kd{background:var(--_surface);border-radius:var(--radius-20);padding:var(--spacing-20) var(--spacing-12) var(--spacing-12) 22px;display:flex;flex-direction:column;gap:var(--spacing-12)}
 .kd > b{font-weight:500;font-size:18px;line-height:24px;letter-spacing:-.01em;padding-right:var(--spacing-10)}
-.empty3{background:var(--_surface);border-radius:var(--radius-20);padding:var(--spacing-40) var(--spacing-24);display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-16);color:var(--color-text-secondary)}
-.empty3 p{margin:0}
-.empty3 .btn3{width:auto;height:40px;padding:0 var(--spacing-16);font-size:14px;line-height:20px}
+/* 20.12: EmptyState и «Прошлые наборы» как в Figma (1614:4272) */
+.empty3{min-height:328px;box-sizing:border-box;padding:var(--spacing-64) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-16);text-align:center}
+.empty3 svg{color:var(--color-text-hint)}.empty3 .et{display:flex;flex-direction:column;gap:var(--spacing-4)}.empty3 .et b{font:500 24px/32px var(--font-family-base);color:var(--color-text-primary)}.empty3 .et span{font:400 16px/24px var(--font-family-base);color:var(--color-text-secondary)}
+.empty3 button{all:unset;cursor:pointer;font:600 14px/20px var(--font-family-base);color:var(--color-track-accent)}.empty3 button:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:4px;border-radius:var(--radius-6,6px)}
+.pastH{font:500 18px/24px var(--font-family-base);color:var(--color-text-secondary);margin:0;padding:var(--spacing-12) 0}
+.pastB{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:48px;margin-top:var(--spacing-8);border-radius:var(--radius-12);box-shadow:inset 0 0 0 1px var(--color-border-secondary);font:600 14px/20px var(--font-family-base);color:var(--color-text-primary);text-align:center}.pastB:hover{background:var(--color-surface-hover)}.pastB:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+.pastL{display:inline-flex;align-items:center}
+.pastT{display:inline-flex;align-items:center;height:24px;padding:0 var(--spacing-8);margin-left:var(--spacing-8);border-radius:var(--radius-8);background:var(--color-surface-secondary);font:500 12px/16px var(--font-family-base);color:var(--color-text-secondary);white-space:nowrap}
 .tray{position:fixed;z-index:30;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:var(--spacing-12);height:56px;padding:0 var(--spacing-8) 0 var(--spacing-20);border-radius:var(--radius-20);background:var(--color-surface-glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--effect-shadow-l);font-size:14px;font-weight:500;animation:tr .45s cubic-bezier(.2,.8,.2,1) both;white-space:nowrap;line-height:20px}
 @keyframes tr{from{transform:translate(-50%,16px);opacity:0}}
 .tray b{min-width:22px;height:22px;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--color-text-primary);color:var(--color-bg-primary);font:600 12px/1 var(--font-family-base);font-variant-numeric:tabular-nums;margin-left:-4px}
@@ -949,10 +954,6 @@ html[data-hv] .rp{transition:none!important}
 .p5f em{flex:none;font:500 12px/16px var(--font-family-base);font-style:normal;color:var(--color-text-tertiary)}
 .p5x.p5g{display:block;line-height:36px}
 .p5g i{display:inline-flex;vertical-align:middle;margin-right:var(--spacing-6)}
-.p5go{font:500 14px/20px var(--font-family-base);color:var(--color-text-secondary);margin-left:var(--spacing-4)}
-.p5go .p5gs{color:var(--color-text-primary);cursor:default}
-.p5go u{text-decoration:none;font-weight:600}
-.p5go .p5gd{margin:0 var(--spacing-6);color:var(--color-text-tertiary)}
 .p5l a.p5cl{display:inline-flex;justify-content:flex-start;align-items:center;gap:var(--spacing-8)}
 .p5cl .p5ai{color:var(--lv);transition:transform .2s}
 .p5l a.p5cl:hover{color:var(--color-text-primary);text-decoration:underline dotted;text-underline-offset:4px}
@@ -2006,6 +2007,10 @@ const progW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'программа':a
 const qm=p=>!S.q||(p.n+' '+p.dir).toLowerCase().includes(S.q.toLowerCase());
 const passF=(p,ex)=>{for(const k in S.f)if(k!==ex&&S.f[k].length&&!S.f[k].includes(p[k]))return false;return true};
 const cnt=(k,v)=>DATA[KEYS[cp]].filter(p=>p[k]===v&&lvOn(p)&&qm(p)&&passF(p,k)).length;
+/* 20.12: программы прошлых наборов в поиске, как в Figma (1614:4272): 9802 и 9861, места на сайте УрФУ не указаны */
+const PAST=[{n:'Прикладной анализ данных',code:'09.04.02',dir:'09.04.02 Информационные системы и технологии',inst:'ИРИТ-РтФ',yrs:'2019–2025'},{n:'Перспективные конструкционные материалы и высокоэффективные технологии',code:'22.04.01',dir:'22.04.01 Материаловедение и технологии материалов',inst:'ИНМиТ',yrs:'2019–2025'}].map((p,j)=>({...p,id:'past'+j,past:1,pi:1,g:'dip',lv:'Магистратура',form:'',lang:'',bud:'—',paid:'—',area:areaOf(p.code)}));
+let pastOpen='';
+const pastFor=()=>S.q&&S.year==='2026'?PAST.filter(p=>p.pi===cp&&lvOn(p)&&qm(p)&&passF(p)).map(p=>({p,ev:null})):[];
 function rowsFor(){const eg=egeSt();const rows=DATA[KEYS[cp]].filter(p=>lvOn(p)&&qm(p)&&passF(p)).map(p=>({p,ev:eg?evalP(p,eg):null}));if(eg)rows.sort((a,b)=>a.ev[0]-b.ev[0]||b.ev[2]-a.ev[2]);return rows}
 // разметка
 const CHV='<svg class="chv" width="12" height="12" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2039,7 +2044,7 @@ function sync(){
   const rows=rowsFor().filter(r=>!(r.ev&&r.ev[0]>1)),n=rows.length;$('#cn').textContent=n+' '+(eg?plural(n):progW(n));$('#dwgo').textContent='Показать '+rows.length+' '+progW(rows.length).replace(/а$/,'у');
   $$('[data-vw]').forEach(b=>{const on=b.dataset.vw===S.view;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   const st=ev=>{if(!ev||ev[0]===4)return '';const c=ev[0]===0?'ok':ev[0]<=2?'warn':'no';return `<span class="st st-${c}">${ev[0]===0&&!exScored()?'Подходит по твоим предметам':ev[1].replace(/^✓\s*/,'')}</span>`};
-  const cb=p=>{const on=S.cmp.includes(p.id),full=!on&&S.cmp.length>=5,tp=on?'Убрать из сравнения':full?'Сравнить можно до 5 программ. Убери одну, чтобы добавить другую':'Сравнить';return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="${on}"${full?' aria-disabled="true"':''} data-tip="${tp}" aria-label="${tp}">${CMP}</button>`};
+  const cb=p=>{if(p.past)return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="false" aria-disabled="true" data-tip="Сравнивать можно только программы текущего набора" aria-label="Сравнивать можно только программы текущего набора">${CMP}</button>`;const on=S.cmp.includes(p.id),full=!on&&S.cmp.length>=5,tp=on?'Убрать из сравнения':full?'Сравнить можно до 5 программ. Убери одну, чтобы добавить другую':'Сравнить';return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="${on}"${full?' aria-disabled="true"':''} data-tip="${tp}" aria-label="${tp}">${CMP}</button>`};
   const inst=p=>`<span data-tip="${INSTN[p.inst]||''}" tabindex="0">${p.inst}</span>`;
   const ege=p=>EX51(p,REQ,egeSt());
   const dn=p=>p.dir.slice(p.code.length+1);
@@ -2047,11 +2052,14 @@ function sync(){
   const dl=p=>{const d=hl(p.dir);return S.q&&d.includes('<mark')&&!hl(p.n).includes('<mark')?`<small>${d}</small>`:''};
   const pl=p=>`<span>${p.bud} бюджетных</span><span>${p.paid} платных</span>`;
   const ls=$('#ls');
-  if(!rows.length)ls.innerHTML=`<div class="empty3"><p>Ничего не нашлось. Попробуй другое название или код направления.</p><button type="button" class="btn3" data-reset>Сбросить всё</button></div>`;
-  else if(S.view==='grid')ls.innerHTML=T51(rows,{hl,cb,inst,ege,st});
-  else if(S.view==='table'&&!matchMedia('(max-width:767px)').matches)ls.innerHTML=`<div class="tbl t29 t4">${rows.map(({p,ev})=>`<div class="tr${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></span><div class="r4t"><div class="tn"><small class="k25d">${hl(p.dir)}</small><b>${hl(p.n)}</b></div><div class="r4m"><span class="k25l" data-lvn="${p.lv}">${p.lv}</span>${PL51(ev)||'<span></span>'}${cb(p)}</div></div><div class="r4b">${p.g==='school'?`<div class="r4e">${ege(p)}${st(ev)}</div>`:''}<div class="k25r r4f"><div><span>Бюджет</span><b>${p.bud}</b></div><div><span>Платно</span><b>${p.paid}</b></div><div><span>Институт</span><b class="ti">${inst(p)}</b></div></div></div></div>`).join('')}</div>`;
-  else ls.innerHTML=`<div class="grid3 k25" data-kv="B">${rows.map(({p,ev})=>{const r=REQ[p.n+'|'+p.code];let ex='';if(p.g==='school'){if(!r)ex='<span class="k25n">Баллы на 2026 ещё не опубликованы</span>';else{const [a,b]=r.split('|');const nm=x=>x.split(',').map(t=>t.split(':')[0]);ex=nm(a).map(t=>SH51[t]||t).join(', ')+(b?` <span class="k25t" data-tip="${nm(b).join(' / ')}" tabindex="0">+ 1 на выбор</span>`:'')}}
-return `<div class="kd k25c${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></span><div class="k25h"><span class="k25l" data-lvn="${p.lv}">${p.lv}</span>${PL51(ev)}${cb(p)}</div><small class="k25d">${hl(p.dir)}</small><b class="k25ti">${hl(p.n)}</b>${p.g==='school'?`<div class="k25ex">${ege(p)}</div>`:''}${st(ev)}<div class="k25f">${p.g==='school'?`<div class="k25e"><span>Экзамены</span><b>${ex}</b></div>`:''}<div class="k25r"><div><span>Бюджет</span><b>${p.bud}</b></div><div><span>Платно</span><b>${p.paid}</b></div><div><span>Институт</span><b class="ti">${inst(p)}</b></div></div></div></div>`}).join('')}</div>`;
+  const view=rows=>{if(S.view==='grid')return T51(rows,{hl,cb,inst,ege,st});
+  if(S.view==='table'&&!matchMedia('(max-width:767px)').matches)return `<div class="tbl t29 t4">${rows.map(({p,ev})=>`<div class="tr${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></span><div class="r4t"><div class="tn"><small class="k25d">${hl(p.dir)}</small><b>${hl(p.n)}</b></div><div class="r4m"><span class="k25l" data-lvn="${p.lv}">${p.lv}</span>${PL51(ev)||'<span></span>'}${cb(p)}</div></div><div class="r4b">${p.g==='school'?`<div class="r4e">${ege(p)}${st(ev)}</div>`:''}<div class="k25r r4f"><div><span>Бюджет</span><b>${p.bud}</b></div><div><span>Платно</span><b>${p.paid}</b></div><div><span>Институт</span><b class="ti">${inst(p)}</b></div></div></div></div>`).join('')}</div>`;
+  else return `<div class="grid3 k25" data-kv="B">${rows.map(({p,ev})=>{const r=REQ[p.n+'|'+p.code];let ex='';if(p.g==='school'){if(!r)ex='<span class="k25n">Баллы на 2026 ещё не опубликованы</span>';else{const [a,b]=r.split('|');const nm=x=>x.split(',').map(t=>t.split(':')[0]);ex=nm(a).map(t=>SH51[t]||t).join(', ')+(b?` <span class="k25t" data-tip="${nm(b).join(' / ')}" tabindex="0">+ 1 на выбор</span>`:'')}}
+return `<div class="kd k25c${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></span><div class="k25h"><span class="k25l" data-lvn="${p.lv}">${p.lv}</span>${PL51(ev)}${cb(p)}</div><small class="k25d">${hl(p.dir)}</small><b class="k25ti">${hl(p.n)}</b>${p.g==='school'?`<div class="k25ex">${ege(p)}</div>`:''}${st(ev)}<div class="k25f">${p.g==='school'?`<div class="k25e"><span>Экзамены</span><b>${ex}</b></div>`:''}<div class="k25r"><div><span>Бюджет</span><b>${p.bud}</b></div><div><span>Платно</span><b>${p.paid}</b></div><div><span>Институт</span><b class="ti">${inst(p)}</b></div></div></div></div>`}).join('')}</div>`;};
+  const pr=pastFor(),pOn=pr.length&&pastOpen===S.q;
+  const pastV=()=>{let i=0;return `<h4 class="pastH">Прошлые наборы (${pr.length})</h4>`+view(pr).replace(/(<span class="k25l"[^>]*>[^<]*<\/span>)/g,m=>`<span class="pastL">${m}<span class="pastT">Набор ${pr[i++].p.yrs}</span></span>`)};
+  const emp=(t,x,a)=>`<div class="empty3"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div class="et"><b>${t}</b><span>${x}</span></div>${a}</div>`;
+  ls.innerHTML=(rows.length?view(rows):pr.length?(pOn?'':emp('В наборе 2026 ничего не нашлось',`${pr.length%10===1&&pr.length%100!==11?'Нашлась':'Нашлось'} ${pr.length} ${progW(pr.length)} прошлых наборов.`,'<button type="button" data-past>Показать</button>')):emp('Ничего не нашлось','Попробуй другое название или код направления.','<button type="button" data-reset>Сбросить всё</button>'))+(pOn?pastV():rows.length&&pr.length?`<button type="button" class="pastB" data-past>Ещё ${pr.length} в прошлых наборах</button>`:'');
   const tr=$('#tray');tr.hidden=!S.cmp.length;tr.querySelector('b').textContent=S.cmp.length}
 function fin(){$$('.fbw').forEach(w=>{const on=S.pop===w.dataset.fbw;w.querySelector('.fpop').hidden=!on;const b=w.querySelector('.fb');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
   $$('.gh[data-g]').forEach(b=>b.setAttribute('aria-expanded',!!S.og[b.dataset.g]));$('#drawer').hidden=$('#dws').hidden=!S.drawer}
@@ -2063,6 +2071,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.matches('.exv'))ret
 document.addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-unex]')){const x=b.dataset.unex;if(S.ex[x])S.ex[x].on=false;drawEge();sync()}
   else if(b=t.closest('[data-lvx]')){const j=+b.dataset.lvx;if(offs.has(j))offs.delete(j);else if(offs.size<PATHS[cp].lv.length-1)offs.add(j);draw2()}
+  else if(t.closest('[data-past]')){pastOpen=S.q;draw2()}
   else if(b=t.closest('.fo[data-f]')){const k=b.dataset.f,v=b.dataset.v;if(k==='year')S.year=v;else{const a=S.f[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}draw2()}
   else if(b=t.closest('[data-ex]')){const x=b.dataset.ex;if(!LOCK.includes(x)){const c=S.ex[x]||(S.ex[x]={on:false,v:''});c.on=!c.on;drawEge();sync()}}
   else if(t.closest('[data-exadd]')){S.exAdd=!S.exAdd;drawEge()}
