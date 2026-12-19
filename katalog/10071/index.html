@@ -1973,7 +1973,7 @@ html .pjPg{min-width:36px;height:36px}
 @media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnN{grid-area:3/1;margin-top:var(--spacing-24)}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px}}
 
 /* ── «Содержание»: «Преимущества программы» бенто на 4 карточки (Василиса, 19.12): белые карточки чередуются с «Майнорами» без подложки */
-.bn.adv b{font-variant-numeric:normal}
+.bn.adv b{font-variant-numeric:normal}.bn.adv .w2 span{max-width:72ch}
 @media (min-width:768px) and (max-width:1199px){.bn.adv .w2{grid-column:auto}.bn.adv .h2{grid-row:auto}.bn.adv b{font:var(--text-display-xs);font-weight:600}}
 /* ── «Обзор»: «Изучай больше», виды выбора строками, заголовок сбоку (Василиса, 19.12). При наведении градиент «Маршрута» сверху и снизу строки */
 .sec.chO,.chO+.sec{margin-top:var(--spacing-120)}@media (max-width:767px){.sec.chO,.chO+.sec{margin-top:var(--spacing-96)}}
@@ -2150,9 +2150,9 @@ const PLAN_ON=false;
 const CH=[['mnDq','Дополнительная квалификация','Получи вторую профессию в рамках основной программы'],['mnOn','Онлайн-курсы','Возможность гибко подойти к своему процессу обучения'],['mnEl','Факультативы','Дополнительно проходи дисциплины, которые тебя сделают более конкурентоспособным']];
 /* «Обзор»: строки ведут в «Содержание» к своему блоку. Набор для бакалавриата и специалитета */
 const CHO=()=>`<section class="sec chO"><div><h2>Изучай <br>больше</h2><p class="chP">Добавляй к основной программе дисциплины и курсы, которые интересны именно тебе</p></div><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
-/* цифры программы, которых нет в «Программе в цифрах»; источник — инфографика на programms.edu.urfu.ru/ru/10071/ */
+/* пример заполнения: цифры с programms.edu.urfu.ru/ru/10071/ (описание и инфографика), подписи наши (Василиса, 19.12). Без повторов «Программы в цифрах» */
 const ADV=()=>`<section class="sec">${SH('Преимущества программы')}
- <div class="bn adv">${[['dark h2',D.stats[1][1][2]],['w2',D.stats[1][1][3]],['',D.stats[2][1][2]],['accent',D.stats[0][1][2]]].map(([c,x])=>`<div class="${c}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></section>`;
+ <div class="bn adv">${[['dark h2','7','семестров работаешь над реальными проектами вместе с компаниями'],['w2','4','профессиональных стандарта в основе программы: бизнес-аналитика, ВЭД, инвестиционные проекты и аудит'],['','&gt;10','бизнес-симуляторов и игр, где можно ошибаться и пробовать снова'],['accent','30%','преподавателей — практики: учат тому, что делают сами']].map(([c,b,t])=>`<div class="${c}"><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>`;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const far=!document.getElementById('pg-trajectories').classList.contains('on');if(far)go('trajectories');const b=document.getElementById(a.dataset.jump),h=b.querySelector('h2');b.scrollIntoView({behavior:far||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true})});
 P.trajectories=()=>{const Y=[0,1,2,3];
  const disc=d=>`<div class="dis" data-k="${d[2]}" data-e="${d[3]}" style="--c:var(--color-track-${d[2]})"><i class="k"></i><span>${d[0]}${d[4]?`<span class="o">, по выбору</span>`:''}</span><span class="e ${d[3]?'on':''}" ${d[3]?'data-tip="Читается на английском"':''}>EN</span><span class="z">${d[1]??'—'}</span></div>`;
