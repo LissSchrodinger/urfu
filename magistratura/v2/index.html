@@ -217,7 +217,7 @@ button.btn{border:0;font-family:Golos;cursor:pointer}
   --color-surface-hover-on-sunken:var(--p-white-a55);/* наведение в сегменте на сиреневой подложке */
   --color-surface-hover-tint:var(--p-violet-70-a5);      /* наведение на строку отзыва */
   --effect-shadow-s:0 1px 4px var(--p-indigo-100-a6),0 1px 2px var(--p-indigo-100-a6); /* активная кнопка сегмента (как в каталоге) */
-  --effect-shadow-m:0 18px 44px -12px var(--p-indigo-100-a28),0 0 0 1px var(--p-indigo-100-a6);
+  --effect-shadow-m:0 18px 44px -12px var(--p-indigo-100-a28);
   --effect-shadow-sticky:0 24px 40px -24px var(--p-indigo-100-a30);
   --effect-shadow-l:0 0 0 1px var(--p-white-a8),0 40px 120px -30px var(--p-night-a80);
   --effect-shadow-float:0 0 0 1px var(--p-white-a16),0 16px 40px -12px var(--p-night-a60);
@@ -543,7 +543,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .ddb.set{box-shadow:inset 0 0 0 1.5px var(--color-fill-accent)}
 .ddb:focus-visible{outline:2px solid var(--color-fill-accent);outline-offset:2px}
 .dd.on .ddb svg{transform:rotate(180deg)}
-.ddp{position:absolute;top:calc(100% + 8px);left:0;z-index:20;min-width:100%;width:max-content;max-width:440px;max-height:340px;overflow:auto;background:var(--color-surface-primary);border-radius:16px;padding:6px;box-shadow:var(--effect-shadow-m);display:none;scrollbar-width:thin}
+.ddp{position:absolute;top:calc(100% + 8px);left:0;z-index:20;min-width:100%;width:max-content;max-width:440px;max-height:360px;overflow:auto;background:var(--color-surface-primary);border-radius:16px;padding:10px 6px;box-shadow:var(--effect-shadow-m);display:none;scrollbar-width:thin}
 .dd.on .ddp{display:block;animation:up .25s cubic-bezier(.2,.7,.2,1)}
 .ddp button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:8px 12px;border-radius:8px;font:400 14px/20px Golos;color:var(--color-text-primary);cursor:pointer}
 .ddp button:hover{background:var(--color-surface-hover)}
@@ -597,7 +597,7 @@ mark{background:var(--color-highlight-on-contrast);color:inherit;border-radius:2
 .ddp .cbx{flex:none;width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--color-border-control);display:grid;place-items:center;transition:background .15s,box-shadow .15s}
 .ddp button[aria-selected=true]{color:var(--color-text-primary);font-weight:400}
 .ddp button[aria-selected=true] .cbx{background:var(--color-fill-accent);box-shadow:none}
-.ddp .ddr{color:var(--color-text-accent)!important;font-weight:500!important;border-top:1px solid var(--color-border-primary)!important;border-radius:0 0 8px 8px!important;margin-top:4px}
+.ddp .ddr{color:var(--color-text-secondary)!important;font-weight:500!important;border-top:1px solid var(--color-border-primary)!important;border-radius:0!important;margin:8px 0 -10px;padding:16px 12px;position:sticky;bottom:-10px;background:var(--color-surface-primary)!important}.fsh-b .ddp .ddr{position:static}.ddp .ddr:hover{color:var(--color-text-primary)!important}
 /* выбранное — плашками над списком */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .chips[hidden]{display:none}
@@ -1742,7 +1742,7 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 .cbox .csb:focus-visible,.cbox .csb[aria-expanded=true]{outline:none;box-shadow:inset 0 0 0 1px var(--color-text-primary)}
 .cbox .cfl.bad .csb,.cbox .cfl.bad .csb:hover{box-shadow:inset 0 0 0 1px var(--color-border-danger)!important}
 .cbox .csw svg{transition:transform .3s}.cbox .csb[aria-expanded=true]+svg{transform:rotate(180deg)}
-.csl{position:fixed;z-index:520;box-sizing:border-box;margin:0;padding:6px;list-style:none;background:var(--color-surface-primary);border-radius:16px;box-shadow:var(--effect-shadow-m);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+.csl{position:fixed;z-index:520;box-sizing:border-box;margin:0;padding:10px 6px;list-style:none;background:var(--color-surface-primary);border-radius:16px;box-shadow:var(--effect-shadow-m);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
 .csl.on{opacity:1;transform:none}
 .csl[hidden],.cslo[hidden]{display:none!important}
 .csl li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;font:400 16px/24px Golos;color:var(--color-text-primary);cursor:pointer}
