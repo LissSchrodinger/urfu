@@ -1350,9 +1350,6 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 @media (max-width:760px){.lsK{padding:var(--spacing-4)}.lsKc{padding:var(--spacing-16);gap:var(--spacing-12)}.lsKc .md{width:48px;height:48px}.lsKc b{font:var(--text-heading-m);font-weight:600}.lsKc i{font:var(--text-body-s);white-space:normal}.lsKc[aria-pressed=true]::after{display:none}.lsBox{padding:0 var(--spacing-16) var(--spacing-8);border-radius:var(--radius-20)}.lsBar{padding-top:var(--spacing-20)}}
 
 #fi,#fp{max-width:240px}#fs{max-width:none}
-/* медали полупрозрачны внутри — на тёмной теме подкладываем светлый круг */
-[data-theme=dark] .md{border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 86%,transparent 88%)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .md{border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 86%,transparent 88%)}}
 @media (max-width:760px){.lsK{grid-template-columns:1fr}.lsKc{flex-direction:row;align-items:center;gap:var(--spacing-12);padding:var(--spacing-12) var(--spacing-16)}.lsKc .md{width:40px;height:40px}.lsKc>span{flex:1;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:var(--spacing-12)}.lsKc b{font:var(--text-title-l);font-weight:600}.lsKc i{margin:0;white-space:nowrap;font:var(--text-body-m);font-weight:500}.lsKc+.lsKc::before,.lsKc:nth-child(3)::before{display:block;left:var(--spacing-16);right:var(--spacing-16);top:0;bottom:auto;width:auto;height:1px}.lsMeta{flex-direction:column;gap:var(--spacing-4)}.lsT td:first-child{padding-left:0}}
 /* 18.12, «вау» */
 @keyframes mdIn{0%{opacity:0;transform:translateY(-24px) scale(.4) rotate(-50deg)}60%{opacity:1;transform:translateY(4px) scale(1.08) rotate(8deg)}100%{transform:none}}
@@ -1527,8 +1524,6 @@ html .tSh>.pjX{margin:var(--spacing-12) var(--spacing-12) -44px auto}
 .lsT td.lsM .md:nth-child(1){z-index:4}.lsT td.lsM .md:nth-child(2){z-index:3}.lsT td.lsM .md:nth-child(3){z-index:2}.lsT td.lsM .md:nth-child(4){z-index:1}
 .lsT td.lsM,.lsT th:nth-child(2){width:130px}
 @media (max-width:760px){.lsT td.lsM,.lsT th:nth-child(2){width:auto}.lsT td.lsM .md+.md{margin-left:-9px}}
-/* 18.12 (Василиса): медали полупрозрачные и просвечивают внахлёст — сплошной круг под каждой */
-.md{border-radius:50%;background:radial-gradient(circle closest-side,#fff 0 86%,transparent 88%)}
 /* 18.12 (Василиса, правка в Figma): больше воздуха в шапке, отступ до таблицы, шапка таблицы */
 .lsHero{padding-block:calc(var(--spacing-48) + var(--spacing-28)) calc(var(--spacing-64) + var(--spacing-16))}
 @media (min-width:761px){.lsMain .lsF{margin-bottom:var(--spacing-32)}}
