@@ -1974,6 +1974,23 @@ html .pjPg{min-width:36px;height:36px}
 /* ── «Содержание»: «Преимущества программы» (Василиса, 19.12): цифры и четыре вида выбора; стрелка вниз — переход к блоку ниже на этой же вкладке */
 .bn>a:not([class]){background:var(--color-surface-primary)}
 .adv .bnV .t{font:var(--text-title-l);font-weight:600;color:var(--color-text-primary);max-width:none}
+/* ── «Обзор»: «Выбор студента» строками, заголовок сбоку (Василиса, 19.12). При наведении градиент «Маршрута» сверху и снизу строки */
+.chO{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--spacing-32) var(--spacing-20)}
+.chO h2{font:var(--text-heading-l);font-weight:600;letter-spacing:-.03em}
+.chO li{border-top:1px solid var(--color-border-secondary)}.chO li:last-child{border-bottom:1px solid var(--color-border-secondary)}
+.chO ul{list-style:none;margin:0;padding:0}
+.chO a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px) var(--spacing-32);gap:var(--spacing-24);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;color:var(--color-text-primary);text-decoration:none;transition:opacity .3s}
+.chO a::before,.chO a::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--mn-1),var(--mn-2),var(--mn-3));transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.chO a::before{top:-1px}.chO a::after{bottom:-1px}
+.chO b{font:var(--text-heading-s);font-weight:600;letter-spacing:-.01em}
+.chO a span{font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
+.chO svg{width:var(--spacing-32);height:var(--spacing-32);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.chO a:focus-visible{outline:2px solid var(--color-track-first-link);outline-offset:2px}
+.chO a:focus-visible::before,.chO a:focus-visible::after{transform:none}
+@media (hover:hover){.chO a:hover::before,.chO a:hover::after{transform:none}.chO a:hover svg{transform:translateX(var(--spacing-4))}.chO ul:has(a:hover) a:not(:hover){opacity:.45}}
+@media (max-width:1199px){.chO{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.chO{row-gap:var(--spacing-24)}.chO h2{font:var(--text-heading-s);font-weight:600}.chO a{grid-template-columns:minmax(0,1fr) var(--spacing-24);gap:var(--spacing-8) var(--spacing-16);min-height:0;padding:var(--spacing-20) 0}.chO a span{grid-column:1}.chO svg{grid-column:2;grid-row:1/3;width:var(--spacing-24);height:var(--spacing-24)}.chO b{font:var(--text-title-l);font-weight:600}}
+@media (prefers-reduced-motion:reduce){.chO a,.chO a::before,.chO a::after,.chO svg{transition:none}}
 .adv>a:focus-visible{outline:2px solid var(--color-track-first-link);outline-offset:2px}
 .adv>a .bnA{transition:transform .25s}.adv>a:hover .bnA{transform:translateY(var(--spacing-4))}
 .adv .accent .bnA{color:var(--color-track-first-on-highlight)}
@@ -2126,16 +2143,18 @@ P.overview=()=>{const ct=[H.tel?`<a href="${telHref(H.tel)}"><svg class="i s" vi
 <li>
 <p>генезис человеческого капитала через поддержку зрелых амбиций.</p>
 </li>
-</ul></div><button type="button" class="opMore" aria-expanded="false"><span>Читать полностью</span><svg class="tri" viewBox="0 0 10 7" aria-hidden="true"><path d="M1.5 1.5h7L5 5.5z"/></svg></button></div></section>`+OV2()};
+</ul></div><button type="button" class="opMore" aria-expanded="false"><span>Читать полностью</span><svg class="tri" viewBox="0 0 10 7" aria-hidden="true"><path d="M1.5 1.5h7L5 5.5z"/></svg></button></div></section>`+OV2()+CHO()};
 
 /* 19.12: учебный план по семестрам скрыт, не удалён (Василиса). Вернуть: PLAN_ON=true */
 const PLAN_ON=false;
 /* виды выбора: тексты из таблицы УрФУ 18.12 (Бак/Спец) */
 const CH=[['mnDq','Дополнительная квалификация','Получи вторую профессию в рамках основной программы'],['mnOn','Онлайн-курсы','Возможность гибко подойти к своему процессу обучения'],['mnEl','Факультативы','Дополнительно проходи дисциплины, которые тебя сделают более конкурентоспособным']];
+/* «Обзор»: строки ведут в «Содержание» к своему блоку. Набор для бакалавриата и специалитета */
+const CHO=()=>`<section class="sec chO"><h2>Выбор студента</h2><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
 const ADV=()=>{const dn='<svg class="bnA" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v14M9 16l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',n=(c,v,t)=>`<div class="${c}"><div class="bnV"><b>${v}</b></div><span>${t}</span></div>`;
  return `<section class="sec">${SH('Преимущества программы')}
  <div class="bn adv">${n('dark h2','&gt;2 000','выпускников в 48+ странах за 30+ лет')}<a class="accent" href="#trajectories" data-jump="mn"><div class="bnV"><b>300+</b>${dn}</div><span>майноров на выбор</span></a>${CH.map(c=>`<a href="#trajectories" data-jump="${c[0]}"><div class="bnV"><span class="t">${c[1]}</span>${dn}</div><span>${c[2]}</span></a>`).join('')}${n('','60%','дисциплин на английском языке')}${n('rings','30%','преподавателей-практиков')}${n('tint','&gt;70','международных партнёров')}</div></section>`};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const b=document.getElementById(a.dataset.jump),h=b.querySelector('h2');b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const far=!document.getElementById('pg-trajectories').classList.contains('on');if(far)go('trajectories');const b=document.getElementById(a.dataset.jump),h=b.querySelector('h2');b.scrollIntoView({behavior:far||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true})});
 P.trajectories=()=>{const Y=[0,1,2,3];
  const disc=d=>`<div class="dis" data-k="${d[2]}" data-e="${d[3]}" style="--c:var(--color-track-${d[2]})"><i class="k"></i><span>${d[0]}${d[4]?`<span class="o">, по выбору</span>`:''}</span><span class="e ${d[3]?'on':''}" ${d[3]?'data-tip="Читается на английском"':''}>EN</span><span class="z">${d[1]??'—'}</span></div>`;
  const sem=i=>`<div class="sem"><div class="hd"><b>${i+1} семестр</b><span class="cap">${D.plan[i][0]} з.е.</span></div>${D.plan[i][1].map(disc).join('')}<div class="pe">+ Физическая культура</div></div>`;
