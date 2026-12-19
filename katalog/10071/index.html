@@ -1713,7 +1713,7 @@ html .p5w{padding:var(--spacing-20) var(--spacing-20) var(--spacing-24)}.p5pl{fl
 .p5a{flex-wrap:wrap}.p5a>:first-child{flex:1 0 100%}.p5a .p5b2{flex:1;min-width:0}
 html .p5r,html:not([data-head=old]) .p5r{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
 html .p5r>.p5w,html:not([data-head=old]) .p5r>.p5w{grid-column:1;grid-row:auto;min-height:0}
-html .p5r>.p5s,html:not([data-head=old]) .p5r>.p5s{grid-column:1;grid-row:auto;padding:var(--spacing-20)}
+html .p5r>.p5s,html:not([data-head=old]) .p5r>.p5s{grid-column:1;grid-row:auto;padding:var(--spacing-16)}
 html .p5r>.qx,html:not([data-head=old]) .p5r>.qx{grid-column:1;grid-row:auto}
 }
 /* 13.12: шапка программы на телефоне — поля 16, теги в строку, формы и проходной без ломки */
@@ -2025,6 +2025,8 @@ html .pjPg{min-width:36px;height:36px}
 .qxM img{height:32px}.qxM button>span{flex:1;min-width:0}
 .qxM .n,.qxM .s{display:block}.qxM .n{font:600 14px/20px var(--font-family-base)}.qxM .s{font:500 12px/16px var(--font-family-base);color:var(--color-text-tertiary)}
 @media (max-width:767px){.qx{flex-wrap:wrap}.qxB{width:100%}}
+/* 19.12 (Василиса): кнопки института и приёма на одной линии: высота 52, поля карточек 16 со всех сторон; у логотипа слева 24, чтобы совпадало с воздухом над ним */
+@media (min-width:768px){.qxB{height:52px;padding:0 var(--spacing-20)}html .p5r>.p5s,html:not([data-head=old]) .p5r>.p5s{padding:var(--spacing-16)}html .p5r>.qx,html:not([data-head=old]) .p5r>.qx{padding:var(--spacing-16) var(--spacing-16) var(--spacing-16) var(--spacing-24)}}
 @media (prefers-reduced-motion:reduce){.qxM,.qxB svg{transition:none}}
 /* типовой блок «цифры списком»: заголовок сбоку, 2–6 пунктов (Василиса, 19.12); Figma: StatBlock 2080:35530 */
 .stB{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-32) var(--spacing-20)}
