@@ -1961,15 +1961,16 @@ html .pjPg{min-width:36px;height:36px}
 :root{--mn-line:var(--p-gray-30);--mn-1:#FF9A3C;--mn-2:#C24A22;--mn-3:#7E2A8A}
 :root[data-theme=dark]{--mn-line:var(--p-gray-60);--mn-2:#DC5F34;--mn-3:#A64DB5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mn-line:var(--p-gray-60);--mn-2:#DC5F34;--mn-3:#A64DB5}}
-.mnT{display:grid;grid-template-columns:minmax(0,640px) auto;justify-content:space-between;align-items:end;gap:var(--spacing-24)}
+.mnT{display:grid;grid-template-columns:minmax(0,640px) auto;justify-content:space-between;align-items:end;gap:0 var(--spacing-24)}
 .mnT h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
 .mnT p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
-.mnT .btn{margin-top:var(--spacing-32)}
+.mnT .btn{grid-area:2/1;justify-self:start;margin-top:var(--spacing-32)}
+.mnN{grid-area:1/2}
 .mnN b{display:block;font:600 120px/108px var(--font-family-base);letter-spacing:-.04em}
-.mnN span{font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
+.mnN span{display:block;font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
 .mnC{display:block;height:520px;margin-top:var(--spacing-24);-webkit-mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent);mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 @media (max-width:1023px){.mnN b{font-size:96px;line-height:88px}}
-@media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnT .btn{justify-self:start}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px}}
+@media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnN{grid-area:3/1;margin-top:var(--spacing-24)}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px}}
 
 /* ── «Содержание»: «Преимущества программы» (Василиса, 19.12): цифры и четыре вида выбора; стрелка вниз — переход к блоку ниже на этой же вкладке */
 .bn>a:not([class]){background:var(--color-surface-primary)}
@@ -2165,7 +2166,7 @@ P.trajectories=()=>{const Y=[0,1,2,3];
 <section class="sec">${SH('Учебный план 2024+','Дисциплины по семестрам, в з.е.',T('docs','УП в документах'))}
  <div class="legend" id="leg">${D.legend.map(l=>`<button class="lg" data-k="${l[0]}" aria-pressed="false" style="--c:var(--color-track-${l[0]})"><i></i>${l[1]}</button>`).join('')}<button class="lg en" data-k="en" aria-pressed="false"><b>EN</b>На английском</button></div>
  <div class="years" id="yrs">${Y.map(y=>`<div class="yr"><div class="yh"><b>${y+1} курс</b><div class="cap">${D.plan[2*y][0]+D.plan[2*y+1][0]} з.е.</div></div>${sem(2*y)}${sem(2*y+1)}</div>`).join('')}</div></section>`:''}
-<section class="sec chT" id="mn"><div class="mnT"><div><h2>Майноры</h2><p>Развивай себя в разных сферах. Например, обучайся на программе «Мировая экономика и международный бизнес» и пройди курс по нейробиологии</p><a class="btn p" href="#" onclick="return false">Смотреть все майноры${ext}</a></div><div class="mnN"><b>300+</b><span>майноров на выбор</span></div></div><canvas class="mnC" role="img" aria-label="Примеры майноров: видеоблогинг, личная эффективность, основы критического мышления, искусственный интеллект в мультимедиа, основы астрономии, искусство публичных выступлений, юридическая поддержка стартапов"></canvas></section>
+<section class="sec chT" id="mn"><div class="mnT"><div><h2>Майноры</h2><p>Развивай себя в разных сферах. Например, обучайся на программе «Мировая экономика и международный бизнес» и пройди курс по нейробиологии</p></div><a class="btn p" href="#" onclick="return false">Смотреть все майноры${ext}</a><div class="mnN"><b>300+</b><span>майноров на выбор</span></div></div><canvas class="mnC" role="img" aria-label="Примеры майноров: видеоблогинг, личная эффективность, основы критического мышления, искусственный интеллект в мультимедиа, основы астрономии, искусство публичных выступлений, юридическая поддержка стартапов"></canvas></section>
 ${CH.map(c=>`<section class="sec chT c" id="${c[0]}"><h2>${c[1]}</h2><p>${c[2]}</p></section>`).join('')}
 <section class="sec">${SH('Второй диплом','Учишься в УрФУ и в зарубежной бизнес-школе — получаешь два диплома',L(SRC+'pages/double/','На сайте программы'))}
  <div class="dbl"><div class="card"><p style="font:var(--text-body-m)">${D.double.txt}</p><div class="steps">${D.double.steps.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
