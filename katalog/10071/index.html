@@ -2012,7 +2012,7 @@ html .pjPg{min-width:36px;height:36px}
 /* типовой блок «цифры списком»: заголовок сбоку, 2–6 пунктов (Василиса, 19.12); Figma: StatBlock 2080:35530 */
 .stB{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-32) var(--spacing-20)}
 /* воздуха вокруг больше, чем у остальных разделов; последний на странице добирает до 160 вместе с отступом футера (Василиса, 19.12) */
-.sec.stB,.stB+.sec{margin-top:var(--spacing-160)}.stB:last-child{padding-bottom:var(--spacing-40)}
+.sec.stB{margin-top:calc(var(--spacing-64) + var(--spacing-64))}.stB+.sec{margin-top:var(--spacing-160)}.stB:last-child{padding-bottom:var(--spacing-40)}
 @media (max-width:1199px){.sec.stB,.stB+.sec{margin-top:var(--spacing-120)}.stB:last-child{padding-bottom:var(--spacing-24)}}
 @media (max-width:767px){.stB:last-child{padding-bottom:var(--spacing-40)}}
 .stB h2{grid-column:span 2;font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
