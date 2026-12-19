@@ -1989,7 +1989,7 @@ html .pjPg{min-width:36px;height:36px}
 .chO a:focus-visible::before,.chO a:focus-visible::after{transform:none}
 @media (hover:hover){.chO a:hover::before,.chO a:hover::after{transform:none}.chO a:hover svg{transform:translateX(var(--spacing-4))}.chO ul:has(a:hover) a:not(:hover){opacity:.45}}
 @media (min-width:1200px) and (max-width:1399px){.chO a{grid-template-columns:minmax(0,1fr) minmax(0,240px) var(--spacing-32)}}
-@media (max-width:1199px){.chO{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1199px){.chO{grid-template-columns:minmax(0,1fr)}.chO h2 br{display:none}}
 @media (max-width:767px){.chO{row-gap:var(--spacing-24)}.chO h2{font:var(--text-heading-s);font-weight:600}.chO a{grid-template-columns:minmax(0,1fr) var(--spacing-24);gap:var(--spacing-8) var(--spacing-16);min-height:0;padding:var(--spacing-20) 0}.chO a span{grid-column:1}.chO svg{grid-column:2;grid-row:1/3;width:var(--spacing-24);height:var(--spacing-24)}.chO b{font:var(--text-title-l);font-weight:600}}
 @media (prefers-reduced-motion:reduce){.chO a,.chO a::before,.chO a::after,.chO svg{transition:none}}
 .adv>a:focus-visible{outline:2px solid var(--color-track-first-link);outline-offset:2px}
@@ -2151,7 +2151,7 @@ const PLAN_ON=false;
 /* виды выбора: тексты из таблицы УрФУ 18.12 (Бак/Спец) */
 const CH=[['mnDq','Дополнительная квалификация','Получи вторую профессию в рамках основной программы'],['mnOn','Онлайн-курсы','Возможность гибко подойти к своему процессу обучения'],['mnEl','Факультативы','Дополнительно проходи дисциплины, которые тебя сделают более конкурентоспособным']];
 /* «Обзор»: строки ведут в «Содержание» к своему блоку. Набор для бакалавриата и специалитета */
-const CHO=()=>`<section class="sec chO"><h2>Добавь к программе своё</h2><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
+const CHO=()=>`<section class="sec chO"><h2>Добавь <br>к программе <br>своё</h2><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
 const ADV=()=>{const dn='<svg class="bnA" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9v14M9 16l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',n=(c,v,t)=>`<div class="${c}"><div class="bnV"><b>${v}</b></div><span>${t}</span></div>`;
  return `<section class="sec">${SH('Преимущества программы')}
  <div class="bn adv">${n('dark h2','&gt;2 000','выпускников в 48+ странах за 30+ лет')}<a class="accent" href="#trajectories" data-jump="mn"><div class="bnV"><b>300+</b>${dn}</div><span>майноров на выбор</span></a>${CH.map(c=>`<a href="#trajectories" data-jump="${c[0]}"><div class="bnV"><span class="t">${c[1]}</span>${dn}</div><span>${c[2]}</span></a>`).join('')}${n('','60%','дисциплин на английском языке')}${n('rings','30%','преподавателей-практиков')}${n('tint','&gt;70','международных партнёров')}</div></section>`};
