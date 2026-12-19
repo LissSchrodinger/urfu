@@ -527,6 +527,21 @@ html .pop .reset{position:relative;isolation:isolate;display:block;width:100%;bo
 html .pop .reset::before{content:"";position:absolute;left:var(--spacing-8);right:var(--spacing-8);top:var(--spacing-8);height:1px;background:var(--color-border-primary)}
 html .pop .reset::after{content:"";position:absolute;z-index:-1;inset:17px 0 var(--spacing-8);border-radius:var(--radius-8);transition:background .2s}
 html .pop .reset:hover:not(:disabled)::after{background:var(--color-surface-hover)}
+/* Как в Figma «Сравнение :: кейсы», A и D1 (Василиса, 20.12): шапка, переключатель, программа в таблице, поиск */
+@media(min-width:768px){
+  html .logo{height:32px}
+  html .page{padding-top:var(--spacing-16)}
+  html .lang .hib{font-weight:600;color:var(--color-text-primary)}
+  html .seg button{height:36px;gap:var(--spacing-6)}
+  html .seg button i{font-weight:500}
+  html .pc{padding-right:0}
+  html .add li small{margin-bottom:var(--spacing-2)}
+  html .add li small.in{margin-bottom:0}
+  html .add li b{font:500 var(--text-body-m)}
+  html .add ul{max-height:276px}
+}
+html .lv{font-weight:500}
+html .pc a{font-weight:600}
 </style></head>
 <body>
 <header class="hA">
