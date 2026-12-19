@@ -1975,24 +1975,26 @@ html .pjPg{min-width:36px;height:36px}
 /* ── «Содержание»: «Преимущества программы» бенто на 4 карточки (Василиса, 19.12): белые карточки чередуются с «Майнорами» без подложки */
 .bn.adv b{font-variant-numeric:normal}.bn.adv .w2 span{max-width:72ch}
 @media (min-width:768px) and (max-width:1199px){.bn.adv .w2{grid-column:auto}.bn.adv .h2{grid-row:auto}.bn.adv b{font:var(--text-display-xs);font-weight:600}}
-/* ── «Содержание»: «Дополнительная квалификация», два листа (Василиса, 19.12). Кегль названия по длине: f1 до 20 знаков, f2 до 45, f3 до 100, f4 длиннее; высота листа растёт от текста */
-.dqT{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--spacing-24)}
+/* ── «Содержание»: «Дополнительная квалификация», плашка с двумя листами (Василиса, 19.12). Кегль названия по длине: f1 до 20 знаков, f2 до 45, f3 до 100, f4 длиннее. Второй лист стоит в потоке под названием первого, поэтому название не закрывается при любой длине */
+.dqP{display:grid;grid-template-columns:minmax(0,375fr) minmax(0,625fr);overflow:hidden;border-radius:var(--radius-20);background:var(--color-surface-primary)}
+.dqT{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--spacing-32);padding:var(--spacing-40) 0 var(--spacing-40) var(--spacing-40)}
 .dqT p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
-.dqA,.dqB{position:relative;overflow:hidden;border-radius:var(--radius-20);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.dqA{--f1:var(--text-display-xl);--f2:var(--text-display-m);--f3:var(--text-display-s);--f4:var(--text-display-xs);display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);margin-top:var(--spacing-48);padding:var(--spacing-32) var(--spacing-40) 0;background:linear-gradient(125deg,#FF9A3C,#FFBF86);color:#141416}
-.dqA small{position:relative;display:block;font:var(--text-title-s);font-weight:500}
-.dqA b{position:relative;display:block;margin-top:var(--spacing-8);font-weight:600;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:break-word}
-.dqA .f1{font:var(--f1);font-weight:600}.dqA .f2{font:var(--f2);font-weight:600}.dqA .f3{font:var(--f3);font-weight:600;letter-spacing:-.03em}.dqA .f4{font:var(--f4);font-weight:600;letter-spacing:-.02em}
-.dqN{grid-column:1/-1}
-.dqA .ufLg{position:relative;align-self:end;width:152px;height:auto;margin-bottom:var(--spacing-40)}
-.dqB{--f1:var(--text-display-s);--f2:var(--text-display-xs);--f3:var(--text-display-2xs);min-height:320px;margin:var(--spacing-40) 0 calc(var(--spacing-40)*-1);padding:var(--spacing-40) var(--spacing-40) var(--spacing-72);background:linear-gradient(125deg,#C24A22,#7E2A8A 70%);color:#fff;box-shadow:var(--effect-shadow-l)}
-.dqO{position:absolute;right:-12%;top:12%;width:72%;aspect-ratio:1;border-radius:50%;opacity:.3;background:repeating-radial-gradient(circle closest-side,transparent 0 calc(12.5% - 1px),currentColor calc(12.5% - .5px) 12.5%)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.dqA:hover{transform:translateY(calc(var(--spacing-8)*-1));box-shadow:var(--effect-shadow-m)}.dqA:hover .dqB{transform:translateY(calc(var(--spacing-24)*-1)) rotate(-1deg)}}
-@media (max-width:1399px){.dqA{--f1:var(--text-display-l)}}
-@media (max-width:1023px){.dqA{--f1:var(--text-display-m);--f2:var(--text-display-s);--f3:var(--text-display-xs);--f4:var(--text-display-2xs)}.dqB{--f1:var(--text-display-xs);--f2:var(--text-display-2xs);--f3:var(--text-title-xl);min-height:280px}}
-@media (max-width:767px){.dqT{flex-direction:column;align-items:flex-start}.dqT p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}
-.dqA{--f1:var(--text-display-xs);--f2:var(--text-title-xl);--f3:var(--text-title-m);--f4:var(--text-title-s);grid-template-columns:var(--spacing-24) minmax(0,1fr);margin-top:var(--spacing-32);padding:var(--spacing-20) var(--spacing-20) 0}.dqA small{font-size:16px;line-height:24px}.dqA .ufLg{display:none}
-.dqB{--f1:var(--text-title-xl);--f2:var(--text-title-l);--f3:var(--text-title-m);grid-column:2;min-height:240px;margin-top:var(--spacing-32);padding:var(--spacing-20) var(--spacing-20) 64px}}
+.dqS{padding-top:var(--spacing-48)}
+.dqA,.dqB{position:relative;width:68%;overflow:hidden;border-radius:var(--radius-16);box-shadow:var(--effect-shadow-l);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dqA{--f1:var(--text-display-xs);--f2:var(--text-display-2xs);--f3:var(--text-title-l);--f4:var(--text-title-s);min-height:416px;padding:var(--spacing-32) var(--spacing-36) 272px;background:linear-gradient(125deg,#FF9A3C,#FFBF86);color:#141416;transform:rotate(-6deg)}
+.dqB{--f1:var(--text-display-xs);--f2:var(--text-display-2xs);--f3:var(--text-title-xl);height:300px;margin:-232px 0 -52px 32.5%;padding:var(--spacing-32) var(--spacing-36);background:linear-gradient(125deg,#C24A22,#7E2A8A 70%);color:#fff;transform:rotate(5deg)}
+.dqS small{position:relative;display:block;font:var(--text-label-m);font-weight:500}
+.dqS b{position:relative;display:block;margin-top:var(--spacing-8);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word}
+.dqS .f1{font:var(--f1);font-weight:600}.dqS .f2{font:var(--f2);font-weight:600}.dqS .f3{font:var(--f3);font-weight:600;letter-spacing:-.02em}.dqS .f4{font:var(--f4);font-weight:600;letter-spacing:-.01em}
+.dqB .f1{max-width:9em}
+.dqA .ufLg{position:absolute;left:var(--spacing-36);bottom:var(--spacing-32);width:112px;height:auto}
+.dqO{position:absolute;right:-22%;top:12%;width:86%;aspect-ratio:1;border-radius:50%;opacity:.3;background:repeating-radial-gradient(circle closest-side,transparent 0 calc(12.5% - 1px),currentColor calc(12.5% - .5px) 12.5%)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.dqP:hover .dqA{transform:translateY(calc(var(--spacing-8)*-1)) rotate(-7deg)}.dqP:hover .dqB{transform:translateY(calc(var(--spacing-16)*-1)) rotate(3.5deg)}}
+@media (max-width:1399px){.dqA{--f2:var(--text-title-xl);--f3:var(--text-title-m);--f4:var(--text-label-m)}.dqB{--f1:var(--text-display-2xs);--f2:var(--text-title-xl);--f3:var(--text-title-l)}}
+@media (min-width:1200px) and (max-width:1399px){.dqP .dqT h2{font:var(--text-heading-s);font-weight:600}}
+@media (max-width:1199px){.dqP{grid-template-columns:minmax(0,1fr)}.dqT{gap:var(--spacing-24);padding:var(--spacing-40) var(--spacing-40) 0}.dqS{padding:var(--spacing-48) var(--spacing-24) 0}.dqA,.dqB{width:62%}.dqB{margin-left:38%}}
+@media (max-width:767px){.dqT{padding:var(--spacing-20) var(--spacing-20) 0}.dqT p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.dqS{padding:var(--spacing-32) var(--spacing-12) 0}
+.dqA,.dqB{width:86%}.dqA{--f1:var(--text-title-xl);--f2:var(--text-title-m);--f3:var(--text-label-m);min-height:0;padding:var(--spacing-20) var(--spacing-20) 192px}.dqB{--f1:var(--text-title-xl);--f2:var(--text-title-m);--f3:var(--text-title-m);height:208px;margin:-160px 0 -32px 14%;padding:var(--spacing-20)}.dqA .ufLg{display:none}}
 
 /* ── «Обзор»: «Изучай больше», виды выбора строками, заголовок сбоку (Василиса, 19.12). При наведении градиент «Маршрута» сверху и снизу строки */
 .sec.chO,.chO+.sec{margin-top:var(--spacing-120)}@media (max-width:767px){.sec.chO,.chO+.sec{margin-top:var(--spacing-96)}}
@@ -2169,7 +2171,7 @@ const PLAN_ON=false;
 const CH=[['mnDq','Дополнительная квалификация','Получи вторую профессию в рамках основной программы'],['mnOn','Онлайн-курсы','Возможность гибко подойти к своему процессу обучения'],['mnEl','Факультативы','Дополнительно проходи дисциплины, которые тебя сделают более конкурентоспособным']];
 /* «Дополнительная квалификация»: название программы берётся из заголовка страницы. «Системная аналитика» — пример из программ ДПО УрФУ для студентов (dpo.urfu.ru), список для программы ещё не подтверждён */
 const DQF=t=>{const n=t.replace(/&nbsp;/g,' ').length;return n<21?'f1':n<46?'f2':n<101?'f3':'f4'};
-const DQ=(c,q='Системная аналитика')=>{const t=$('.hero h1').innerHTML,o='<i class="dqO" aria-hidden="true"></i>';return `<section class="sec chT" id="${c[0]}"><div class="dqT"><div><h2>${c[1]}</h2><p>${c[2]}</p></div><a class="btn p" href="#" onclick="return false">Смотреть все квалификации${ext}</a></div><div class="dqA">${o}<div class="dqN"><small>Основная программа</small><b class="${DQF(t)}">${t}</b></div>${$('.ufLg').outerHTML}<div class="dqB">${o}<small>Вторая профессия</small><b class="${DQF(q)}">${q}</b></div></div></section>`};
+const DQ=(c,q='Системная аналитика')=>{const t=$('.hero h1').innerHTML,o='<i class="dqO" aria-hidden="true"></i>';return `<section class="sec chT" id="${c[0]}"><div class="dqP"><div class="dqT"><div><h2>${c[1]}</h2><p>${c[2]}</p></div><a class="btn p" href="#" onclick="return false">Смотреть все квалификации${ext}</a></div><div class="dqS"><div class="dqA">${o}<small>Основная программа</small><b class="${DQF(t)}">${t}</b>${$('.ufLg').outerHTML}</div><div class="dqB">${o}<small>Вторая профессия</small><b class="${DQF(q)}">${q}</b></div></div></div></section>`};
 /* «Обзор»: строки ведут в «Содержание» к своему блоку. Набор для бакалавриата и специалитета */
 const CHO=()=>`<section class="sec chO"><div><h2>Изучай <br>больше</h2><p class="chP">Добавляй к основной программе дисциплины и курсы, которые интересны именно тебе</p></div><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
 /* пример заполнения: цифры с programms.edu.urfu.ru/ru/10071/ (описание и инфографика), подписи наши (Василиса, 19.12). Без повторов «Программы в цифрах» */
