@@ -1983,7 +1983,9 @@ html .pjPg{min-width:36px;height:36px}
 .dqB .f1{max-width:9em}
 .dqA .ufLg{position:absolute;left:var(--spacing-36);bottom:var(--spacing-32);width:112px;height:auto}
 .dqO{position:absolute;right:-22%;top:12%;width:86%;aspect-ratio:1;border-radius:50%;opacity:.3;background:repeating-radial-gradient(circle closest-side,transparent 0 calc(12.5% - 1px),currentColor calc(12.5% - .5px) 12.5%)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.dqP:hover .dqA{transform:translateY(calc(var(--spacing-8)*-1)) rotate(-7deg)}.dqP:hover .dqB{transform:translateY(calc(var(--spacing-16)*-1)) rotate(3.5deg)}}
+/* листы поднимаются по одному (Василиса, 19.12). Нижний край первого продолжен прозрачной рамкой, чтобы он не выскальзывал из-под курсора */
+.dqS{display:flex;flex-direction:column}.dqA,.dqB{flex:none}.dqA{min-height:448px;border-bottom:var(--spacing-32) solid transparent;margin-bottom:calc(var(--spacing-32)*-1);background-origin:border-box}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.dqA:hover{transform:translateY(calc(var(--spacing-16)*-1)) rotate(-4deg)}.dqB:hover{transform:translateY(calc(var(--spacing-16)*-1)) rotate(3deg)}}
 @media (max-width:1399px){.dqA{--f2:var(--text-title-xl);--f3:var(--text-title-m);--f4:var(--text-label-m)}.dqB{--f1:var(--text-display-2xs);--f2:var(--text-title-xl);--f3:var(--text-title-l)}}
 @media (min-width:1200px) and (max-width:1399px){.dqP .dqT h2{font:var(--text-heading-s);font-weight:600}}
 @media (max-width:1199px){.dqP{grid-template-columns:minmax(0,1fr)}.dqT{gap:var(--spacing-24);padding:var(--spacing-40) var(--spacing-40) 0}.dqS{padding:var(--spacing-48) var(--spacing-24) 0}.dqA,.dqB{width:62%}.dqB{margin-left:38%}}
@@ -2009,6 +2011,10 @@ html .pjPg{min-width:36px;height:36px}
 @media (max-width:767px){.elS .elP{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.elL{margin-top:var(--spacing-32)}.elC{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4);padding:var(--spacing-4);border-radius:var(--radius-24)}.elO{min-height:64px;padding:var(--spacing-12) var(--spacing-16);border-radius:var(--radius-20);font-size:16px;line-height:24px}}
 /* типовой блок «цифры списком»: заголовок сбоку, 2–6 пунктов (Василиса, 19.12); Figma: StatBlock 2080:35530 */
 .stB{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-32) var(--spacing-20)}
+/* воздуха вокруг больше, чем у остальных разделов; последний на странице добирает до 160 вместе с отступом футера (Василиса, 19.12) */
+.sec.stB,.stB+.sec{margin-top:var(--spacing-160)}.stB:last-child{padding-bottom:var(--spacing-40)}
+@media (max-width:1199px){.sec.stB,.stB+.sec{margin-top:var(--spacing-120)}.stB:last-child{padding-bottom:var(--spacing-24)}}
+@media (max-width:767px){.stB:last-child{padding-bottom:var(--spacing-40)}}
 .stB h2{grid-column:span 2;font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
 .stB ul{grid-column:span 4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-40) var(--spacing-20);list-style:none;margin:0;padding:0}
 .stB .n3{grid-template-columns:repeat(3,minmax(0,1fr))}
