@@ -1477,6 +1477,10 @@ main.n2 .fqg .st,.fqg .st{position:static;margin-top:0!important}
 @media (min-width:1440px){main.n2 .fin .h1{font-size:96px!important;line-height:88px!important}
 }
 
+/* 21.12 макет Ксюши, 768–1023: «Язык обучения» и поиск — во второй строке, поиск тянется до края */
+@media (min-width:768px) and (max-width:1023px){.pl .fl .srch{flex:1 1 200px}}
+/* 21.12 макет Ксюши, 1024–1279: пять фильтров поровну в строку, поиск — строкой ниже на всю ширину */
+@media (min-width:1024px) and (max-width:1279px){.pl .fl{flex-wrap:wrap}.pl .fl>.sel:not(.flvw){flex:1 1 0;min-width:0}.pl .fl>.sel .ddb{width:100%;max-width:none;justify-content:space-between}.pl .fl .srch{flex:1 1 100%}}
 /* «Программы» от 1024: фильтры и поиск 48 (medium), пагинация 16/24 */
 @media (min-width:1024px){
   .pl .ddb,.pl .chk,.pl .srch input{height:48px}
@@ -1819,7 +1823,8 @@ html .ddp:has(.ddr)::-webkit-scrollbar-track{margin-bottom:61px}
     <span class="sel"><select id="fa" aria-label="Область знаний"></select></span>
     <span class="sel"><select id="fi" aria-label="Институт"><option value="">Все институты</option></select></span>
     <span class="sel"><select id="ff" aria-label="Форма обучения"><option value="">Любая форма обучения</option><option>Очная</option><option>Очно-заочная</option><option>Заочная</option></select></span>
-    <span class="chk" id="fb" role="checkbox" aria-checked="false" tabindex="0"><i><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#1D0E5A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 4.5 8.5 2 6"/></svg></i>Есть бюджет</span>
+    <span class="sel"><select id="fbs" aria-label="Основа обучения"><option value="">Любая основа</option><option value="b">Бюджет</option><option value="c">Контракт</option></select></span>
+    <span class="sel"><select id="flg" aria-label="Язык обучения"><option value="">Любой язык</option><option value="rus">Русский</option><option value="eng">Английский</option></select></span>
     <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Поиск" aria-label="Поиск по программам"></label>
   </div>
   <div class="lbar"><div class="lcnt"><span class="cnt" id="cnt"></span><div class="chips" id="chips" hidden></div></div>
@@ -2114,12 +2119,12 @@ const PROGS=[{"id": 9963, "l": "М", "n": "Проектирование и эк�
 const AREAS=[['Инженерные науки',['07','08','12','13','14','15','18','19','20','22','23','27','28','29']],['Информационные технологии',['02','09','10','11']],['Естественные науки и математика',['01','03','04','05','06','21']],['Социогуманитарные науки и технологии',['37','39','40','41','42','43','44','45','46','47','49','50','51','54','58']],['Экономика и управление',['38']],['Юриспруденция',['40']]];
 const FIXI={'Институт радиоэлектроники и информационных технологий - РтФ':'Институт радиоэлектроники и информационных технологий — РтФ','Институт Строительства и Архитектуры':'Институт строительства и архитектуры','Институт физической культуры, спорта и молодежной политики':'Институт физической культуры, спорта и молодёжной политики'};PROGS.forEach(p=>{if(FIXI[p.I])p.I=FIXI[p.I];p.bud=p.F.reduce((s,f)=>s+f.b,0);p.paid=p.F.reduce((s,f)=>s+f.k,0);const pr=p.F.map(f=>f.p).filter(x=>x>0);p.price=pr.length?Math.min(...pr):0;p.forms=p.F.map(f=>f.f);p.pre=p.c.slice(0,2)});
 const LV={'М':'Магистратура','СВ':'Специализированное высшее'};
-const S={l:'',a:$$('#fa'),q:'',i:$$('#fi'),f:$$('#ff'),b:false,v:'table',pg:1};
+const S={l:'',a:$$('#fa'),q:'',i:$$('#fi'),f:$$('#ff'),o:$$('#fbs'),g:$$('#flg'),v:'table',pg:1};
 
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hl=t=>{if(!S.q)return esc(t);const i=t.toLowerCase().indexOf(S.q.toLowerCase());return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+S.q.length))+'</mark>'+esc(t.slice(i+S.q.length))};
 const rub=n=>n?'от '+n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽':'—';
-function pass(p,skip){return (skip==='l'||!S.l||p.l===S.l)&&(skip==='a'||!S.a.size||[...S.a].some(i=>AREAS[+i][1].includes(p.pre)))&&(!S.i.size||S.i.has(p.i))&&(!S.f.size||p.forms.some(x=>S.f.has(x)))&&(!S.b||p.bud>0)&&
+function pass(p,skip){return (skip==='l'||!S.l||p.l===S.l)&&(skip==='a'||!S.a.size||[...S.a].some(i=>AREAS[+i][1].includes(p.pre)))&&(!S.i.size||S.i.has(p.i))&&(!S.f.size||p.forms.some(x=>S.f.has(x)))&&(!S.o.size||(S.o.has('b')&&p.bud>0)||(S.o.has('c')&&p.paid>0))&&(!S.g.size||[...S.g].some(x=>(p.lang||'').includes(x)))&&
  (!S.q||(p.n+' '+p.c+' '+p.d).toLowerCase().includes(S.q.toLowerCase()))}
 const fi=$('#fi');[...new Map(PROGS.map(p=>[p.i,p.I]))].sort((x,y)=>x[0].localeCompare(y[0])).forEach(([k,v])=>fi.insertAdjacentHTML('beforeend',`<option value="${k}">${esc(v)}</option>`));
 const fa=$('#fa');fa.innerHTML='<option value="-1">Все области</option>'+AREAS.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join('');fa.onchange=()=>{S.pg=1;draw()};
@@ -2137,7 +2142,7 @@ function draw(){
  const PER=S.v==='cards'?12:10,NP=Math.max(1,Math.ceil(all.length/PER));if(S.pg>NP)S.pg=NP;const rows=all.slice((S.pg-1)*PER,S.pg*PER);
  $('#cnt').textContent=all.length?`${all.length} ${pl(all.length)}`:'';
  const ls=$('#ls');
- if(!all.length){ls.className='';ls.innerHTML='<div class="empty e10"><svg class="eic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div class="et"><b>Ничего не нашлось</b><span>Попробуй изменить фильтры.</span></div><button type="button" class="ebt">Сбросить всё</button></div>';ls.querySelector('.ebt').onclick=()=>{S.a.clear();S.i.clear();S.f.clear();S.q='';const q=$('#q');if(q)q.value='';S.l='';if(S.b){S.b=false;fb.classList.remove('on');fb.setAttribute('aria-checked',false)}S.pg=1;draw()}} /* 10.12, п. 4 сверки: пустой результат как в Figma */
+ if(!all.length){ls.className='';ls.innerHTML='<div class="empty e10"><svg class="eic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div class="et"><b>Ничего не нашлось</b><span>Попробуй изменить фильтры.</span></div><button type="button" class="ebt">Сбросить всё</button></div>';ls.querySelector('.ebt').onclick=()=>{S.a.clear();S.i.clear();S.f.clear();S.q='';const q=$('#q');if(q)q.value='';S.l='';S.o.clear();S.g.clear();S.pg=1;draw()}} /* 10.12, п. 4 сверки: пустой результат как в Figma */
  else if(S.v==='table'){ls.className='tb';ls.innerHTML=`<table class="t51"><colgroup><col><col style="width:256px"><col style="width:84px"><col style="width:84px"><col style="width:128px"><col style="width:56px"></colgroup><thead><tr><th>Программа</th><th>Уровень</th><th>Бюджет</th><th>Платно</th><th>Институт</th><th><span class="sr">Перейти</span></th></tr></thead><tbody>${rows.map((p,k)=>`<tr data-k="${k}" class="${p.l==='М'?'lvm':'lvs'}"><td><b class="t51n">${hl(p.n)}<span class="cd64s"> </span><span class="cd64" data-tip="${esc(p.c+' '+p.d)}" tabindex="0">${hl(p.c)}</span></b></td><td class="t51l">${ty(p)}</td><td class="t51d">${z0(p.bud)}</td><td class="t51d">${z0(p.paid)}</td><td class="t51i">${inst(p)}</td><td class="t51x">${EXT}</td></tr>`).join('')}</tbody></table>`}
  else{ls.className='ls '+(S.v==='cards'?'cards':'');ls.innerHTML=rows.map((p,k)=>`<article class="rw ${p.l==='М'?'lvm':'lvs'}" data-k="${k}" tabindex="0"><div class="rt">${ty(p)}<span class="t51x">${EXT}</span></div><div class="nm">${hl(p.n)}</div><div class="cd">${hl(p.c)} ${hl(p.d)}</div>${facts(p)}</article>`).join('')}
  ls.querySelectorAll('[data-k]').forEach(e=>{e.onclick=ev=>{if(ev.target.closest('[data-tip]'))return;go(rows[+e.dataset.k])};e.onkeydown=ev=>{if(ev.key==='Enter')go(rows[+e.dataset.k])}});
@@ -2151,14 +2156,14 @@ function draw(){
 function chips(){const c=$('#chips');if(!c)return;const it=[];
  const add=(sel,set,lab)=>[...set].forEach(v=>{const o=[...sel.options].find(x=>x.value===v);const full=o?o.text:v;it.push({t:lab?lab(v):full,full,sel,set,v})});
  add($('#fa'),S.a);add($('#fi'),S.i,v=>v);add($('#ff'),S.f); /* 03.12: институт — сокращением, полное — в подсказке */
- if(S.b)it.push({t:'Есть бюджет',b:1});
+ add($('#fbs'),S.o);add($('#flg'),S.g); /* 21.12 Ксюша: «Основа обучения» вместо «Есть бюджет», «Язык обучения» */
  const X='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
  c.innerHTML=it.map((x,k)=>`<span class="chp" data-c="${k}"><button type="button" class="chl"${x.full&&x.full!==x.t?` data-tip="${esc(x.full)}" aria-label="${esc(x.full)}"`:''}>${esc(x.t)}</button><button type="button" class="chx" aria-label="Убрать: ${esc(x.full||x.t)}">${X}</button></span>`).join('')+(it.length?'<button type="button" class="chr">Сбросить всё</button>':''); /* 04.12: «Сбросить всё» — при любом выборе, как в каталоге */
  c.hidden=!it.length;
  c.querySelectorAll('.chp').forEach(e=>{const x=it[+e.dataset.c];
-  e.querySelector('.chx').onclick=ev=>{ev.stopPropagation();if(x.b){tb()}else{x.set.delete(x.v);S.pg=1;draw()}};
-  e.querySelector('.chl').onclick=ev=>{ev.stopPropagation();if(x.b)return;x.sel._dd.open()}});
- const r=c.querySelector('.chr');if(r)r.onclick=()=>{S.a.clear();S.i.clear();S.f.clear();if(S.b){S.b=false;fb.classList.remove('on');fb.setAttribute('aria-checked',false)}S.pg=1;draw()};
+  e.querySelector('.chx').onclick=ev=>{ev.stopPropagation();x.set.delete(x.v);S.pg=1;draw()};
+  e.querySelector('.chl').onclick=ev=>{ev.stopPropagation();x.sel._dd.open()}});
+ const r=c.querySelector('.chr');if(r)r.onclick=()=>{S.a.clear();S.i.clear();S.f.clear();S.o.clear();S.g.clear();S.pg=1;draw()};
 }
 function pl(n){const a=n%10,b=n%100;return a===1&&b!==11?'программа':a>=2&&a<=4&&(b<12||b>14)?'программы':'программ'}
 document.querySelectorAll('#lvl button').forEach(b=>b.onclick=()=>{S.l=b.dataset.l;S.pg=1;draw()});
@@ -2169,7 +2174,7 @@ document.querySelectorAll('[data-to]').forEach(a=>a.addEventListener('click',()=
 $('#q').oninput=e=>{S.q=e.target.value.trim();S.pg=1;draw()};
 fi.onchange=()=>{S.pg=1;draw()};
 $('#ff').onchange=()=>{S.pg=1;draw()};
-const fb=$('#fb');const tb=()=>{S.b=!S.b;fb.classList.toggle('on',S.b);fb.setAttribute('aria-checked',S.b);S.pg=1;draw()};fb.onclick=tb;fb.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tb()}};
+$('#fbs').onchange=()=>{S.pg=1;draw()};$('#flg').onchange=()=>{S.pg=1;draw()};
 document.querySelectorAll('#vw button').forEach(b=>b.onclick=()=>{S.v=b.dataset.v;document.querySelectorAll('#vw button').forEach(x=>x.classList.toggle('on',x===b));draw()});
 draw();
 
@@ -2312,7 +2317,7 @@ function render(){g('pksp').innerHTML=Q.map((_,i)=>`<i class="${i<=step?'on':''}
  pk.querySelector('.pkb').focus({preventScroll:true})}   /* фокус на окно, не на вариант: без рамки на первом пункте; Tab ведёт к «Назад» и вариантам */
 function apply(){LS.l=W.l;LS.a.clear();if(W.a>=0)LS.a.add(String(W.a));LS.f.clear();if(W.f)LS.f.add(W.f);
  LS.i.clear();LS.q='';const sq=document.querySelector('#programs input[type=search],#programs .srch input');if(sq)sq.value='';
- LS.b=!!W.b;if(typeof fb!=='undefined'&&fb){fb.classList.toggle('on',LS.b);fb.setAttribute('aria-checked',LS.b)}
+ LS.o.clear();if(W.b)LS.o.add('b');
  LS.pg=1;draw();close();const t=document.getElementById('programs');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),120)}
 let last=null;
 function open(){last=document.activeElement;Object.assign(W,{l:'',a:-1,f:'',b:0});H.length=0;step=0;g('pkn').textContent=P.length;pk.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>pk.classList.add('on'));render()}
@@ -2351,12 +2356,12 @@ const X='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="cur
 const fbn=document.createElement('button');fbn.type='button';fbn.className='fbn';fbn.setAttribute('aria-haspopup','dialog');fbn.innerHTML=FI+'<span>Фильтры</span><b hidden></b>';fl.append(fbn);
 const sh=document.createElement('div');sh.className='fsh';sh.innerHTML=`<div class="fsh-o" data-x></div><div class="fsh-p" role="dialog" aria-modal="true" aria-label="Фильтры"><div class="fsh-h"><span>Фильтры</span><button type="button" class="fsh-x" data-x aria-label="Закрыть">${X}</button></div><div class="fsh-b"></div><div class="fsh-f"><button type="button" class="fsh-r">Сбросить</button><button type="button" class="fsh-go" data-x></button></div></div>`;
 document.body.append(sh);const body=sh.querySelector('.fsh-b'),go=sh.querySelector('.fsh-go'),rs=sh.querySelector('.fsh-r');
-const n=()=>(S.l?1:0)+S.a.size+S.i.size+S.f.size+(S.b?1:0);
+const n=()=>(S.l?1:0)+S.a.size+S.i.size+S.f.size+S.o.size+S.g.size;
 const upd=()=>{const k=n(),b=fbn.querySelector('b');b.hidden=!k;b.textContent=k;rs.disabled=!k;const c=parseInt(document.getElementById('cnt').textContent)||0,a=c%10,h=c%100;go.textContent=c?'Показать '+c+' '+(a===1&&h!==11?'программу':a>=2&&a<=4&&(h<12||h>14)?'программы':'программ'):'Ничего не нашлось'};
 const op=o=>{sh.classList.toggle('on',o);document.documentElement.classList.toggle('fsh-lock',o);if(o){upd();setTimeout(()=>sh.querySelector('.fsh-x').focus(),50)}else fbn.focus({preventScroll:true})};
 fbn.onclick=()=>op(true);sh.addEventListener('click',e=>{if(e.target.closest('[data-x]'))op(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('on'))op(false)});
-rs.onclick=()=>{S.l='';S.a.clear();S.i.clear();S.f.clear();if(S.b){S.b=false;const fb=document.getElementById('fb');fb.classList.remove('on');fb.setAttribute('aria-checked',false)}S.pg=1;draw()};
+rs.onclick=()=>{S.l='';S.a.clear();S.i.clear();S.f.clear();S.o.clear();S.g.clear();S.pg=1;draw()};
 const d0=draw;draw=function(){const r=d0.apply(this,arguments);upd();return r};
 const mq=matchMedia('(max-width:767px)');
 const ap=()=>{if(mq.matches)items.forEach(e=>body.append(e));else{items.forEach(e=>fl.insertBefore(e,srch));op(false)}};
