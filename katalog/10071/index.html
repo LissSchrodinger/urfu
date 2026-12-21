@@ -499,6 +499,8 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 /* 18.12, «Партнёры» по макету Ксении. Полосы — только токены трека, поэтому тема переключается сама; градиент раскрытой полосы — слой цвета под альфа-маской, как затухание текста */
 :root{--color-track-first-strong:var(--pr-apricot-70)}
 .ptK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-12);align-items:start}
+/* 21.12: сетка как в «Отзывах» — независимые колонки, раскрытая карточка сдвигает только свою колонку (задумка Ксюши, Василиса) */
+.ptK>div{display:grid;gap:var(--spacing-12);align-content:start}
 .ptCd{background:var(--color-surface-primary);border-radius:var(--radius-24);padding:var(--spacing-20);display:flex;flex-direction:column}
 .ptLg{height:80px;display:grid;place-items:center}
 .ptLg::before{content:"";width:min(180px,100%);height:56px;background:var(--color-text-primary);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
@@ -2370,7 +2372,7 @@ orgsDemo:['Альфа-Банк','Контур','enix','УЦСБ','Банк ВТ�
   ['Трудоустройство','выпускников','Учебные проекты и опыт практики помогут рассказать о ваших навыках в резюме и на собеседовании. Используйте портфолио, чтобы показать, какие задачи вы решали и какой вклад внесли в работу команды.']]};
 P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
  return `<section class="sec"><h2 class="rvh crH">Ключевые <span>партнёры</span></h2>
-<div class="ptK">${PTN.key.map(([k,n],i)=>`<article class="ptCd"><div class="ptLg" role="img" aria-label="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"></div><div class="ptTx" id="ptT${i}"><p>${PTN.txt}</p></div><button type="button" class="more ptMr" aria-expanded="false" aria-controls="ptT${i}"><span>Читать полностью</span>${tri}</button></article>`).join('')}</div></section>
+<div class="ptK">${[0,1,2,3].map(c=>`<div>${PTN.key.map((x,i)=>[x,i]).filter(([,i])=>i%4==c).map(([[k,n],i])=>`<article class="ptCd"><div class="ptLg" role="img" aria-label="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"></div><div class="ptTx" id="ptT${i}"><p>${PTN.txt}</p></div><button type="button" class="more ptMr" aria-expanded="false" aria-controls="ptT${i}"><span>Читать полностью</span>${tri}</button></article>`).join('')}</div>`).join('')}</div></section>
 <section class="sec crS"><h2 class="crT">Как партнёры участвуют в&nbsp;программе</h2><div class="ptR">
 <div class="ptOr"><div class="ptOl"><ul class="crL" aria-label="Организации-партнёры">${PTN.orgs.map(n=>`<li>${n}</li>`).join('')}${PTN.orgsDemo.map(n=>`<li data-demo>${n}</li>`).join('')}</ul></div></div>
 <div class="ptS" id="ptS" style="--n:${PTN.fmt.length}">${PTN.fmt.map(([t,d,x],k)=>`<div class="ptP s${k+1}${k?'':' on'}"><button type="button" class="ptB" aria-expanded="${!k}" aria-controls="ptC${k}"><span class="v">${t}</span><span class="n" aria-hidden="true">${pd(k+1)}</span></button><div class="ptBg" aria-hidden="true">${pd(k+1)}</div><div class="ptC" id="ptC${k}"><h3>${t}</h3><div class="d">${d}</div><p>${x.replace(/(^|[\s(«])([а-яё]{1,2}) (?=\S)/gi,"$1$2\u00a0").replace(/ —/g,"\u00a0—")}</p></div></div>`).join('')}</div></div></section>
@@ -2387,6 +2389,8 @@ function ptInit(){const S=$('#ptS');if(!S||S.dataset.i)return;S.dataset.i=1;
  const tm=setInterval(()=>{if(stop)return clearInterval(tm);if(vis&&!hold&&!S.contains(document.activeElement)&&!document.hidden)show((ps.findIndex(p=>p.classList.contains('on'))+1)%ps.length)},7000);
  /* длинный список организаций: прокрутка с затуханием снизу */
  const l=$('.ptOl'),f=()=>{const o=l.scrollHeight>l.clientHeight+2;l.classList.toggle('fd',o&&l.scrollTop+l.clientHeight<l.scrollHeight-2);o?l.tabIndex=0:l.removeAttribute('tabindex')};l.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe(l);
+ /* колонки карточек по ширине: 4 / 2 / 1, как в CSS; карточки переносятся с состоянием */
+ {const K=$('.ptK'),A=[...K.querySelectorAll('.ptCd')].sort((x,y)=>x.querySelector('.ptTx').id.slice(3)-y.querySelector('.ptTx').id.slice(3)),q=[matchMedia('(max-width:767px)'),matchMedia('(max-width:1199px)')],lay=()=>{const n=q[0].matches?1:q[1].matches?2:4;if(K.children.length===n)return;const C=Array.from({length:n},()=>document.createElement('div'));A.forEach((a,i)=>C[i%n].append(a));K.replaceChildren(...C)};lay();q.forEach(m=>m.addEventListener('change',lay))}
  document.querySelectorAll('.ptMr').forEach(b=>b.addEventListener('click',()=>{const x=b.previousElementSibling,o=b.getAttribute('aria-expanded')!=='true';x.style.height=x.clientHeight+'px';x.classList.add('op');const h=o?x.firstElementChild.offsetHeight:40;requestAnimationFrame(()=>x.style.height=h+'px');b.setAttribute('aria-expanded',o);b.firstElementChild.textContent=o?'Свернуть':'Читать полностью';clearTimeout(x._t);x._t=setTimeout(()=>{x.style.height='';x.classList.toggle('op',o)},300)}));
  $('#ptGm').addEventListener('click',e=>{const o=!$('#ptG').classList.toggle('cut');e.target.textContent=o?'Свернуть':`Показать все ${LGW.length}`;e.target.setAttribute('aria-expanded',o)})}
 
