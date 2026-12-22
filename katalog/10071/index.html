@@ -1971,7 +1971,7 @@ html .pjPg{min-width:36px;height:36px}
 .mnN span{display:block;font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
 .mnC{display:block;height:520px;margin-top:var(--spacing-24);-webkit-mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent);mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 @media (max-width:1023px){.mnN b{font-size:96px;line-height:88px}}
-@media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnN{grid-area:3/1;margin-top:var(--spacing-24)}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px}}
+@media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnN{grid-area:3/1;margin-top:var(--spacing-24)}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px;-webkit-mask:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent);mask:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
 
 /* ── «Содержание»: «Преимущества программы» бенто на 4 карточки (Василиса, 19.12): белые карточки чередуются с «Майнорами» без подложки */
 .bn.adv b{font-variant-numeric:normal}.bn.adv .w2 span{max-width:72ch}
@@ -2817,16 +2817,17 @@ function mnInit(){const cv=$('.mnC'),c=cv.getContext('2d'),root=document.documen
  const dot=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,7);c.fill()};
  let W=0,H=0,t=RM.matches?4.6:0,last=0,on=false,P,R,bg,sm;
  const build=()=>{const r=rng(5);sm=W<768;
-  P=(sm?[[.2,.2,.05,'vb'],[.72,.34,1,'as'],[.26,.56,.6,'le'],[.7,.68,.45,'pv']]:[[.12,.3,.08,'vb'],[.25,.74,.62,'le'],[.4,.28,.35,'km'],[.52,.68,0,'ai'],[.66,.24,1,'as'],[.77,.7,.5,'pv'],[.9,.36,.8,'us']]).map(p=>({x:p[0]*W,y:p[1]*H,t:p[2],l:N[p[3]],ai:p[3]==='ai'}));
-  R=sm?[[0,1,3],[0,2,3],[1,2,3]]:[[0,3,4],[1,2,5],[0,2,6],[1,3,6],[2,3,4,5]];
-  bg=Array.from({length:sm?10:20},()=>({ids:P.map((_,i)=>i).filter(()=>r()<.36),a:r()*H,b:r()*H,an:P.map(()=>(r()-.5)*1.6),p:r()*6}))};
- const path=(ids,a,b,an,p)=>{const q=[{x:-20,y:a+Math.sin(t*.3+p)*22,a:0},...ids.map(i=>({x:P[i].x,y:P[i].y,a:an[i]+Math.sin(t*.4+p)*.1})),{x:W+20,y:b+Math.cos(t*.3+p)*22,a:0}],o=[];
+  P=(sm?[[.25,.17,.05,'vb'],[.74,.3,1,'as'],[.27,.55,.6,'le'],[.72,.7,.45,'pv']]:[[.12,.3,.08,'vb'],[.25,.74,.62,'le'],[.4,.28,.35,'km'],[.52,.68,0,'ai'],[.66,.24,1,'as'],[.77,.7,.5,'pv'],[.9,.36,.8,'us']]).map(p=>({x:p[0]*W,y:p[1]*H,t:p[2],l:N[p[3]],ai:p[3]==='ai'}));
+  /* на маршруте две большие точки (Василиса, 23.12): [точка, точка, вход, выход (доля высоты), наклон в первой и во второй]; подобрано так, чтобы линия не задевала подписи */
+  R=sm?[[0,3,.18,.68,-.2,.6],[2,1,.55,.18,0,0],[0,1,.18,.42,0,-.2],[2,3,.3,.82,-.2,-.2]]:[[0,3,.18,.18,0,-.2],[1,5,.42,.55,-.4,.4],[3,6,.42,.18,-.4,0],[2,5,.18,.82,0,0],[1,4,.82,.18,.4,-.2],[0,4,.18,.18,-.6,0]];
+  bg=Array.from({length:sm?5:20},()=>({ids:P.map((_,i)=>i).filter(()=>r()<.36),a:r()*H,b:r()*H,an:P.map(()=>(r()-.5)*1.6),p:r()*6}))};
+ const path=(ids,a,b,an,p,k=1)=>{const q=[{x:-20,y:a+Math.sin(t*.3+p)*22*k,a:0},...ids.map(i=>({x:P[i].x,y:P[i].y,a:an[i]+Math.sin(t*.4+p)*.1*k})),{x:W+20,y:b+Math.cos(t*.3+p)*22*k,a:0}],o=[];
   for(let i=1;i<q.length;i++){const A=q[i-1],B=q[i],L=Math.hypot(B.x-A.x,B.y-A.y)*.42;for(let j=i>1?1:0;j<=40;j++){const f=j/40;o.push([bz(A.x,A.x+Math.cos(A.a)*L,B.x-Math.cos(B.a)*L,B.x,f),bz(A.y,A.y+Math.sin(A.a)*L,B.y-Math.sin(B.a)*L,B.y,f)])}}return o};
  const line=(o,n)=>{c.beginPath();for(let i=0;i<n;i++)c.lineTo(...o[i]);c.stroke()};
  const draw=()=>{if(!W)return;const d=Math.min(2,devicePixelRatio||1),pw=Math.round(W*d),ph=Math.round(H*d);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
   const cl=css('--mn-line'),cb=css('--color-bg-primary'),i1=css('--color-text-primary'),i2=css('--color-text-secondary');
   c.lineWidth=1;c.lineCap='butt';c.strokeStyle=cl;for(const b of bg){const o=path(b.ids,b.a,b.b,b.an,b.p);line(o,o.length)}
-  const n=(t/T|0)%R.length,u=(t%T)/T,ids=R[n],o=path(ids,H*(P[ids[0]].y<H*.5?.12:.88),H*(P[ids[ids.length-1]].x>W*.85?.2:.82),P.map((_,i)=>((i*37+n*11)%10-5)*.16),n),pr=Math.min(1,u/.62),e=pr*pr*(3-2*pr),m=Math.max(1,Math.round(e*o.length)),fade=u>.9?(1-u)/.1:1;
+  const n=(t/T|0)%R.length,u=(t%T)/T,[i0,i1n,ya,yb,a0,a1]=R[n],ids=[i0,i1n],o=path(ids,H*ya,H*yb,{[i0]:a0,[i1n]:a1},n,.3),pr=Math.min(1,u/.62),e=pr*pr*(3-2*pr),m=Math.max(1,Math.round(e*o.length)),fade=u>.9?(1-u)/.1:1;
   const g=c.createLinearGradient(0,0,W,0);[0,.5,1].forEach(x=>g.addColorStop(x,mix(x)));c.globalAlpha=fade;c.strokeStyle=g;c.lineWidth=3;c.lineCap='round';line(o,m);if(m<o.length)dot(...o[m-1],8,mix(o[m-1][0]/W));c.globalAlpha=1;
   P.forEach((p,i)=>{const z=ids.indexOf(i),hit=z<0?0:ease((m-(z+1)*40-1)/14)*fade,r0=9+hit*(p.ai?21:15);
    dot(p.x,p.y,r0+5,cb);dot(p.x,p.y,9,cl);c.globalAlpha=hit;dot(p.x,p.y,r0,mix(p.t));c.globalAlpha=1;
