@@ -2855,13 +2855,12 @@ const tr=document.getElementById('tray');if(tr)new MutationObserver(()=>{if(!tr.
 return undo=>{u=undo;t.hidden=true;t.offsetWidth;t.hidden=false;clearTimeout(tm);tm=setTimeout(hide,5000)}})();</script>
 <script>/* Т-2: показ лимита. ?cmp=5 — в сравнении уже 5 других программ */
 if(/[?&]cmp=5\b/.test(location.search)){document.querySelectorAll('.btn.cm,.p5cm').forEach(o=>{o.setAttribute('aria-disabled','true');o.dataset.tip='Сравнить можно до 5 программ. Убери одну, чтобы добавить другую';o.setAttribute('aria-label',o.dataset.tip)});const t=document.getElementById('tray');if(t){t.hidden=false;const n=t.querySelector('b');if(n)n.textContent='5'}}</script>
-<script>/* Программа прошлых лет (13.12, решения в 02): ?proshlaya — есть версия набора 2026; ?proshlaya=net — версии нет.
-   Тег годов белый, паспорт с данными последнего набора, без «Подать документы», «Как поступить», «Сравнить» и калькулятора. */
-(()=>{const q=new URLSearchParams(location.search);if(!q.has('proshlaya'))return;const net=q.get('proshlaya')==='net';document.documentElement.dataset.past=net?'net':'';
-const st=document.createElement('style');st.textContent='.p5pl .p5p.p5pW{background:#fff;color:#141416}.p5a.p5aP{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-8,8px)}.p5a.p5aP.one{grid-template-columns:1fr}.p5a.p5aP a{display:flex;align-items:center;justify-content:center;text-decoration:none}.p5kc{display:none!important}';document.head.appendChild(st);
-const t=document.querySelector('.p5pl .p5p');if(t){t.textContent='2020–2025';t.classList.add('p5pW')}
-const a=document.querySelector('.p5a');if(a){a.classList.add('p5aP');const pr=a.querySelector('.p5b'),sc=a.querySelector('.p5b2');const ps=pr?pr.getAttribute('style'):'';
- a.innerHTML=net?`<a class="p5b" href="../" style="${ps}">В каталог</a>`:`<a class="p5b" href="./" style="${ps}">Программа набора 2026</a><a class="p5b2" href="../">В каталог</a>`;if(net)a.classList.add('one')}
+<script>/* Программа прошлых лет (13.12, 22.12, решения в 02): ?proshlaya. Одна кнопка «Вернуться в каталог» (secondary):
+   если есть версия текущего набора, открывается она, а не эта страница. Тег годов белый, паспорт с данными последнего набора, без «Подать документы», «Как поступить», «Сравнить» и калькулятора. */
+(()=>{const q=new URLSearchParams(location.search);if(!q.has('proshlaya'))return;document.documentElement.dataset.past='';
+const st=document.createElement('style');st.textContent='.p5pl .p5p.p5pW{background:#fff;color:#141416}.p5a.p5aP{display:grid;grid-template-columns:1fr}.p5a.p5aP a{display:flex;align-items:center;justify-content:center;text-decoration:none}.p5kc{display:none!important}';document.head.appendChild(st);
+const t=document.querySelector('.p5pl .p5p');if(t){t.textContent='Набор 2020–2025';t.classList.add('p5pW')}
+const a=document.querySelector('.p5a');if(a){a.classList.add('p5aP');a.innerHTML='<a class="p5b2" href="../">Вернуться в каталог</a>'}
 const tr=document.getElementById('tray');if(tr)tr.remove();
 const y=document.querySelector('.nhP small');if(y&&/2025/.test(y.textContent))y.innerHTML='в&nbsp;2025&nbsp;году';
 document.title='Программа прошлых лет · '+document.title})();</script>
