@@ -844,7 +844,7 @@ a.row1:hover b,a.row1:hover svg{color:var(--color-text-link)}
 @media (max-width:767px){.rvh{font:var(--text-heading-s);font-weight:600;margin-bottom:var(--spacing-24)}.rvf{grid-template-columns:minmax(0,1fr);margin-bottom:var(--spacing-40)}.rvf .hp{display:none}.rvf .au .ph{display:block}.rvf blockquote{font:var(--text-title-m);font-weight:500}}
 .rvm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-12);align-items:start;margin-top:var(--spacing-64)}
 .rvm>div{display:grid;gap:var(--spacing-12)}
-@media (max-width:1023px){.rvm{grid-template-columns:minmax(0,1fr)}.rqF{display:none}}
+@media (max-width:1023px){.rvm{grid-template-columns:minmax(0,1fr)}.rvm>div{display:contents}.rqF{display:none}} /* 23.12: в одну колонку отзывы идут по порядку, «Показать ещё» добавляет их в конец */
 @media (min-width:1024px) and (max-width:1371px){.rvc blockquote::before{content:"";float:right;width:var(--spacing-56);height:var(--spacing-56)}} /* 23.12: в узкой карточке цитата обтекает кавычку, как на телефоне */
 @media (max-width:767px){.rq{row-gap:var(--spacing-16)}.rqS{grid-column:1/-1;grid-row:1}.rqB{grid-row:2}.rqN{grid-row:2;margin:0}
  .rqC,.rvc{padding:var(--spacing-24)}.rqM,.rvc .rqM{right:16px;top:8px;font-size:96px;height:80px}.rvc blockquote{font:var(--text-title-s);font-weight:500;--lh-q:24px}html .rvc .rqM{font-size:72px;line-height:1;height:auto;top:var(--spacing-20);right:var(--spacing-16)}.rvc blockquote::before{content:"";float:right;width:var(--spacing-40);height:var(--spacing-48)}.rqC blockquote{padding-right:48px;font:var(--text-title-m);font-weight:500;--lh-q:28px}}
@@ -2979,7 +2979,7 @@ P.people=()=>{const Y=[...new Set(Object.keys(D.ts_all).map(k=>k.split('-')[0]))
  <div class="rqS" id="rqS">${[[231,'rqF f2',.4],[141,'rqF',.55]].flatMap(([x,c,o])=>[-1,1].map(d=>`<i class="${c}" aria-hidden="true" style="transform:translateX(${d*x}px);opacity:${o}"></i>`)).join('')}${RVF().map((r,i)=>RC(r,'rqC',i)).join('')}</div>
  <button class="rqB" id="rqX" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
  <div class="rqN" id="rqN" aria-live="polite"></div></div>
- <div class="rvm">${RVM().map(c=>`<div>${c.map(r=>RC(r,'rvc'+(r._i>=RVN?' rx':''))).join('')}</div>`).join('')}</div>${D.reviews.filter(r=>r.n!==RFT).length>RVN?'<div class="rvx"><button class="more" id="rvMore"><span>Показать ещё</span></button></div>':''}</section>
+ <div class="rvm">${RVM().map(c=>`<div>${c.map(r=>RC(r,'rvc'+(r._i>=RVN?' rx':'')).replace('<article',`<article style="order:${r._i}"`)).join('')}</div>`).join('')}</div>${D.reviews.filter(r=>r.n!==RFT).length>RVN?'<div class="rvx"><button class="more" id="rvMore"><span>Показать ещё</span></button></div>':''}</section>
 `};
 /* 12.12: в мозаике сначала 8, «Показать ещё» по центру добавляет по 8 (Василиса) */
 const RVN=8,RXI=x=>+x.dataset.k;
