@@ -550,6 +550,7 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 /* планшет */
 @media (max-width:1199px){.crR1>.accent{grid-column:1/-1;min-height:0}.crEm>div:last-child{grid-column:1/-1;min-height:0}.crSem .p{text-align:right;direction:rtl;overflow:visible}}
 @media (min-width:1200px) and (max-width:1399px){.crSem>:last-child .p{text-align:right;direction:rtl}}
+@media (min-width:768px) and (max-width:1199px){.crR1 .accent span{max-width:none}}
 @media (max-width:767px){.crR1>.accent,.crEm>div:last-child{grid-column:auto}}
 @media (max-width:1199px){.crPr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-32)}}
 @media (max-width:1023px){.crW{grid-template-columns:repeat(4,minmax(0,1fr))}.crW .c{height:112px;padding:0 16px}.crW .c:nth-child(6n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(4n){box-shadow:none}.crW.cut .c:nth-child(n+13){display:none}
@@ -2867,7 +2868,7 @@ P.career=()=>{
   ['<b>20–25 студентов</b> в год уезжают на семестр'],['<b>5–8 студентов</b> — на летние школы'],
   ...D.practice.slice(1).map(x=>[x])].map(([t,l])=>`<div class="crI"><div class="crLi">${t}</div>${l?`<div class="crA">${l}</div>`:''}</div>`).join('')}</div></section>
 <section class="sec crS crG"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
- <div class="crW${lgN>lgVis?' cut':''}" id="crW">${LGW.map((n,k)=>`<div class="c"><div class="lgm" style="--m:url(lg/m/${String(k).padStart(2,'0')}.png)"><img src="lg/c/${String(k).padStart(2,'0')}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
+ <div class="crW${lgN>lgVis?' cut':''}" id="crW">${LGW.map((n,k)=>`<div class="c"><div class="lgm" data-tip="${esc(n)}" style="--m:url(lg/m/${String(k).padStart(2,'0')}.png)"><img src="lg/c/${String(k).padStart(2,'0')}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
  ${lgN>lgVis?`<div class="crMore"><button class="btn s sm" id="crMore">Показать все ${lgN}</button></div>`:''}</section>
 <section class="sec crS"><h2 class="crT">Трудоустройство в цифрах</h2>
  <div class="bn crEm"><div class="dark"><div class="bnV"><b>&gt;2 000</b></div><span>${s['>2 000']}</span></div>
@@ -2895,7 +2896,7 @@ P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
 <div class="ptOr"><div class="ptOl"><ul class="crL" aria-label="Организации-партнёры">${PTN.orgs.map(n=>`<li>${n}</li>`).join('')}${PTN.orgsDemo.map(n=>`<li data-demo>${n}</li>`).join('')}</ul></div></div>
 <div class="ptS" id="ptS" style="--n:${PTN.fmt.length}">${PTN.fmt.map(([t,d,x],k)=>`<div class="ptP s${k+1}${k?'':' on'}"><button type="button" class="ptB" aria-expanded="${!k}" aria-controls="ptC${k}"><span class="v">${t}</span><span class="n" aria-hidden="true">${pd(k+1)}</span></button><div class="ptBg" aria-hidden="true">${pd(k+1)}</div><div class="ptC" id="ptC${k}"><h3>${t}</h3><div class="d">${d}</div><p>${x.replace(/(^|[\s(«])([а-яё]{1,2}) (?=\S)/gi,"$1$2\u00a0").replace(/ —/g,"\u00a0—")}</p></div></div>`).join('')}</div></div></section>
 <section class="sec ptGs"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
-<div class="crW ptG cut" id="ptG">${LGW.map((n,k)=>`<div class="c"><div class="lgm" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
+<div class="crW ptG cut" id="ptG">${LGW.map((n,k)=>`<div class="c"><div class="lgm" data-tip="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
 <div class="crMore"><button type="button" class="btn s sm" id="ptGm" aria-expanded="false">Показать все ${LGW.length}</button></div></section>`};
 function ptInit(){const S=$('#ptS');if(!S||S.dataset.i)return;S.dataset.i=1;
  const ps=[...S.children],show=k=>ps.forEach((p,i)=>{p.classList.toggle('on',i===k);p.firstElementChild.setAttribute('aria-expanded',i===k)});
