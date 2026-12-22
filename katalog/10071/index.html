@@ -2591,25 +2591,31 @@ html .lsIn .lsF .pop:has(.ddr)::-webkit-scrollbar-track{margin-bottom:61px}
 .ovSub .lsFab.ovFh{visibility:hidden}
 @media(max-width:767px){.ovGr .bgF .bgS1.bgS1{align-items:flex-start}.ovGr .bgF img,.ovGr .bgF svg{margin-left:calc(-1*var(--spacing-8))}.ovGr .bgF b{padding:0;margin:0}}
 .ovSub .ovHd{align-items:start}
-.dpO{display:inline-flex;align-items:center;gap:var(--spacing-8)}
+.dpM{flex:none;margin:0 calc(-1*var(--spacing-2)) 0 0}
 .dpRow{display:flex;gap:var(--spacing-8);align-items:flex-start;flex-wrap:wrap}
 .dpRow>.lsRow{flex:1 1 640px;min-width:0}
 .dpSw{display:flex;gap:var(--spacing-4);padding:var(--spacing-4);border-radius:var(--radius-12);background:var(--color-surface-primary);flex:none}
 .dpSw a{display:flex;align-items:center;justify-content:center;height:40px;padding:0 var(--spacing-16);border-radius:var(--radius-8);font:var(--text-label-m);font-weight:600;color:var(--color-text-secondary);transition:background .2s,color .2s}
 .dpSw a:hover{color:var(--color-text-primary)}.dpSw a[aria-current]{background:var(--color-text-primary);color:var(--color-text-inverse)}
-/* подпись меняется вместе с переключателем: высота под самую длинную, чтобы ряд не прыгал */
-@media(min-width:1280px) and (max-width:1439px){.ovSub .ovHd{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
-@media(min-width:1024px) and (max-width:1279px){.ovSub .ovHd p{min-height:5lh}}
-@media(min-width:768px) and (max-width:1023px){.ovSub .ovHd p{min-height:3lh}}
+.ovSub .dpH{display:none}
+.dpT{display:grid}.dpT>p{grid-area:1/1;align-self:end}.dpT>p.dpH{display:block;visibility:hidden}
+.ovHd h2 em{font-style:normal}
+@media(min-width:1024px){.ovSub .ovHd{grid-template-columns:minmax(0,1fr) 360px;align-items:end}.ovHd h2 em{display:block}}
+@media(min-width:1280px){.ovSub .ovHd{grid-template-columns:minmax(0,1fr) 486px}}
 @media(min-width:761px) and (max-width:1279px){.lsIn .dpRow{margin-bottom:var(--spacing-24)}.lsIn .dpRow>.lsRow{display:contents}.lsIn .dpRow>.lsRow>.lsBar{order:1;flex:1 1 200px}.lsIn .dpRow>.lsRow>.lsF{order:2;flex:1 0 100%}}
 @media(max-width:767px){.dpRow{gap:var(--spacing-12)}.dpRow>.lsRow{flex-basis:100%}.dpSw{width:100%}.dpSw a{flex:1}}
 .ovGr li[hidden],.ovAll[hidden]{display:none}
+.lsIn .lsMain .lsBox.dpN{background:none;box-shadow:none;padding:0}
+.dpEm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--spacing-16);min-height:328px;box-sizing:border-box;padding:var(--spacing-64) 0;text-align:center;color:var(--color-text-tertiary)}
+.dpEm svg{display:block}.dpEm .et{display:flex;flex-direction:column;gap:var(--spacing-4)}
+.dpEm b{font:var(--text-title-l);font-weight:500;color:var(--color-text-primary)}.dpEm span{font:var(--text-body-m);color:var(--color-text-secondary)}
+.dpEm button{font:var(--text-label-m);font-weight:600;color:var(--color-track-first-link);transition:opacity .2s}.dpEm button:hover{opacity:.8}
 .ovAll{display:flex;justify-content:center;margin-top:var(--spacing-24)}
 .ovGr .bgY[hidden]{display:none}
 .lsIn .lsT th:nth-child(1){width:44%}.lsIn .lsT th:nth-child(2){width:36%}
 .gsBt{display:flex;flex-wrap:wrap;gap:var(--spacing-12)}
 .gsBt .btn svg{flex:none}
-.ovGr .bgY b{font:var(--text-title-l);font-weight:600;letter-spacing:0}.ovGr .bgY li{font-weight:600}.ovGr .bgF{background:linear-gradient(110deg,rgb(240 138 58/.16),rgb(232 90 130/.14) 50%,rgb(74 143 216/.14)),var(--color-surface-primary)}.ovGr .bgF{align-items:center}.ovGr .bgS1{display:flex;flex-direction:column;align-items:center;justify-self:start;gap:var(--spacing-8)}.ovGr .bgS1 img{display:block;width:80px;height:80px}
+.ovGr .bgY b{font:var(--text-title-l);font-weight:600;letter-spacing:0}.ovGr .bgY li{font-weight:600}.ovGr .bgF{align-items:center}.ovGr .bgS1{display:flex;flex-direction:column;align-items:center;justify-self:start;gap:var(--spacing-8)}.ovGr .bgS1 img{display:block;width:80px;height:80px}
 .ovGr .bgY li{padding-top:0}
 @media (max-width:1279px){.ovHd h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}}
 @media (max-width:1023px){.ovHd{grid-template-columns:minmax(0,1fr);row-gap:var(--spacing-20);margin-bottom:var(--spacing-32)}}
@@ -3107,9 +3113,10 @@ function pjRoute(h){const [,k,n]=h.split('/');const ok=k&&PJX[k];const nv=!ok?{v
 const OVT={studenty:'Лучшие студенты',vypuskniki:'Лучшие выпускники'};let OVS='studenty';P.students=()=>'';
 const ovHash=()=>OVS==='studenty'?'students':'students/'+OVS;
 const ovRoute=h=>{const k=h.split('/')[1];OVS=OVT[k]?k:'studenty'};
-const ovGrads=()=>`<div class="lsIn"><div class="lsMain"><div class="dpRow">${ovSw()}<div class="lsRow"><div class="lsBar"><label class="lsS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Поиск по ФИО" autocomplete="off" aria-label="Поиск по ФИО"><button type="button" class="x" id="gqx" hidden aria-label="Очистить"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label></div></div></div></div></div><div class="ovGr" id="dpG">${D.best_grads.map((g,i)=>`<div class="bgY${i?'':' bgF'}"${i>2?' hidden':''}>${i?`<b>${g[0]}</b>`:`<div class="bgS1"><img src="../luchshie/md/vypusknik.png" width="80" height="80" alt=""><b>${g[0]}</b></div>`}<ul>${g[1].map(n=>`<li>${n}</li>`).join('')}</ul></div>`).join('')}</div><div id="dpE" class="lsIn" hidden></div>${D.best_grads.length>3?'<div class="ovAll"><button type="button" class="btn s" data-ovall>Показать все годы</button></div>':''}`;
-const ovSw=()=>D.best_grads.length?`<nav class="dpSw" aria-label="Студенты или выпускники"><a href="#students"${OVS==='studenty'?' aria-current="page"':''}>Студенты</a><a href="#students/vypuskniki"${OVS==='studenty'?'':' aria-current="page"'}>Выпускники</a></nav>`:'';
-const ovSubH=()=>`${OVS!=='studenty'?`<section class="sec ovSub" id="dpV"><div class="ovHd"><h2>Лучшие <span>студенты${D.best_grads.length?" и&nbsp;выпускники":""}</span></h2><div><p>Звание «Лучший выпускник УрФУ» присваивается по&nbsp;<a href="https://urfu.ru/fileadmin/user_upload/site_15560/dit_docs/Prikaz_po_osnovnoi_dejatelnosti_No_0353_03_ot_15.04.2019__Ob_otbore_kandidatur_na_zvanie___Luchshii_vypuskn__1698386_v2_.pdf" target="_blank" rel="noopener">Регламенту</a>. Списки по&nbsp;годам на&nbsp;основании приказов из&nbsp;системы «University», с&nbsp;2016&nbsp;года.</p></div></div>${ovGrads()}</section>`:`<section class="sec ovSub" id="dpS"><div class="ovHd"><h2>Лучшие <span>студенты${D.best_grads.length?" и&nbsp;выпускники":""}</span></h2><div><p>Каждый семестр УрФУ составляет списки 10&nbsp;% лучших студентов по&nbsp;общему, учебному, научному и&nbsp;внеучебному <a href="https://privet.urfu.ru/ratings" target="_blank" rel="noopener">рейтингам</a>.</p></div></div><div class="lsIn"><div class="lsMain"><div class="dpRow">${ovSw()}<div class="lsRow">
+const ovGrads=()=>`<div class="lsIn"><div class="lsMain"><div class="dpRow">${ovSw()}<div class="lsRow"><div class="lsBar"><label class="lsS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Поиск по ФИО" autocomplete="off" aria-label="Поиск по ФИО"><button type="button" class="x" id="gqx" hidden aria-label="Очистить"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label></div></div></div></div></div><div class="ovGr" id="dpG">${D.best_grads.map((g,i)=>`<div class="bgY${i?'':' bgF'}"${i>2?' hidden':''}>${i?`<b>${g[0]}</b>`:`<div class="bgS1"><img src="../luchshie/md/vypusknik.png" width="80" height="80" alt=""><b>${g[0]}</b></div>`}<ul>${g[1].map(n=>`<li>${n}</li>`).join('')}</ul></div>`).join('')}</div><div id="dpE" hidden></div>${D.best_grads.length>3?'<div class="ovAll"><button type="button" class="btn s" data-ovall>Показать все годы</button></div>':''}`;
+const ovSw=()=>D.best_grads.length?'<nav class="dpSw" aria-label="Студенты или выпускники"><a href="#students" data-v="studenty">Студенты</a><a href="#students/vypuskniki" data-v="vypuskniki">Выпускники</a></nav>':'';
+const ovSubH=()=>`<section class="sec ovSub"><div class="ovHd"><h2>Лучшие <span>студенты${D.best_grads.length?' <em>и&nbsp;выпускники</em>':''}</span></h2><div class="dpT"><p data-dp="studenty">Каждый семестр УрФУ составляет списки 10&nbsp;% лучших студентов по&nbsp;общему, учебному, научному и&nbsp;внеучебному <a href="https://privet.urfu.ru/ratings" target="_blank" rel="noopener">рейтингам</a>.</p>${D.best_grads.length?`<p data-dp="vypuskniki">Звание «Лучший выпускник УрФУ» присваивается по&nbsp;<a href="https://urfu.ru/fileadmin/user_upload/site_15560/dit_docs/Prikaz_po_osnovnoi_dejatelnosti_No_0353_03_ot_15.04.2019__Ob_otbore_kandidatur_na_zvanie___Luchshii_vypuskn__1698386_v2_.pdf" target="_blank" rel="noopener">Регламенту</a>. Списки по&nbsp;годам на&nbsp;основании приказов из&nbsp;системы «University», с&nbsp;2016&nbsp;года.</p>`:''}</div></div>
+<div data-dp="studenty"><div class="lsIn"><div class="lsMain"><div class="dpRow">${ovSw()}<div class="lsRow">
 <div class="lsBar" id="bar">
  <label class="lsS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
  <input id="q" type="search" placeholder="Поиск по ФИО" autocomplete="off" aria-label="Поиск по ФИО"><button class="x" id="qx" hidden aria-label="Очистить"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
@@ -3119,25 +3126,28 @@ const ovSubH=()=>`${OVS!=='studenty'?`<section class="sec ovSub" id="dpV"><div c
 <div class="lsF" id="ff" role="dialog" aria-label="Фильтры">
   <div class="lsShH"><h2>Фильтры</h2><button type="button" class="lsShX" id="shx" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="sel"><select id="fs" aria-label="Семестр"></select></div>
-  <div class="sel"><select id="fr" aria-label="Рейтинг"></select></div>
+  <div class="sel"><select id="fr" multiple aria-label="Рейтинг" data-ph="Все рейтинги" data-nm="Рейтинг"></select></div>
   <div class="sel" id="fcg"><select id="fc" multiple aria-label="Курс" data-ph="Все курсы" data-nm="Курс"></select></div>
   <button class="lsReset" id="rs" hidden>Сбросить</button><span id="fsl" hidden></span>
   <div class="lsShF"><button type="button" class="lsShR" data-act="freset" disabled>Сбросить</button><button type="button" class="lsShG" id="shg">Показать</button></div>
 </div>
 </div></div>
 <div class="lsCh" id="ch" hidden></div>
-<div class="lsBox"><section id="res"></section></div></div></div></section>`}`;
+<div class="lsBox"><section id="res"></section></div></div></div></div>${D.best_grads.length?`<div data-dp="vypuskniki">${ovGrads()}</div>`:''}</section>`;
+/* каркас один: переключатель прячет и показывает части, поэтому шапка и ряд не мигают и не прыгают */
+const ovShow=()=>{const v=OVS==='vypuskniki'&&D.best_grads.length?OVS:'studenty';$$('.ovSub [data-dp]').forEach(x=>x.classList.toggle('dpH',x.dataset.dp!==v));$$('.dpSw a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const dpEmp=(p,b)=>`<div class="dpEm"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div class="et"><b>Никого не нашли</b><span>${p}</span></div>${b}</div>`;
 /* поиск по ФИО у выпускников: слова в любом порядке, годы без совпадений прячутся */
 const dpFind=()=>{const inp=$('#gq'),norm=s=>s.toLowerCase().replace(/ё/g,'е'),ws=norm(inp.value.trim()).split(/\s+/).filter(Boolean),all=$('.ovAll');let n=0;
  $('#gqx').hidden=!inp.value;
  $$('#dpG .bgY').forEach((y,i)=>{let k=0;y.querySelectorAll('li').forEach(li=>{const N=norm(li.textContent);li.hidden=!ws.every(w=>N.includes(w));if(!li.hidden)k++});
   y.hidden=!k||(!ws.length&&!!all&&i>2);n+=k});
  if(all)all.hidden=ws.length>0;
- const e=$('#dpE');e.hidden=n>0;e.innerHTML=n?'':`<div class="lsMain"><div class="lsBox"><div class="lsE"><svg class="lsEi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/></svg><div class="et"><h3>Никого не нашли</h3><p>Проверь написание или сократи запрос</p></div></div></div></div>`};
+ const e=$('#dpE');e.hidden=n>0;e.innerHTML=n?'':dpEmp('Проверь написание или сократи запрос.','<button type="button" data-gqx>Очистить поиск</button>')};
 document.addEventListener('input',e=>{if(e.target.id==='gq')dpFind()});
-document.addEventListener('click',e=>{if(e.target.closest('#gqx')){$('#gq').value='';dpFind();$('#gq').focus()}});
+document.addEventListener('click',e=>{if(e.target.closest('#gqx,[data-gqx]')){$('#gq').value='';dpFind();$('#gq').focus()}});
 const ovFab=()=>{const f=$('.ovSub .lsFab'),m=$('.ovSub .lsRow');if(!f||!m)return;f.classList.add('ovFh');new IntersectionObserver(e=>f.classList.toggle('ovFh',!e[0].isIntersecting&&e[0].boundingClientRect.top>0)).observe(m)};
-const ovRender=()=>{const pg=$('#pg-students');if(!pg||!built.students)return;document.documentElement.classList.remove('lsShOn');pg.innerHTML=ovSubH();if(OVS==='studenty'){lsMount(pg.querySelector('.lsIn'));ovFab()}pjCrumb()};
+const ovRender=()=>{const pg=$('#pg-students');if(!pg||!built.students)return;document.documentElement.classList.remove('lsShOn');pg.innerHTML=ovSubH();lsMount(pg.querySelector('[data-dp] .lsIn'));ovFab();ovShow();pjCrumb()};
 /* список лучших студентов программы: код страницы katalog/luchshie/, без фильтров «Институт» и «Программа» и без столбца «Программа» */
 function lsMount(root){const T=D.ts_all;{const D=(()=>{const K={'Общий рейтинг':1,'Учебный рейтинг':2,'Научный рейтинг':4,'Внеучебный рейтинг':8};const ks=Object.keys(T).filter(k=>Object.values(T[k]).some(a=>a.length)).sort().reverse(),st={};ks.forEach(k=>{const m={};Object.entries(T[k]).forEach(([r,a])=>a.forEach(([n,c])=>{(m[n+c]=m[n+c]||[n,+c,0,0])[3]|=K[r]}));st[k]=Object.values(m).sort((a,b)=>a[0].localeCompare(b[0],'ru'))});return {progs:[["10071", "Мировая экономика и международный бизнес", "38.03.01 Экономика", "ba", true]],sems:ks.map(k=>{const [y,h]=k.split('-');return [k,`${y}-${+y+1}, ${h==='2'?'весенний':'осенний'} семестр`]}),st,gr:[],inst:['ИнЭУ'],instHas:'ИнЭУ',lvn:{}}})();
 
@@ -3158,7 +3168,7 @@ const opt=(v,t,sel)=>`<option value="${v}"${sel?' selected':''}>${t}</option>`;
 const lvn=l=>D.lvn[l];
 function fill(){
  $('#fs').innerHTML=D.sems.map(([k,t])=>opt(k,SEM(t),S.s===k)).join('');
- $('#fr').innerHTML=opt(0,'Все рейтинги',!S.r)+R.map(([b,t])=>opt(b,t,S.r===b).replace('<option','<option data-md="'+MDF[b]+'"')).join('');
+ $('#fr').innerHTML=R.map(([b,t])=>opt(b,t,S.r&b).replace('<option','<option data-md="'+MDF[b]+'"')).join('');
  $('#fc').innerHTML=[1,2,3,4,5].filter(c=>D.sems.some(([k])=>D.st[k].some(x=>x[1]===c))).map(c=>opt(c,c+' курс',S.C.has(String(c)))).join('');
  $('#fc').classList.toggle('on',!!$('#fc').value);$('#rs').hidden=true;chips()}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
@@ -3166,7 +3176,7 @@ function chips(){const c=$('#ch');if(!c)return;const it=[];
  S.I.forEach(v=>it.push(['I',v,D.inst[+v]]));S.P.forEach(v=>it.push(['P',v,P[+v][1]]));
  /* 19.12 (Василиса): у семестра тоже есть тег, когда выбран не последний; × возвращает последний */
  if(S.v==='st'&&S.s!==D.sems[0][0])it.push(['s',S.s,SEM(D.sems.find(x=>x[0]===S.s)[1])]);
- if(S.r)it.push(['r',S.r,R.find(x=>x[0]===S.r)[1]]);
+ R.forEach(([b,t])=>{if(S.r&b)it.push(['r',b,t])});
  [...S.C].sort().forEach(v=>it.push(['C',v,v+' курс']));
  const X='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4 4 12"/></svg>';
  c.innerHTML=it.map(([k,v,tx])=>`<span class="fchip"><span>${tx}</span><button type="button" data-chip="${k}" data-cv="${v}" aria-label="Убрать: ${tx}">${X}</button></span>`).join('')+(it.length?'<button type="button" class="reset" data-act="freset">Сбросить всё</button>':'');
@@ -3195,10 +3205,8 @@ const IC={
  filter:LI('<path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055"/><path d="m22 3-5 5"/><path d="m17 3 5 5"/>'),
  db:LI('<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>'),
  users:LI('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>')};
-function empty(){
- if(S.q.trim())return [IC.search,'Никого не нашли',`По запросу «${S.q.trim()}» в этом семестре никого нет. Проверь написание или убери фильтры.`,'<button class="btn s" data-act="reset">Сбросить фильтры</button>'];
- if(S.r)return [IC.users,'В этом рейтинге никого нет','Выбери другой рейтинг, курс или семестр.','<button class="btn s" data-act="allr">Все рейтинги</button>'];
- return [IC.filter,'Никого не нашли','Убери часть фильтров.','<button class="btn s" data-act="reset">Сбросить фильтры</button>']}
+function empty(){const f=S.r||S.C.size||S.s!==D.sems[0][0],q=S.q.trim();
+ return dpEmp(q?(f?'Проверь написание или измени фильтры.':'Проверь написание или сократи запрос.'):'Попробуй изменить фильтры.',f?'<button type="button" data-act="reset">Сбросить всё</button>':'<button type="button" data-act="reset">Очистить поиск</button>')}
 function render(){
  fill();document.querySelectorAll('.seg [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
  const {base,list}=rows();
@@ -3206,7 +3214,7 @@ function render(){
  const sl=list.slice((S.pg-1)*PER,S.pg*PER);
  const showP=false;/* 18.12 (Василиса): столбец программы всегда */
  let h;
- if(!n){const [ic,t,p,b]=empty();h=`<div class="lsE">${ic}<div class="et"><h3>${t}</h3><p>${p}</p></div>${b}</div>`}
+ if(!n)h=empty();
  else{
   const word=S.v==='st'?plural(n,'студент','студента','студентов'):plural(n,'выпускник','выпускника','выпускников');
   const ctx=S.v==='st'?SEM(D.sems.find(x=>x[0]===S.s)[1]):(S.y?'выпуск '+S.y:'все годы');
@@ -3219,7 +3227,7 @@ function render(){
    h+=`<div class="pjPgn"><nav class="pjPgB" aria-label="Страницы">${ar(S.pg-1,'Назад',S.pg<2)}${pg.map(i=>i==='…'?'<span class="pjPgE">…</span>':`<button type="button" class="pjPg${i==S.pg?' on':''}" data-pg="${i}"${i==S.pg?' aria-current="page"':''}>${i}</button>`).join('')}${ar(S.pg+1,'Вперёд',S.pg>=pages)}</nav><span class="pjPgC">${(S.pg-1)*PER+1}–${Math.min(n,S.pg*PER)} из ${n}</span></div>`}
   else h+='<div class="lsPg"></div>';
  }
- $('#res').innerHTML=h;
+ $('#res').innerHTML=h;$('.lsBox').classList.toggle('dpN',!n);
  $('#shg').textContent='Показать '+n.toLocaleString('ru');/* 18.12 (Василиса): число найденных на кнопке шторки */
  $('#qx').hidden=!S.q;
 
@@ -3231,7 +3239,7 @@ document.addEventListener('click',e=>{
  else if(t.dataset.pg){S.pg=+t.dataset.pg;render();$('#bar').scrollIntoView({behavior:'smooth'})}
  else if(t.id==='qx'){S.q='';$('#q').value='';render();$('#q').focus()}
  else if(t.id==='rs'||t.dataset.act==='reset'){Object.assign(S,{s:D.sems[0][0],y:'',r:0,q:'',pg:1});S.I.clear();S.P.clear();S.C.clear();$('#q').value='';render()}
- else if(t.dataset.chip){if(t.dataset.chip==='s')S.s=D.sems[0][0];else if(t.dataset.chip==='r')S.r=0;else S[t.dataset.chip].delete(t.dataset.cv);S.pg=1;render()}
+ else if(t.dataset.chip){if(t.dataset.chip==='s')S.s=D.sems[0][0];else if(t.dataset.chip==='r')S.r&=~t.dataset.cv;else S[t.dataset.chip].delete(t.dataset.cv);S.pg=1;render()}
  else if(t.dataset.act==='freset'){S.s=D.sems[0][0];S.r=0;S.I.clear();S.P.clear();S.C.clear();S.pg=1;render()}
  else if(t.dataset.act==='sem'){S.s=t.dataset.s;render()}
  else if(t.dataset.act==='allr'){S.r=0;render()}
@@ -3240,7 +3248,7 @@ document.addEventListener('click',e=>{
 $('#q').addEventListener('input',e=>{S.q=e.target.value;S.pg=1;render()});
 const msv=s=>new Set([...s.selectedOptions].map(o=>o.value));
 $('#fs').addEventListener('change',e=>{if(S.v==='st')S.s=e.target.value;else S.y=e.target.value;S.pg=1;render()});
-$('#fr').addEventListener('change',e=>{S.r=+e.target.value;S.pg=1;render()});
+$('#fr').addEventListener('change',e=>{S.r=[...e.target.selectedOptions].reduce((a,o)=>a|+o.value,0);S.pg=1;render()});
 $('#fc').addEventListener('change',e=>{S.C=msv(e.target);S.pg=1;render()});
 /* тултип медалей */
 
@@ -3279,8 +3287,8 @@ new MutationObserver(cnt).observe($('#res'),{childList:true});cnt()})();
   const sync=()=>{const so=[...s.selectedOptions];const o=s.multiple?null:s.options[s.selectedIndex];/* 18.12 (Василиса): в поле — название фильтра, выбранное — только тегами; число выбранных — бейджем */
 const lb=s.multiple?s.dataset.nm:(o?o.textContent:'');b.innerHTML='<span class="ddl">'+lb+'</span>'+(s.multiple&&so.length?'<b class="ddn">'+so.length+'</b>':'')+'<svg class="ddc" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';if(s.multiple)s.classList.toggle('on',so.length>0);b.classList.toggle('on',s.classList.contains('on'));b.disabled=s.disabled;b.setAttribute('aria-label',s.getAttribute('aria-label')||'')};
   new MutationObserver(sync).observe(s,{childList:true,attributes:true,subtree:true});s.addEventListener('change',sync);sync();
-  const fillP=()=>{if(s.multiple){p.setAttribute('aria-multiselectable','true');p.innerHTML=[...s.options].map((o,i)=>`<button type="button" role="option" data-oi="${i}" aria-selected="${o.selected}"><i class="cbx">${o.selected?CK:''}</i><span>${o.textContent}</span></button>`).join('')+(s.selectedOptions.length?'<button type="button" class="ddr" data-clr>Сбросить</button>':'')}
-   else p.innerHTML=[...s.options].map((o,i)=>`<button type="button" role="option" data-oi="${i}" aria-selected="${i===s.selectedIndex}">${o.dataset.md?`<span class="dpO"><img src="../luchshie/md/${o.dataset.md}.png" width="24" height="24" alt="">${o.textContent}</span>`:o.textContent}${i===s.selectedIndex?CK:''}</button>`).join('')};
+  const fillP=()=>{if(s.multiple){p.setAttribute('aria-multiselectable','true');p.innerHTML=[...s.options].map((o,i)=>`<button type="button" role="option" data-oi="${i}" aria-selected="${o.selected}"><i class="cbx">${o.selected?CK:''}</i>${o.dataset.md?`<img class="dpM" src="../luchshie/md/${o.dataset.md}.png" width="24" height="24" alt="">`:''}<span>${o.textContent}</span></button>`).join('')+(s.selectedOptions.length?'<button type="button" class="ddr" data-clr>Сбросить</button>':'')}
+   else p.innerHTML=[...s.options].map((o,i)=>`<button type="button" role="option" data-oi="${i}" aria-selected="${i===s.selectedIndex}">${o.textContent}${i===s.selectedIndex?CK:''}</button>`).join('')};
   b.addEventListener('click',e=>{e.stopPropagation();const was=b.getAttribute('aria-expanded')==='true';closeAll();if(was)return;
    fillP();
    b.setAttribute('aria-expanded','true');show(p);(p.querySelector('[aria-selected=true]')||p.firstChild)?.focus({preventScroll:true})});
@@ -3297,12 +3305,12 @@ const lb=s.multiple?s.dataset.nm:(o?o.textContent:'');b.innerHTML='<span class="
 }}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-ovall]');if(m){document.querySelectorAll('.ovGr .bgY[hidden]').forEach(x=>x.hidden=false);m.parentElement.remove();return}
  const w=e.target.closest('.dpSw a');if(w){e.preventDefault();if(!w.hasAttribute('aria-current'))location.replace(w.getAttribute('href'));return}
- if(e.target.closest('[data-go]')&&OVS!=='studenty'){OVS='studenty';ovRender()}},true);
+ if(e.target.closest('[data-go]')&&OVS!=='studenty'){OVS='studenty';ovShow()}},true);
 const ovOld=h=>h==='overview/studenty'?'students/studenty':h==='overview/vypuskniki'?'students/vypuskniki':h;
 addEventListener('hashchange',()=>{const h=ovOld(location.hash.slice(1)),on=document.querySelector('.tab[aria-selected="true"]').dataset.go;
  if(h==='overview'&&on==='students'){setTimeout(()=>document.getElementById('luchshie').scrollIntoView({block:'center',behavior:'instant'}));return}
  if(!/^students(\/|$)/.test(h))return;
- ovRoute(h);if(built.students)ovRender();if(on!=='students'){go('students');pjTop()}});
+ ovRoute(h);if(built.students)ovShow();if(on!=='students'){go('students');pjTop()}});
 
 let PJST=['projects'];
 function pjHash(){return PJS.v==='tab'?'projects':PJS.v==='sec'?'projects/'+PJS.k:'projects/'+PJS.k+'/'+PJS.n}
