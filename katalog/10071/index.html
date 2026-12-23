@@ -2009,12 +2009,13 @@ html .pjPg{min-width:36px;height:36px}
 .mnT h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
 .mnT p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
 .mnT .btn{grid-area:2/1;justify-self:start;margin-top:var(--spacing-32)}
+.mnT{position:relative;z-index:1}.mnT .btn:not(:hover){background:var(--color-bg-primary)}
 .mnN{grid-area:1/2}
 .mnN b{display:block;font:600 120px/108px var(--font-family-base);letter-spacing:-.04em}
 .mnN span{display:block;font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
-.mnC{display:block;height:520px;margin-top:var(--spacing-24);-webkit-mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent);mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.mnC{display:block;height:520px;margin-top:calc(var(--spacing-32)*-1);pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent);mask:linear-gradient(transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 @media (max-width:1023px){.mnN b{font-size:96px;line-height:88px}}
-@media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnN{grid-area:3/1;margin-top:var(--spacing-24)}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px;-webkit-mask:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent);mask:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
+@media (max-width:767px){.mnT{grid-template-columns:minmax(0,1fr)}.mnT h2{font:var(--text-heading-s);font-weight:600}.mnT p,.mnN span{font-size:16px;line-height:24px}.mnN{grid-area:3/1;margin-top:var(--spacing-24)}.mnN b{font-size:72px;line-height:72px}.mnC{height:420px;margin-top:0;-webkit-mask:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent);mask:linear-gradient(transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
 
 /* ── «Содержание»: «Преимущества программы» бенто на 4 карточки (Василиса, 19.12): белые карточки чередуются с «Майнорами» без подложки */
 .bn.adv b{font-variant-numeric:normal}.bn.adv .w2 span{max-width:72ch}
