@@ -2196,7 +2196,6 @@ html .dyMenu button,html .dkY .seg .dyMenu button{padding:0 var(--spacing-8)}
 .lsIn .lsT{width:100%;border-collapse:collapse}
 .lsIn .lsT th{font:var(--text-body-s);font-weight:500;color:var(--color-text-tertiary);text-align:left;padding:0 var(--spacing-16) var(--spacing-12);border-bottom:1px solid var(--color-border-primary)}
 .lsIn .lsT td{padding:var(--spacing-16);border-bottom:1px solid var(--color-border-primary);vertical-align:middle}
-.lsIn .lsT tr:hover td{background:var(--color-surface-hover)}
 .lsIn .lsT td:first-child,.lsIn .lsT th:first-child{padding-left:var(--spacing-8)}
 .lsIn .lsN b{display:block;font:var(--text-title-s);font-weight:600}
 .lsIn .lsN mark{background:var(--color-bg-selection);color:inherit;border-radius:3px}
@@ -3166,6 +3165,8 @@ let PJCR0=null;function pjCrumb(){const c=document.querySelector('nav.crumbs');i
 function pjRoute(h){const [,a,b]=h.split('/'),all=pjAll();let n=/^\d+$/.test(a||'')?+a:PJX[a]&&/^\d+$/.test(b||'')?all.findIndex(x=>x.k0===a&&x.i===+b):-1;PJS=all[n]?{v:'pj',n}:{v:'tab'}}
 /* ── 22.12 (Василиса): вкладка «Доска почёта» после «Преподавателей», перед «Событиями». Заголовок постоянный,
    переключатель «Студенты / Выпускники» — первым в ряду фильтров; меняются подпись, фильтры и список. #students, #students/vypuskniki. ── */
+/* ПРИМЕР: у 10071 на сайте УрФУ лучшие выпускники есть только за 2025. Строка 2024 с вымышленными именами показывает, как выглядят несколько лет (Василиса, 23.12). Для настоящих данных — удалить. */
+if(D.best_grads.length===1)D.best_grads.push(['2024',['Орлова Мария Игоревна','Соколов Артём Павлович']]);
 const OVT={studenty:'Лучшие студенты',vypuskniki:'Лучшие выпускники'};let OVS='studenty';P.students=()=>'';
 const ovHash=()=>OVS==='studenty'?'students':'students/'+OVS;
 const ovRoute=h=>{const k=h.split('/')[1];OVS=OVT[k]?k:'studenty'};
