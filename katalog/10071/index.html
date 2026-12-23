@@ -2100,6 +2100,9 @@ html .pjPg{min-width:36px;height:36px}
 /* типовой блок «строки»: тот же, что «Изучай больше» в «Обзоре» (Василиса, 23.12). У строки может быть ссылка или файл; без них нет ни иконки, ни наведения */
 #pg-trajectories .btn.s{box-shadow:inset 0 0 0 1px var(--color-border-secondary)}
 .chO.rw h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
+.chO.rw b{font:var(--text-title-l);font-weight:600;letter-spacing:0}.chO.rw li span{font:var(--text-body-l);font-weight:500}
+@media (min-width:768px){.chO.rw a,.chO.rw .ro{grid-template-columns:minmax(0,5fr) minmax(0,6fr) var(--spacing-32);min-height:var(--spacing-96);padding:var(--spacing-20) 0}}
+@media (max-width:1023px){.chO.rw b{font:var(--text-title-m);font-weight:600}.chO.rw li span{font-size:16px;line-height:24px}}
 .chO .ro{display:grid;grid-template-columns:calc((100% - var(--spacing-20))/2) minmax(0,1fr) var(--spacing-32);gap:var(--spacing-20);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;transition:opacity .3s}
 .chO .ro span{font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
 .chO li span{text-wrap:pretty}
