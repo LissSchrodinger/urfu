@@ -542,6 +542,26 @@ html .pop .reset:hover:not(:disabled)::after{background:var(--color-surface-hove
 }
 html .lv{font-weight:500}
 html .pc a{font-weight:600}
+/* 23.12: название программы целиком (по нему сравнивают); «+» приколот справа и виден при любой прокрутке; на 1280 помещаются 4 программы, на 1024 — 3 */
+html .pc b{-webkit-line-clamp:6;overflow-wrap:break-word}
+@media(max-width:1439px){html .pc b{hyphens:auto;hyphenate-limit-chars:16 6 4}}
+@media(min-width:1024px){
+  .head .slw{position:sticky;right:0;z-index:2}
+  .head .slw::before{content:"";position:absolute;z-index:-1;inset:calc(-1*var(--spacing-20)) calc(-1*var(--spacing-28)) -400px calc(-1*var(--spacing-16));background:var(--color-surface-primary)}
+}
+@media(min-width:1024px) and (max-width:1439px){
+  :root{--col-label:184px}
+  .g,.cols{column-gap:var(--spacing-16)}
+  .card::before{left:calc(var(--spacing-28) + var(--col-label) + var(--spacing-16))}
+}
+@media(max-width:1023px){.none .head{display:none}}
+@media(max-width:767px){
+  html .v li{gap:var(--spacing-4);hyphens:manual}
+  html .pc{padding-right:0}
+  html .pc b{font:600 var(--text-body-s)}
+  .head,.card{padding-left:var(--spacing-16);padding-right:var(--spacing-16)}
+  .mini{padding-left:var(--spacing-32);padding-right:var(--spacing-32)}
+}
 </style></head>
 <body>
 <header class="hA">
@@ -577,26 +597,26 @@ html .pc a{font-weight:600}
 const P=[
  {id:10071,n:'Мировая экономика и международный бизнес',c:'38.03.01 Экономика',inst:'ИнЭУ',
   must:[['Математика',40],['Русский язык',40]],opt:[['География',40],['Иностранный язык',40],['Информатика',46],['История',40],['Обществознание',45]],
-  b:[8,1,1,8],paid:118,cost:390000,disc:331500,thr:250,form:'Очная',term:'4 года',lang:'Русский, частично английский',pass:283,href:'../10071/'},
+  b:[8,1,1,8],paid:118,cost:390000,disc:331500,thr:250,form:'Очная',term:'4\u00a0года',lang:'Русский, частично английский',pass:283,href:'../10071/'},
  {id:1,n:'Международный и корпоративный менеджмент',c:'38.03.02 Менеджмент',inst:'ИнЭУ',
   must:[['Математика',40],['Русский язык',40]],opt:[['Иностранный язык',40],['Информатика',46],['История',40],['Обществознание',45]],
-  b:[14,2,2,0],paid:110,cost:300000,disc:255000,thr:250,form:'Очная',term:'4 года',lang:'Русский',pass:null},
+  b:[14,2,2,0],paid:110,cost:300000,disc:255000,thr:250,form:'Очная',term:'4\u00a0года',lang:'Русский',pass:null},
  {id:2,n:'Государственное и муниципальное управление',c:'38.03.04 Государственное и муниципальное управление',inst:'ИнЭУ',
   must:[['Обществознание',45],['Русский язык',40]],opt:[['Иностранный язык',40],['История',40],['Математика',40]],
-  b:[4,2,2,8],paid:64,cost:300000,disc:255000,thr:250,form:'Очная',term:'4 года',lang:'Русский',pass:null},
+  b:[4,2,2,8],paid:64,cost:300000,disc:255000,thr:250,form:'Очная',term:'4\u00a0года',lang:'Русский',pass:null},
  {id:3,n:'Менеджмент в энергетике и высокотехнологичных отраслях',c:'38.03.02 Менеджмент',inst:'ИнЭУ',
   must:[['Математика',40],['Русский язык',40]],opt:[['Иностранный язык',40],['Информатика',46],['История',40],['Обществознание',45]],
-  b:[8,1,1,0],paid:60,cost:275000,disc:233800,thr:250,form:'Очная',term:'4 года',lang:'Русский',pass:null},
+  b:[8,1,1,0],paid:60,cost:275000,disc:233800,thr:250,form:'Очная',term:'4\u00a0года',lang:'Русский',pass:null},
  {id:4,n:'Социология управления и организаций',c:'39.03.01 Социология',inst:'ИнЭУ',
   must:[['Обществознание',45],['Русский язык',40]],opt:[['Иностранный язык',40],['История',40],['Математика',40]],
-  b:[24,3,3,0],paid:90,cost:246000,disc:209100,thr:235,form:'Очная',term:'4 года',lang:'Русский',pass:null},
+  b:[24,3,3,0],paid:90,cost:246000,disc:209100,thr:235,form:'Очная',term:'4\u00a0года',lang:'Русский',pass:null},
  {id:5,n:'Промышленный менеджмент и инвестиционно-строительный бизнес',c:'38.03.02 Менеджмент',inst:'ИнЭУ',
   must:[['Математика',40],['Русский язык',40]],opt:[['Иностранный язык',40],['Информатика',46],['История',40],['Обществознание',45]],
-  b:[8,1,1,0],paid:79,cost:300000,disc:255000,thr:250,form:'Очная',term:'4 года',lang:'Русский',pass:null},
+  b:[8,1,1,0],paid:79,cost:300000,disc:255000,thr:250,form:'Очная',term:'4\u00a0года',lang:'Русский',pass:null},
  // 9796 — несколько форм (кейс Т-5): programs.edu.urfu.ru/ru/9796/, 12.12; разбивки бюджета по квотам и порога скидки на странице нет
  {id:9796,n:'Прикладная информатика',c:'09.03.03 Прикладная информатика',inst:'ИРИТ-РтФ',
   must:[['Математика',40],['Русский язык',40]],opt:[['Информатика',46],['Физика',41]],lang:'Русский',pass:null,
-  F:[{f:'Очная',t:'4 года',b:130,paid:80,cost:300000,disc:255000},{f:'Очно-заочная',t:'4,6 года',b:0,paid:50,cost:197000,disc:null},{f:'Заочная',t:'4,6 года',b:0,paid:55,cost:165000,disc:null}]}
+  F:[{f:'Очная',t:'4\u00a0года',b:130,paid:80,cost:300000,disc:255000},{f:'Очно-заочная',t:'4,6\u00a0года',b:0,paid:50,cost:197000,disc:null},{f:'Заочная',t:'4,6\u00a0года',b:0,paid:55,cost:165000,disc:null}]}
 ];
 // «Хочу в науку» (Т-1, Т-3, Т-4): programs.edu.urfu.ru/ru/10419–10421, 12.12. Одинаковые код и название, разные институты;
 // испытания — документом, стоимость — ссылкой «Подробнее» на magister.urfu.ru; мест на странице нет.
@@ -605,25 +625,25 @@ const COSTURL='https://magister.urfu.ru/ru/documents/stoimost-obuchenija/';
  [10420,'Физико-технологический институт','ФТИ','/media/documents/00106136.pdf','/media/documents/00106134.pdf'],
  [10421,'Химико-технологический институт','ХТИ','/media/documents/00104883.pdf','/media/documents/00104877.pdf']].forEach(([id,full,inst,d1,d2])=>P.push({id,path:'science',lv:'Аспирантура',n:'Аналитическая химия',c:'1.4.2 Аналитическая химия',inst,instFull:full,
   docs:[{t:'Программа вступительных испытаний',s:'PDF, 2,5 МБ',u:d1},{t:'Программа вступительных испытаний по иностранным языкам',s:'PDF, 9,8 МБ',u:d2}],
-  costUrl:COSTURL,form:'Очная',term:'4 года',lang:'Русский',pass:null,href:'https://programs.edu.urfu.ru/ru/'+id+'/'}));
+  costUrl:COSTURL,form:'Очная',term:'4\u00a0года',lang:'Русский',pass:null,href:'https://programs.edu.urfu.ru/ru/'+id+'/'}));
 // Т-3: испытания бывают ссылкой вместо списка. Пример с programs.edu.urfu.ru/ru/10956/: «Программа вступительных испытаний: Ссылка на документ»
 P.find(p=>p.id===10420).docs[1]={t:'Ссылка на документ',l:'#'};
 // Несколько форм (Т-5, 12.12): в ячейке цифра, под ней форма; нет значения — серый прочерк
 const NA='<span class="na0">—</span>';
 const byF=(p,fn)=>'<div class="fs">'+p.F.map(x=>{const v=fn(x);return `<div>${v==null?NA:`<span class="big">${v}</span>`}<small>${x.f}</small></div>`}).join('')+'</div>';
 const rub=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₽';
-const list=a=>'<ul>'+a.map(([s,m])=>`<li>${s}<span>${m}</span></li>`).join('')+'</ul>';
-const QN=['основные','особая квота','отдельная квота','целевая квота'];
+const list=a=>'<ul>'+a.map(([s,m])=>`<li>${s.replace('Обществознание','Общество\u00adзнание')}<span>${m}</span></li>`).join('')+'</ul>';
+const QN=['основные','особая\u00a0квота','отдельная\u00a0квота','целевая\u00a0квота'];
 let G;const G1=[
  {t:'Поступление',r:[
   {k:'must',l:'Обязательные экзамены',e:'минимальный балл ЕГЭ',f:p=>list(p.must),q:p=>JSON.stringify(p.must)},
   {k:'opt',l:'Экзамен по выбору',f:p=>list(p.opt),q:p=>JSON.stringify(p.opt)},
   {k:'pass',l:'Проходной балл на бюджет',e:'2025 год',f:p=>p.pass?`<span class="big">${p.pass}</span>`:null,q:p=>p.pass},
-  {k:'bud',l:'Бюджетные места',f:p=>{if(p.F)return byF(p,x=>x.b||null);const s=p.b.reduce((a,b)=>a+b,0);return `<span class="big">${s}</span><small>${p.b.map((x,i)=>x?QN[i]+' '+x:'').filter(Boolean).join(', ')}</small>`},q:p=>p.F?JSON.stringify(p.F.map(x=>x.b)):p.b.join()},
+  {k:'bud',l:'Бюджетные места',f:p=>{if(p.F)return byF(p,x=>x.b||null);const s=p.b.reduce((a,b)=>a+b,0);return `<span class="big">${s}</span><small>${p.b.map((x,i)=>x?QN[i]+'\u00a0'+x:'').filter(Boolean).join(', ')}</small>`},q:p=>p.F?JSON.stringify(p.F.map(x=>x.b)):p.b.join()},
   {k:'paid',l:'Платные места',f:p=>p.F?byF(p,x=>x.paid):`<span class="big">${p.paid}</span>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.paid)):p.paid}]},
  {t:'Стоимость',r:[
   {k:'cost',l:'В год',f:p=>p.F?byF(p,x=>rub(x.cost)):`<span class="big">${rub(p.cost)}</span>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.cost)):p.cost},
-  {k:'disc',l:'Со скидкой за баллы',f:p=>p.F?byF(p,x=>x.disc?rub(x.disc):null):`<span class="big">${rub(p.disc)}</span><small>при сумме баллов ЕГЭ от ${p.thr}</small>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.disc)):p.disc+'/'+p.thr}]},
+  {k:'disc',l:'Со скидкой за баллы',f:p=>p.F?byF(p,x=>x.disc?rub(x.disc):null):`<span class="big">${rub(p.disc)}</span><small>при сумме баллов ЕГЭ от\u00a0${p.thr}</small>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.disc)):p.disc+'/'+p.thr}]},
  {t:'Учёба',r:[
   {k:'form',l:'Форма и срок',f:p=>'<div class="ft">'+(p.F||[{f:p.form,t:p.term}]).map(x=>`<div>${x.f}, <span>${x.t}</span></div>`).join('')+'</div>',q:p=>JSON.stringify(p.F?p.F.map(x=>x.f+x.t):[p.form+p.term])},
   {k:'lang',l:'Язык',f:p=>p.lang,q:p=>p.lang},
@@ -657,7 +677,7 @@ function render(){
   const ps=sel.map(i=>P.find(p=>p.id==i)),rest=P.filter(p=>(p.path||'first')===path&&!sel.includes(p.id)),many=ps.length>4;
   document.querySelectorAll('.seg button').forEach(b=>{const k=b.dataset.path;b.setAttribute('aria-pressed',k===path);const n=k===path?ps.length:(SEL[k]||[]).length;b.querySelector('i').textContent=n;b.disabled=!P.some(p=>(p.path||'first')===k)});
   const t=$('tbl'),full=ps.length>=5,can=rest.length>0,slot=can&&!mobile();
-  const K=perPage();t.style.setProperty('--tpl',`${ps.length?(mobile()?`repeat(${ps.length},calc((100% - ${K-1}*var(--spacing-16))/${K}))`:`repeat(${ps.length},minmax(${many?248:220}px,1fr))`):'minmax(0,1fr)'}${slot?' 56px':''}`);t.classList.toggle('none',!ps.length);
+  const K=perPage();t.style.setProperty('--tpl',`${ps.length?(mobile()?`repeat(${ps.length},calc((100% - ${K-1}*var(--spacing-16))/${K}))`:`repeat(${ps.length},minmax(${innerWidth<1280?192:innerWidth<1440?204:many?228:220}px,1fr))`):'minmax(0,1fr)'}${slot?' 56px':''}`);t.classList.toggle('none',!ps.length);
   t.classList.toggle('many',many);t.classList.toggle('sci',path==='science');
   const open=!!document.querySelector('#pop:not([hidden])'),sp=slot?'<span></span>':'';
   const PG=ps.length>K?`<div class="pgr"><span class="pgn"></span><span class="dts">${Array.from({length:Math.ceil(ps.length/K)},()=>'<i></i>').join('')}</span><span class="arw"><button type="button" data-pg="-1" aria-label="Предыдущие программы">‹</button><button type="button" data-pg="1" aria-label="Следующие программы">›</button></span></div>`:'';
