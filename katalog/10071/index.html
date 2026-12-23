@@ -2093,25 +2093,23 @@ html .pjPg{min-width:36px;height:36px}
 .chO li span{text-wrap:pretty}
 @media (hover:hover){.chO ul:has(a:hover) .ro{opacity:.45}}
 @media (max-width:767px){.chO.rw h2{font:var(--text-heading-s);font-weight:600}.chO .ro{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-height:0;padding:var(--spacing-20) 0}}
-/* «Гибкий график»: очно ровной сеткой, онлайн-курсы свободно, без дней недели (звонок 23.12; вариант «рядом» выбрала Василиса) */
+/* «Онлайн-курсы»: плашки на свободной линии, без дней недели (звонок 23.12; вариант 5 выбрала Василиса, пока) */
 :root{--on-1:var(--p-apricot-20);--on-2:var(--p-magenta-20);--on-3:var(--p-violet-20)}
 :root[data-theme=dark]{--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}}
-.gfG{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--spacing-12);margin-top:var(--spacing-48)}
-.gfC{display:flex;flex-direction:column;justify-content:space-between;gap:var(--spacing-32);min-width:0;min-height:440px;padding:var(--spacing-32);border-radius:var(--radius-20);background:var(--color-surface-primary);overflow:hidden}
-.gfC.on{background:linear-gradient(125deg,var(--on-1),var(--on-2) 55%,var(--on-3))}
-.gfC h3{margin:0;font:var(--text-title-xl);font-weight:600}
-.gfG .gfC p{margin:var(--spacing-8) 0 0;max-width:none;font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary)}
-.gfC ul{list-style:none;margin:0;padding:0}
-.gfO{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-8)}
-.gfO li{height:var(--spacing-56);border-radius:var(--radius-full);background:var(--color-surface-secondary);color:var(--color-text-secondary);font:var(--text-body-s);font-weight:500;line-height:var(--spacing-56);text-align:center}
-.gfN{position:relative;height:248px}
-.gfN li{position:absolute;left:min(var(--x),calc(100% - 196px));top:var(--y);display:flex;align-items:center;gap:var(--spacing-10);height:var(--spacing-56);padding:0 var(--spacing-24);border-radius:var(--radius-full);background:var(--color-surface-elevated);box-shadow:var(--effect-shadow-m);font:var(--text-title-s);font-weight:600;white-space:nowrap;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.gfN svg{flex:none;width:20px;height:20px;color:var(--color-track-first-link)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.gfN li:hover{transform:translateY(calc(var(--spacing-8)*-1)) rotate(0)}}
-@media (max-width:1199px){.gfG .gfC p br{display:none}.gfN li{padding:0 var(--spacing-16);gap:var(--spacing-8)}}
-@media (max-width:1023px){.gfG{grid-template-columns:minmax(0,1fr)}.gfC{min-height:0}.gfN{height:auto;display:flex;flex-wrap:wrap;gap:var(--spacing-12)}.gfN li{position:static;padding:0 var(--spacing-24)}}
-@media (max-width:767px){.gfG{gap:var(--spacing-8);margin-top:var(--spacing-32)}.gfC{padding:var(--spacing-20);gap:var(--spacing-24)}.gfC h3{font:var(--text-title-l);font-weight:600}.gfG .gfC p{font:var(--text-body-m);font-weight:500}.gfO li{height:var(--spacing-48);line-height:var(--spacing-48)}.gfN{gap:var(--spacing-12) var(--spacing-8)}.gfN li{height:var(--spacing-48);padding:0 var(--spacing-16);gap:var(--spacing-8);font-size:14px;line-height:20px}}
+.oc{position:relative;height:480px;padding:var(--spacing-40);border-radius:var(--radius-20);background:linear-gradient(125deg,var(--on-1),var(--on-2) 55%,var(--on-3));overflow:hidden}
+.oc h2,.oc p{position:relative;margin:0}.oc p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
+.oc .ocL{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:3;stroke-linecap:round;clip-path:inset(0);transition:clip-path 1.8s cubic-bezier(.45,0,.2,1)}
+.oc .ocL path{vector-effect:non-scaling-stroke}.oc .ocL.b,.oc .ocL.c,.oc .ocL.d{display:none}
+.oc ul{list-style:none;margin:0;padding:0}
+.oc li{position:absolute;left:var(--xa);top:var(--ya);display:flex;align-items:center;gap:var(--spacing-10);height:var(--spacing-56);padding:0 var(--spacing-24);border-radius:var(--radius-full);background:var(--color-surface-elevated);box-shadow:var(--effect-shadow-m);font:var(--text-title-s);font-weight:600;white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.oc li svg{flex:none;width:20px;height:20px;color:var(--color-track-first-link)}
+.oc.wait .ocL{clip-path:inset(0 100% 0 0)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.oc li:hover{transform:translate(-50%,calc(-50% - var(--spacing-8))) rotate(0)}}
+@media (max-width:1199px){.oc .ocL.a{display:none}.oc .ocL.b{display:block}.oc li{left:var(--xb);top:var(--yb)}}
+@media (max-width:1023px){.oc{height:560px}.oc.wait .ocL{clip-path:inset(0 0 100% 0)}.oc .ocL.b{display:none}.oc .ocL.c{display:block}.oc li{left:var(--xc);top:var(--yc)}}
+@media (max-width:767px){.oc{padding:var(--spacing-20)}.oc p br{display:none}.oc p{text-wrap:balance;margin-top:var(--spacing-12);font-size:16px;line-height:24px}.oc .ocL.c{display:none}.oc .ocL.d{display:block}.oc li{left:var(--xd);top:var(--yd);height:var(--spacing-48);padding:0 var(--spacing-16);gap:var(--spacing-8);font-size:14px;line-height:20px}}
+@media (prefers-reduced-motion:reduce){.oc .ocL{transition:none}}
 /* «Онлайн-курсы»: на светлой теме полосы в фонах тегов, на тёмной прежние градиенты (Василиса, 19.12) */
 :root{--color-online-apricot-start:var(--p-apricot-20);--color-online-apricot-end:var(--p-peach-20);--color-online-apricot-text:var(--p-apricot-90);--color-online-sunset-start:var(--p-peach-20);--color-online-sunset-end:var(--p-magenta-20);--color-online-sunset-text:var(--p-peach-90);--color-online-plum-start:var(--p-magenta-20);--color-online-plum-end:var(--p-violet-20);--color-online-plum-text:var(--p-magenta-90)}
 :root[data-theme=dark]{--color-online-apricot-start:var(--gradient-apricot-start);--color-online-apricot-end:var(--gradient-apricot-end);--color-online-apricot-text:var(--color-text-on-accent);--color-online-sunset-start:var(--gradient-sunset-start);--color-online-sunset-end:var(--gradient-sunset-mid-cool);--color-online-sunset-text:#fff;--color-online-plum-start:var(--gradient-sunset-mid-warm);--color-online-plum-end:var(--gradient-sunset-end);--color-online-plum-text:#fff}
@@ -2820,9 +2818,16 @@ const PDL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const PDFB=t=>`<a class="btn s" href="#" onclick="return false">${t} (PDF)${PDL}</a>`;
 /* «Дополнительная квалификация»: два диплома (Кульпин, 23.12), название программы берётся из заголовка страницы */
 const DQ=c=>{const t=$('.hero h1').innerHTML,o='<i class="dqO" aria-hidden="true"></i>';return `<section class="sec chT" id="${c[0]}"><div class="dqP"><div class="dqT"><div><h2>${c[1]}</h2><p>${c[2]}</p></div>${PDFB('Все квалификации')}</div><div class="dqS"><div class="dqA">${o}<small>Диплом о высшем образовании</small><b>${t}</b>${$('.ufLg').outerHTML}</div><div class="dqB">${o}<b>Диплом о&nbsp;профессиональной переподготовке</b></div></div></div></section>`};
-/* «Гибкий график»: заголовок и надписи на плашках наши (23.12), в «Обзоре» строка остаётся «Онлайн-курсы» */
-const GFN=[['Утром за кофе','0%','24px',-3],['По дороге домой','50%','0px',2],['После тренировки','4%','112px',2],['В&nbsp;воскресенье','66%','88px',-2],['Ночью, если не&nbsp;спится','42%','180px',-2]];
-const GF=c=>`<section class="sec chT c" id="${c[0]}"><h2>Гибкий график</h2><div class="gfG"><div class="gfC"><div><h3>Очно</h3><p>Базовые дисциплины проходишь вместе<br> с&nbsp;группой, по&nbsp;расписанию</p></div><ul class="gfO" aria-hidden="true">${'<li>Очно</li>'.repeat(9)}</ul></div><div class="gfC on"><div><h3>${c[1]}</h3><p>Замени ими некоторые дисциплины<br> и&nbsp;проходи в&nbsp;своём темпе</p></div><ul class="gfN">${GFN.map(([t,x,y,r])=>`<li style="--x:${x};--y:${y};--r:${r}deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>${t}</li>`).join('')}</ul></div></div></section>`;
+/* «Онлайн-курсы»: надписи на плашках наши (23.12). Плашка: текст, наклон, центр на четырёх ширинах (от 1200, 1024, 768, телефон) */
+const OCS=[[1360,480],[944,480],[688,560],[343,560]];
+const OCI=[['Утром за кофе',-3,[250,302],[170,310],[150,232],[112,196]],['По дороге домой',2,[520,398],[370,405],[480,222],[222,274]],['После тренировки',-2,[790,112],[600,120],[205,322],[122,352]],['Ночью, если не&nbsp;спится',3,[860,300],[640,320],[470,410],[208,430]],['На выходных',2,[1170,150],[822,214],[225,496],[118,506]]];
+const OCA='M-10 400C120 400 150 300 260 300S400 420 520 400S640 120 780 110S900 330 780 350S640 200 800 190C930 184 980 400 1070 360S1080 150 1180 150S1300 200 1370 180';
+/* линия через центры плашек: через каждую проходит горизонтально, вправо (1) или влево (-1), отсюда петли по бокам. Точка: x, y, направление, вынос */
+const ocPath=k=>{const [w]=OCS[k],q=OCI.map(o=>o[k+2]),t=[,130,150,86][k],p=k===1?[[-20,390,1,80],[...q[0],1,90],[...q[1],1,130],[...q[2],1,100],[...q[3],-1,100],[650,424,1,90],[...q[4],1,90],[w+20,180,1,40]]:[[-20,q[0][1]+30,1,40],...q.map((c,i)=>[...c,[1,1,-1,1,-1][i],t]),[-20,q[4][1]+24,-1,60]];
+ return p.map(([x,y,s,l],i)=>i?`C${p[i-1][0]+p[i-1][2]*p[i-1][3]} ${p[i-1][1]} ${x-s*l} ${y} ${x} ${y}`:`M${x} ${y}`).join('')};
+const GF=c=>`<section class="sec chT" id="${c[0]}"><div class="oc">${OCS.map(([w,h],k)=>`<svg class="ocL ${'abcd'[k]}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ocG${k}"${k>1?' x2="0" y2="1"':''}><stop stop-color="var(--mn-1)"/><stop offset=".5" stop-color="var(--mn-2)"/><stop offset="1" stop-color="var(--mn-3)"/></linearGradient></defs><path stroke="url(#ocG${k})" d="${k?ocPath(k):OCA}"/></svg>`).join('')}<h2>${c[1]}</h2><p>Замени ими некоторые дисциплины<br> и&nbsp;проходи в&nbsp;своём темпе</p><ul>${OCI.map(([t,r,...q])=>`<li style="--r:${r}deg;${q.map(([x,y],k)=>`--x${'abcd'[k]}:${(x/OCS[k][0]*100).toFixed(1)}%;--y${'abcd'[k]}:${y}px`).join(';')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>${t}</li>`).join('')}</ul></div></section>`;
+/* линия рисуется один раз, когда карточка появилась на экране */
+function ocInit(){const e=$('.oc');if(!e||matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.classList.add('wait');const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){e.classList.remove('wait');o.disconnect()}},{threshold:.35});o.observe(e)}
 /* типовой блок «строки»: название, описание, ссылка и вид иконки ('' — страница, 'pdf' — файл). Без ссылки строка не нажимается */
 const RWI={'':'<path d="M5 16h21M18 8l8 8-8 8"/>',pdf:'<path d="M16 5v16M9 14l7 7 7-7M6 27h20"/>'};
 const RW=(h,p,r,id='')=>`<section class="sec chO rw"${id?` id="${id}"`:''}><div><h2>${h}</h2>${p?`<p class="chP">${p}</p>`:''}</div><ul>${r.map(([b,t,u,k=''])=>{const i=`<b>${b}</b><span>${t}</span>`;return `<li>${u?`<a ${u}>${i}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RWI[k]}</svg></a>`:`<div class="ro">${i}</div>`}</li>`}).join('')}</ul></section>`;
@@ -3469,7 +3474,7 @@ function init(id){
   {const L=D.reviews.filter(r=>r.n!==RFT);$$('.rvm .rvc').forEach(a=>{const nm=a.querySelector('.nm');const r=nm&&L.find(x=>x.n===nm.textContent.trim());a.dataset.k=r?r._i:0});const m=$('#rvMore');m&&m.addEventListener('click',()=>{const h=$$('.rvc.rx').sort((x,y)=>RXI(x)-RXI(y)).slice(0,RVN);h.forEach(x=>x.classList.remove('rx'));if(!$$('.rvc.rx').length)m.parentElement.remove()})}
   $$('.rqC .more,.rvc .more,.rvf .more').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('article');c.classList.toggle('open');b.firstElementChild.textContent=c.classList.contains('open')?'Свернуть':'Читать полностью'}));
   rqInit()}
- if(id==='trajectories'){mnInit();if(PLAN_ON){const on=new Set();$('#leg').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));
+ if(id==='trajectories'){mnInit();ocInit();if(PLAN_ON){const on=new Set();$('#leg').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));
   const y=$('#yrs');y.classList.toggle('f',on.size>0);const tr=[...on].filter(x=>x!=='en'),en=on.has('en');
   $$('.dis',y).forEach(d=>d.classList.toggle('hit',(!tr.length||tr.includes(d.dataset.k))&&(!en||d.dataset.e==='1')))})}}
  if(id==='docs'){docsInit()}
