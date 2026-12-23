@@ -2055,13 +2055,9 @@ html .pjPg{min-width:36px;height:36px}
 .fk ul{margin:0;padding:0;list-style:none}
 .fk li{padding:var(--spacing-20) 0;border-top:1px solid var(--color-border-secondary)}.fk li:first-child{padding-top:0;border-top:0}.fk li:last-child{padding-bottom:0}
 .fk b,.fk small{display:block}.fk b{font:var(--text-title-m);font-weight:600}.fk small{margin-top:var(--spacing-4);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary);text-wrap:pretty}
-.fk a{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-24);color:var(--color-text-primary);text-decoration:none}
-.fk svg{flex:none;width:28px;height:28px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.fk a:hover svg{transform:translateX(var(--spacing-4))}}
-.fk a:focus-visible{outline:2px solid var(--color-track-first-link);outline-offset:4px;border-radius:var(--radius-8)}
+.fk li:has(.btn){display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-24)}.fk .btn{flex:none}
 @media (max-width:1023px){.fk{grid-template-columns:minmax(0,1fr);gap:var(--spacing-40)}.fk p{max-width:none}}
-@media (max-width:767px){.fk{gap:var(--spacing-32);padding:var(--spacing-20)}.fk p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.fk b{font-size:18px;line-height:24px}.fk small{font-size:16px;line-height:24px}.fk svg{width:24px;height:24px}.fk li{padding:var(--spacing-16) 0}}
-@media (prefers-reduced-motion:reduce){.fk svg{transition:none}}
+@media (max-width:767px){.fk{gap:var(--spacing-32);padding:var(--spacing-20)}.fk p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.fk b{font-size:18px;line-height:24px}.fk small{font-size:16px;line-height:24px}.fk li{padding:var(--spacing-16) 0}.fk li:has(.btn){flex-direction:column;align-items:flex-start;gap:var(--spacing-16)}}
 /* «Элективы»: стопка карточек, листается по одной; карточка целиком кнопка (Василиса, 23.12) */
 .elS .elP{margin-top:var(--spacing-16);font:var(--text-title-l);font-weight:500;color:var(--color-text-secondary)}
 .elH{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--spacing-24)}
@@ -2856,8 +2852,10 @@ const RWI={'':'<path d="M5 16h21M18 8l8 8-8 8"/>',pdf:'<path d="M16 5v16M9 14l7 
 const RW=(h,p,r,id='')=>`<section class="sec chO rw"${id?` id="${id}"`:''}><div><h2>${h}</h2>${p?`<p class="chP">${p}</p>`:''}</div><ul>${r.map(([b,t,u,k=''])=>{const i=`<b>${b}</b><span>${t}</span>`;return `<li>${u?`<a ${u}>${i}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RWI[k]}</svg></a>`:`<div class="ro">${i}</div>`}</li>`}).join('')}</ul></section>`;
 /* «Элективы»: модули по выбору из учебного плана 10071 от 31.07.2026 (00114246.pdf). Пары собраны по совпадению семестров и з.е., РОП ещё не подтвердил; первым показан пример выбора; подпись под заголовком наша. Поля: модули, какой сверху, цвет */
 const ELM=[[['Организация и ведение международного бизнеса','Развитие международных экономических отношений'],0,1],[['Эффективность корпоративной среды международного бизнеса','Международная финансовая деятельность'],1,2],[['Инструменты и стратегии международного бизнеса','Эффективность внешнеэкономической деятельности'],0,3]];
-const FKL=[['Адаптационный модуль','Для студентов с&nbsp;ОВЗ'],['Русский как иностранный','Для иностранных студентов'],['Другие дисциплины','У&nbsp;каждой программы свой набор, он&nbsp;указан в&nbsp;учебном плане','#docs']];
-const FKC=()=>`<section class="sec chT fk" id="${CH[2][0]}"><div><h2>${CH[2][1]}</h2><p>${CH[2][2].replace('которые ','которые&nbsp;')}</p></div><ul>${FKL.map(([b,t,u])=>{const i=`<span><b>${b}</b><small>${t}</small></span>`;return `<li>${u?`<a href="${u}">${i}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RWI['']}</svg></a>`:i}</li>`}).join('')}</ul></section>`;
+const FKL=[['Адаптационный модуль','Для студентов с&nbsp;ОВЗ'],['Русский как иностранный','Для иностранных студентов'],['Другие дисциплины','У&nbsp;каждой программы свой набор',1]];
+/* файл учебного плана последнего набора, тот же, что в «Документах» */
+const UPF=()=>{const g=(D.docs_y[D.doc_years[0]]||[]).find(g=>g.h.startsWith('Учебный план'));return g?new URL(g.m[0].f[0].u,SRC).href:'#docs'};
+const FKC=()=>`<section class="sec chT fk" id="${CH[2][0]}"><div><h2>${CH[2][1]}</h2><p>${CH[2][2].replace('которые ','которые&nbsp;')}</p></div><ul>${FKL.map(([b,t,u])=>{const i=`<span><b>${b}</b><small>${t}</small></span>`;return `<li>${i}${u?`<a class="btn s" href="${UPF()}" target="_blank" rel="noopener">Учебный план (PDF)${PDL}</a>`:''}</li>`}).join('')}</ul></section>`;
 const ELR=[[-4,4],[4,-3],[-3,4]];
 const ELT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
 /* счётчик появляется, когда дисциплин больше двух: полные перечни ждём от УрФУ */
