@@ -989,7 +989,8 @@ html[data-hv] .rp{transition:none!important}
 .p5m{margin-top:var(--spacing-16);font:400 14px/20px var(--font-family-base);color:var(--color-text-tertiary)}
 #ls .tr.p5go,
 #ls .k25c.p5go{cursor:pointer}
-mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark{color:inherit;border-radius:var(--radius-6);padding:1px 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+small mark{color:var(--color-text-secondary)}
 .t29.t4 .tr:last-child{border-radius:var(--r4,var(--radius-20))}
 .p5l{display:flex;flex-direction:column;margin-top:var(--spacing-4)}
 .p5l a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--spacing-16);padding:var(--spacing-8) 0;font:500 16px/24px var(--font-family-base);color:var(--color-text-primary);text-decoration:none;transition:color .2s}
@@ -2113,7 +2114,7 @@ function sync(){
   const ls=$('#ls');
   const view=rows=>{if(S.view==='grid')return T51(rows,{hl,cb,inst,ege,st});
   if(S.view==='table'&&!matchMedia('(max-width:767px)').matches)return `<div class="tbl t29 t4">${rows.map(({p,ev})=>`<div class="tr${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></span><div class="r4t"><div class="tn"><small class="k25d">${hl(p.dir)}</small><b>${hl(p.n)}</b></div><div class="r4m"><span class="k25l" data-lvn="${p.lv}">${p.lv}</span>${PL51(ev)||'<span></span>'}${cb(p)}</div></div><div class="r4b">${p.g==='school'?`<div class="r4e">${ege(p)}${st(ev)}</div>`:''}<div class="k25r r4f"><div><span>Бюджет</span><b>${p.bud}</b></div><div><span>Платно</span><b>${p.paid}</b></div><div><span>Институт</span><b class="ti">${inst(p)}</b></div></div></div></div>`).join('')}</div>`;
-  else return `<div class="grid3 k25" data-kv="B">${rows.map(({p,ev})=>{const r=REQ[p.n+'|'+p.code];let ex='';if(p.g==='school'){if(!r)ex='<span class="k25n">Баллы на 2026 ещё не опубликованы</span>';else{const [a,b]=r.split('|');const nm=x=>x.split(',').map(t=>t.split(':')[0]);ex=nm(a).map(t=>SH51[t]||t).join(', ')+(b?` <span class="k25t" data-tip="${nm(b).join(' / ')}" tabindex="0">+ 1 на выбор</span>`:'')}}
+  else return `<div class="grid3 k25" data-kv="B">${rows.map(({p,ev})=>{const r=REQ[p.n+'|'+p.code];let ex='';if(p.g==='school'){if(!r)ex=S.year==='2026'?'<span class="k25n">Баллы на 2026 ещё не опубликованы</span>':'';else{const [a,b]=r.split('|');const nm=x=>x.split(',').map(t=>t.split(':')[0]);ex=nm(a).map(t=>SH51[t]||t).join(', ')+(b?` <span class="k25t" data-tip="${nm(b).join(' / ')}" tabindex="0">+ 1 на выбор</span>`:'')}}
 return `<div class="kd k25c${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></span><div class="k25h"><span class="k25l" data-lvn="${p.lv}">${p.lv}</span>${PL51(ev)}${cb(p)}</div><small class="k25d">${hl(p.dir)}</small><b class="k25ti">${hl(p.n)}</b>${p.g==='school'?`<div class="k25ex">${ege(p)}</div>`:''}${st(ev)}<div class="k25f">${p.g==='school'?`<div class="k25e"><span>Экзамены</span><b>${ex}</b></div>`:''}<div class="k25r"><div><span>Бюджет</span><b>${p.bud}</b></div><div><span>Платно</span><b>${p.paid}</b></div><div><span>Институт</span><b class="ti">${inst(p)}</b></div></div></div></div>`}).join('')}</div>`;};
   const pr=pastFor(),pOn=pr.length&&pastOpen===S.q;
   const pastV=()=>{let i=0;return `<h4 class="pastH">Прошлые наборы (${pr.length})</h4>`+view(pr).replace(/(<span class="k25l"[^>]*>[^<]*<\/span>)/g,m=>`<span class="pastL">${m}<span class="pastT">Набор ${pr[i++].p.yrs}</span></span>`)};
