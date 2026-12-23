@@ -1385,13 +1385,17 @@ html .opMore svg.tri,html .more svg.tri{width:10px;height:7px;fill:currentColor;
 .svI{display:block;margin:var(--spacing-32) 0;max-width:100%;border-radius:var(--radius-20)}
 /* Галерея как ImageGrid в Figma: зазор 8, радиус 16; 3 в ряд, 5 как 2+3, дальше повтор (Василиса, 20.12) */
 .svG{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-8);margin:var(--spacing-32) 0}.svG img{grid-column:span 3}.svG:has(img:nth-child(5)) img:nth-child(5n+3),.svG:has(img:nth-child(5)) img:nth-child(5n+4),.svG:has(img:nth-child(5)) img:nth-child(5n),.svG:has(img:nth-child(3):last-child) img{grid-column:span 2}
+/* Хвост без одиночной плитки: 6 как 2+2+2, 8 как 2+3+3, 9 как 2+3+2+2 (23.12) */
+.svG:has(img:nth-child(5n+6):last-child) img:nth-last-child(-n+4),.svG:has(img:nth-child(5n+9):last-child) img:nth-last-child(-n+2){grid-column:span 3}.svG:has(img:nth-child(5n+8):last-child) img:nth-last-child(-n+3){grid-column:span 2}
 .svG img{width:100%;aspect-ratio:4/3;border-radius:var(--radius-16);object-fit:cover;background:var(--color-surface-primary)}
-.svG img.c{object-fit:contain}
+.svG img.c{object-fit:contain;background:#fff}/* схема на белом: поля вокруг неё тоже белые, и в тёмной теме */
 .svTb{margin:var(--spacing-24) 0 var(--spacing-32);border-radius:var(--radius-20);background:var(--color-surface-primary);overflow-x:auto}
 .svTb table{width:100%;border-collapse:collapse;font:var(--text-body-s)}
 .svTb td{padding:var(--spacing-12) var(--spacing-20);vertical-align:top;text-align:left;box-shadow:inset 0 -1px 0 var(--color-border-primary);width:50%}
 .svTb tr:last-child td{box-shadow:none}
 .svTb td p{margin:0}
+/* Три колонки и больше: колонка не уже 140, на узком экране таблица прокручивается вбок внутри карточки */
+.svTb:has(td:nth-child(3)) td{width:auto;min-width:140px;box-sizing:border-box}
 @media (max-width:767px){.svG{display:flex;flex-direction:column}.svT h3,.svT h4{margin-top:var(--spacing-48)}}
 
 /* ── Подвал (05.12, содержание — подвал programms.edu.urfu.ru) */
@@ -1722,7 +1726,7 @@ html:has(.dkSheet.on){overflow:hidden;padding-right:var(--sbw,0px)}
 /* плашка сравнения на телефоне — как в каталоге: по полям 16, непрозрачная, зоны 44 (12.12) */
 @media (max-width:767px){.tray{left:var(--spacing-16);right:var(--spacing-16);transform:none;bottom:calc(var(--spacing-16) + env(safe-area-inset-bottom,0px));gap:var(--spacing-8);padding:0 var(--spacing-6) 0 var(--spacing-16);background:var(--color-surface-elevated);-webkit-backdrop-filter:none;backdrop-filter:none;animation-name:tsInM}.tray .tgo{margin-left:auto;height:44px}.tray .tx{width:44px;height:44px}}
 
-@media (max-width:767px){.svQ{padding-right:40px}.svQ::before{width:32px;top:0;font-size:72px;line-height:1}.svQ p{font:var(--text-title-s);font-weight:500}.opA .opT,.opT,.svT,.evP p,.evUl{font:var(--text-body-m)}.opT h3{font:var(--text-title-m);font-weight:600}.opT ul>li::before,.svT ul>li::before{top:0}.opT.cut{max-height:168px}.svT ol>li{padding-left:30px}.opT ol>li::before,.svT ol>li::before,[data-ol] .opT ul:last-of-type>li::before{width:24px;font-size:14px;line-height:24px}}
+@media (max-width:767px){.svQ{padding-right:48px}.svQ::before{width:32px;top:0;font-size:72px;line-height:1}.svQ p{font:var(--text-title-s);font-weight:500}.opA .opT,.opT,.svT,.evP p,.evUl{font:var(--text-body-m)}.opT h3{font:var(--text-title-m);font-weight:600}.opT ul>li::before,.svT ul>li::before{top:0}.opT.cut{max-height:168px}.svT ol>li{padding-left:30px}.opT ol>li::before,.svT ol>li::before,[data-ol] .opT ul:last-of-type>li::before{width:24px;font-size:14px;line-height:24px}}
 
 /* 12.12, финальное ревью: награды заметнее — плашка «N наград УрФУ» в строке и в шторке, иконка и ТОП акцентом в таблице (Figma TeacherRow showAward, кейсы «Преподаватели :: кейсы»); под полосой вкладок 40; без линий между группами преподавателей */
 .tAwB{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--spacing-4);padding:2px var(--spacing-8) 2px 6px;border-radius:var(--radius-full);background:var(--color-track-tint);color:var(--color-track-accent);font:var(--text-caption-s);font-weight:600;white-space:nowrap}
