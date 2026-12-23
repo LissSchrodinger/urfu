@@ -2500,7 +2500,7 @@ const BYN={[PR['10071'].n]:'10071'};
 /* 13.12: любая программа бакалавриата (и «Базового высшего») открывает полную страницу 10071; минимальная и прошлых лет — только со страницы «Показы» (Василиса) */
 const BAK=['Бакалавриат','Базовое высшее'];
 const goP=id=>{const th=new URLSearchParams(location.search).get('theme');location.href=id+'/'+(th?'?theme='+th:'')};
-const mark=()=>document.querySelectorAll('#ls .tr,#ls .k25c,#ls .t51r').forEach(r=>{const b=r.querySelector('.tn b,.k25ti,.t51n');const own=b&&BYN[b.textContent.trim()];const lv=r.querySelector('[data-lvn]');const id=own||(lv&&BAK.includes(lv.dataset.lvn)?'10071':null);r.classList.toggle('p5go',!!id);if(id)r.dataset.p5=id;else delete r.dataset.p5;if(own&&r.parentNode.firstElementChild!==r)r.parentNode.prepend(r)});
+const mark=()=>document.querySelectorAll('#ls .tr,#ls .k25c,#ls .t51r').forEach(r=>{const b=r.querySelector('.tn b,.k25ti,.t51n');const own=b&&BYN[b.textContent.trim()];const lv=r.querySelector('[data-lvn]');const id=own||(lv&&BAK.includes(lv.dataset.lvn)?'10071':null);r.classList.toggle('p5go',!!id);if(id)r.dataset.p5=id;else delete r.dataset.p5;if(own&&!r.classList.contains('dim3')&&r.parentNode.firstElementChild!==r)r.parentNode.prepend(r)});
 const pd=window.postDraw;window.postDraw=function(){pd&&pd.apply(this,arguments);mark()};
 new MutationObserver(mark).observe(document.querySelector('#ls'),{childList:true});mark();
 document.querySelector('#ls').addEventListener('click',e=>{const r=e.target.closest('.p5go');if(!r||e.target.closest('.cmpb,button,a'))return;goP(r.dataset.p5)});
