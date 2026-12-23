@@ -924,7 +924,7 @@ mark{background:var(--color-accent-tint);color:inherit;border-radius:var(--radiu
 
 /* подсказка — одна на страницу (правила 12.11) */
 .tt{position:fixed;z-index:50;max-width:320px;padding:var(--spacing-10) var(--spacing-12);border-radius:var(--radius-12);background:var(--color-surface-inverse);color:var(--color-text-inverse);font:var(--text-body-s);font-weight:500;box-shadow:var(--effect-shadow-m);opacity:0;pointer-events:none;transition:opacity .2s}
-.tt.on{opacity:1}
+.tt.on{opacity:1}.tt{white-space:pre-line}
 [data-tip]{cursor:default}
 
 .foot{padding-block:var(--spacing-40);box-shadow:inset 0 1px 0 var(--color-border-primary);display:flex;justify-content:space-between;gap:var(--spacing-24);color:var(--color-text-tertiary)}
@@ -2033,7 +2033,9 @@ html .pjPg{min-width:36px;height:36px}
 .dqS small{position:relative;display:block;font:var(--text-label-m);font-weight:500}
 .dqS b{position:relative;display:block;margin-top:var(--spacing-8);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word}
 .dqS b{font:var(--f1);font-weight:600}
-.dqB b{max-width:9em}
+.dqB b{max-width:12em}
+/* листы-дипломы: тонкая рамка по краю (23.12; форма книжек не взята, Василиса) */
+.dqA::after,.dqB::after{content:"";position:absolute;inset:var(--spacing-12);border:1px solid currentColor;border-radius:var(--radius-8);opacity:.35;pointer-events:none}
 .dqA .ufLg{position:absolute;left:var(--spacing-36);bottom:var(--spacing-64);width:112px;height:auto}
 .dqO{position:absolute;right:-22%;top:12%;width:86%;aspect-ratio:1;border-radius:50%;opacity:.3;background:repeating-radial-gradient(circle closest-side,transparent 0 calc(12.5% - 1px),currentColor calc(12.5% - .5px) 12.5%)}
 /* листы поднимаются по одному (Василиса, 19.12). Нижний край первого продолжен прозрачной рамкой, чтобы он не выскальзывал из-под курсора */
@@ -2041,17 +2043,14 @@ html .pjPg{min-width:36px;height:36px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.dqA:hover{transform:translateY(calc(var(--spacing-16)*-1)) rotate(-4deg)}.dqB:hover{transform:translateY(calc(var(--spacing-16)*-1)) rotate(3deg)}}
 @media (max-width:1399px){.dqA{--f1:var(--text-title-xl)}.dqB{--f1:var(--text-display-2xs)}}
 @media (min-width:1200px) and (max-width:1399px){.dqP .dqT h2{font:var(--text-heading-s);font-weight:600}}
+@media (max-width:1023px){.dqB{--f1:var(--text-title-l)}}
 @media (max-width:1199px){.dqP{grid-template-columns:minmax(0,1fr)}.dqT{gap:var(--spacing-24);padding:var(--spacing-40) var(--spacing-40) 0}.dqS{padding:var(--spacing-48) var(--spacing-24) 0}.dqA,.dqB{width:62%}.dqB{margin-left:38%}}
 @media (max-width:767px){.dqT{padding:var(--spacing-20) var(--spacing-20) 0}.dqT p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.dqS{padding:var(--spacing-32) var(--spacing-12) 0}
-.dqA,.dqB{width:86%}.dqA{--f1:var(--text-title-m);height:376px;padding:var(--spacing-20) var(--spacing-20) 0}.dqB{--f1:var(--text-title-xl);height:208px;margin:-160px 0 -32px 14%;padding:var(--spacing-20)}.dqA .ufLg{display:none}}
+.dqA,.dqB{width:86%}.dqA{--f1:var(--text-title-m);height:376px;padding:var(--spacing-20) var(--spacing-20) 0}.dqB{--f1:var(--text-title-m);height:208px;margin:-160px 0 -32px 14%;padding:var(--spacing-20)}.dqA .ufLg{display:none}}
 
-/* ── «Содержание»: «Онлайн-курсы», учебная неделя: очные занятия в своём дне, онлайн полосами, их можно двигать (Василиса, 19.12) */
-/* «Факультативы»: текст с кнопкой и список, вёрстка Василисы (19.12); Figma: optional courses · 10071, OptionalCourseRow 2107:36752 */
-.ocS{margin-top:var(--spacing-96)}.ocS+.sec{margin-top:var(--spacing-96)}.ocS .gsT{margin-top:var(--spacing-16);font:var(--text-title-l);font-weight:500}
-.ocL em{white-space:nowrap}
-.ocL li{padding-block:var(--spacing-16)}.ocL li:first-child{padding-top:0}.ocL li:last-child{padding-bottom:0}
 /* «Элективы»: пары модулей, из которых студент выбирает один (Василиса, 19.12); Figma: electives · 10071, ElectiveRow 2111:36623. Цвета общие с «Онлайн-курсами» */
 .elS .elP{margin-top:var(--spacing-16);font:var(--text-title-l);font-weight:500;color:var(--color-text-secondary)}
+.elH{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--spacing-24)}@media (max-width:767px){.elH{flex-direction:column;align-items:flex-start}}
 .elL{display:grid;gap:var(--spacing-12);margin:var(--spacing-48) 0 0;padding:0;list-style:none}
 .elL li{display:grid;grid-template-columns:196px minmax(0,1fr);gap:var(--spacing-24);align-items:center}
 .elL b{display:block;font:var(--text-title-s);font-weight:600}.elL small{display:block;margin-top:var(--spacing-4);font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
@@ -2063,7 +2062,7 @@ html .pjPg{min-width:36px;height:36px}
 @media (max-width:1199px){.elL li{grid-template-columns:minmax(0,1fr);gap:var(--spacing-12)}.elL{gap:var(--spacing-24)}.elL li>div:first-child{display:flex;gap:var(--spacing-12);align-items:baseline}.elL small{margin:0}.elO{padding-inline:var(--spacing-24);font-size:18px;line-height:24px}}
 @media (max-width:767px){.elS .elP{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.elL{margin-top:var(--spacing-32)}.elC{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4);padding:var(--spacing-4);border-radius:var(--radius-24)}.elO{min-height:64px;padding:var(--spacing-12) var(--spacing-16);border-radius:var(--radius-20);font-size:16px;line-height:24px}}
 /* «Содержание»: расстояния между разделами как в Figma (Василиса, 19.12): сумма нижнего отступа верхнего блока и верхнего отступа нижнего. Ниже 1200 остаётся общий шаг */
-@media (min-width:1200px){#mn.sec{margin-top:calc(var(--spacing-40) + var(--spacing-48))}#mnDq.sec{margin-top:calc(var(--spacing-48) + var(--spacing-64))}#mnOn.sec{margin-top:calc(var(--spacing-64) + var(--spacing-64))}#mnEl.ocS{margin-top:calc(var(--spacing-64) + var(--spacing-40))}#mnEc.sec{margin-top:calc(var(--spacing-40) + var(--spacing-64))}}
+@media (min-width:1200px){#mn.sec{margin-top:calc(var(--spacing-40) + var(--spacing-48))}#mnDq.sec{margin-top:calc(var(--spacing-48) + var(--spacing-64))}#mnEc.sec,#mnOn.sec{margin-top:calc(var(--spacing-64) + var(--spacing-64))}}
 /* 19.12: программа в нескольких институтах — кнопка и список в карточке института (решение 18.12) */
 .qx{position:relative}
 .p5{transition:z-index 0s .2s}.p5:has(.qxM.on){z-index:21;transition:none} /* список выше липкой строки вкладок (20) */
@@ -2081,50 +2080,37 @@ html .pjPg{min-width:36px;height:36px}
 /* 19.12 (Василиса, вариант Б): рядом с карточкой института у паспорта снизу 16, чтобы текст кнопок стоял на одной линии; остальные поля 28. У ряда кнопок сверху и снизу ещё по 2, как PassportActions в Figma */
 @media (min-width:1280px){html .p5r>.p5s{padding-bottom:var(--spacing-16)}html .p5s>.p5a{padding-top:calc(var(--spacing-24) + var(--spacing-2));padding-bottom:var(--spacing-2)}}
 @media (prefers-reduced-motion:reduce){.qxM,.qxB svg{transition:none}}
-/* типовой блок «цифры списком»: заголовок сбоку, 2–6 пунктов (Василиса, 19.12); Figma: StatBlock 2080:35530 */
-.stB{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--spacing-32) var(--spacing-20)}
-/* воздуха вокруг больше, чем у остальных разделов; последний на странице добирает до 160 вместе с отступом футера (Василиса, 19.12) */
-.sec.stB{margin-top:calc(var(--spacing-64) + var(--spacing-64))}.stB+.sec{margin-top:var(--spacing-160)}.stB:last-child{padding-bottom:var(--spacing-40)}
-@media (max-width:1199px){.sec.stB,.stB+.sec{margin-top:var(--spacing-120)}.stB:last-child{padding-bottom:var(--spacing-24)}}
-@media (max-width:767px){.stB:last-child{padding-bottom:var(--spacing-40)}}
-.stB h2{grid-column:span 2;font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
-.stB ul{grid-column:span 4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-40) var(--spacing-20);list-style:none;margin:0;padding:0}
-.stB li{border-top:1px solid var(--color-border-secondary);padding-top:var(--spacing-24)}
-.stB b{display:block;font:var(--text-display-m);font-weight:600;letter-spacing:var(--tracking-display-m);color:var(--color-track-first-link)}
-.stB span{display:block;margin-top:var(--spacing-12);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary);text-wrap:pretty}
-@media (max-width:1199px){.stB h2,.stB ul{grid-column:1/-1}.stB h2 br{display:none}}
-@media (max-width:767px){.stB{row-gap:var(--spacing-24)}.stB h2{font:var(--text-heading-s);font-weight:600}.stB ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-24) var(--spacing-16)}.stB b{font:var(--text-display-xs);font-weight:600}.stB span{font:var(--text-body-m);font-weight:500}}
-@media (max-width:1023px){.ocS{gap:var(--spacing-8)}}
-@media (max-width:767px){.ocS .gsT{font-size:16px;line-height:24px;margin-top:var(--spacing-12)}}
+/* типовой блок «строки»: тот же, что «Изучай больше» в «Обзоре» (Василиса, 23.12). У строки может быть ссылка или файл; без них нет ни иконки, ни наведения */
+#pg-trajectories .btn.s{box-shadow:inset 0 0 0 1px var(--color-border-secondary)}
+.chO.rw h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
+.chO .ro{display:grid;grid-template-columns:calc((100% - var(--spacing-20))/2) minmax(0,1fr) var(--spacing-32);gap:var(--spacing-20);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;transition:opacity .3s}
+.chO .ro span{font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
+.chO li span{text-wrap:pretty}
+@media (hover:hover){.chO ul:has(a:hover) .ro{opacity:.45}}
+@media (max-width:767px){.chO.rw h2{font:var(--text-heading-s);font-weight:600}.chO .ro{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-height:0;padding:var(--spacing-20) 0}}
+/* «Гибкий график»: очно ровной сеткой, онлайн-курсы свободно, без дней недели (звонок 23.12; вариант «рядом» выбрала Василиса) */
+:root{--on-1:var(--p-apricot-20);--on-2:var(--p-magenta-20);--on-3:var(--p-violet-20)}
+:root[data-theme=dark]{--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}}
+.gfG{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--spacing-12);margin-top:var(--spacing-48)}
+.gfC{display:flex;flex-direction:column;justify-content:space-between;gap:var(--spacing-32);min-width:0;min-height:440px;padding:var(--spacing-32);border-radius:var(--radius-20);background:var(--color-surface-primary);overflow:hidden}
+.gfC.on{background:linear-gradient(125deg,var(--on-1),var(--on-2) 55%,var(--on-3))}
+.gfC h3{margin:0;font:var(--text-title-xl);font-weight:600}
+.gfG .gfC p{margin:var(--spacing-8) 0 0;max-width:none;font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary)}
+.gfC ul{list-style:none;margin:0;padding:0}
+.gfO{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-8)}
+.gfO li{height:var(--spacing-56);border-radius:var(--radius-full);background:var(--color-surface-secondary);color:var(--color-text-secondary);font:var(--text-body-s);font-weight:500;line-height:var(--spacing-56);text-align:center}
+.gfN{position:relative;height:248px}
+.gfN li{position:absolute;left:min(var(--x),calc(100% - 196px));top:var(--y);display:flex;align-items:center;gap:var(--spacing-10);height:var(--spacing-56);padding:0 var(--spacing-24);border-radius:var(--radius-full);background:var(--color-surface-elevated);box-shadow:var(--effect-shadow-m);font:var(--text-title-s);font-weight:600;white-space:nowrap;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.gfN svg{flex:none;width:20px;height:20px;color:var(--color-track-first-link)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.gfN li:hover{transform:translateY(calc(var(--spacing-8)*-1)) rotate(0)}}
+@media (max-width:1199px){.gfG .gfC p br{display:none}.gfN li{padding:0 var(--spacing-16);gap:var(--spacing-8)}}
+@media (max-width:1023px){.gfG{grid-template-columns:minmax(0,1fr)}.gfC{min-height:0}.gfN{height:auto;display:flex;flex-wrap:wrap;gap:var(--spacing-12)}.gfN li{position:static;padding:0 var(--spacing-24)}}
+@media (max-width:767px){.gfG{gap:var(--spacing-8);margin-top:var(--spacing-32)}.gfC{padding:var(--spacing-20);gap:var(--spacing-24)}.gfC h3{font:var(--text-title-l);font-weight:600}.gfG .gfC p{font:var(--text-body-m);font-weight:500}.gfO li{height:var(--spacing-48);line-height:var(--spacing-48)}.gfN{gap:var(--spacing-12) var(--spacing-8)}.gfN li{height:var(--spacing-48);padding:0 var(--spacing-16);gap:var(--spacing-8);font-size:14px;line-height:20px}}
 /* «Онлайн-курсы»: на светлой теме полосы в фонах тегов, на тёмной прежние градиенты (Василиса, 19.12) */
 :root{--color-online-apricot-start:var(--p-apricot-20);--color-online-apricot-end:var(--p-peach-20);--color-online-apricot-text:var(--p-apricot-90);--color-online-sunset-start:var(--p-peach-20);--color-online-sunset-end:var(--p-magenta-20);--color-online-sunset-text:var(--p-peach-90);--color-online-plum-start:var(--p-magenta-20);--color-online-plum-end:var(--p-violet-20);--color-online-plum-text:var(--p-magenta-90)}
 :root[data-theme=dark]{--color-online-apricot-start:var(--gradient-apricot-start);--color-online-apricot-end:var(--gradient-apricot-end);--color-online-apricot-text:var(--color-text-on-accent);--color-online-sunset-start:var(--gradient-sunset-start);--color-online-sunset-end:var(--gradient-sunset-mid-cool);--color-online-sunset-text:#fff;--color-online-plum-start:var(--gradient-sunset-mid-warm);--color-online-plum-end:var(--gradient-sunset-end);--color-online-plum-text:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--color-online-apricot-start:var(--gradient-apricot-start);--color-online-apricot-end:var(--gradient-apricot-end);--color-online-apricot-text:var(--color-text-on-accent);--color-online-sunset-start:var(--gradient-sunset-start);--color-online-sunset-end:var(--gradient-sunset-mid-cool);--color-online-sunset-text:#fff;--color-online-plum-start:var(--gradient-sunset-mid-warm);--color-online-plum-end:var(--gradient-sunset-end);--color-online-plum-text:#fff}}
-.owW{position:relative;margin-top:var(--spacing-48);padding:var(--spacing-40) 0 var(--spacing-16)}
-.owD{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
-.owD span{padding-left:var(--spacing-12);border-left:1px solid var(--color-border-secondary)}
-.owG{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:64px;gap:var(--spacing-8) 0}
-.owP{grid-area:var(--r)/var(--c)/auto/span var(--n);display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-16);min-width:0;padding:0 var(--spacing-24);border-radius:var(--radius-full);background:var(--color-surface-primary);font:var(--text-title-s);font-weight:600;letter-spacing:-.01em}
-.owP.on{padding:0 var(--spacing-28);font:var(--text-title-m);font-weight:600}
-.owP small{font:var(--text-body-m);font-weight:500}
-.owP.o1{background:linear-gradient(90deg,var(--color-online-apricot-start),var(--color-online-apricot-end));color:var(--color-online-apricot-text)}.owP.o2{background:linear-gradient(90deg,var(--color-online-sunset-start),var(--color-online-sunset-end));color:var(--color-online-sunset-text)}.owP.o3{background:linear-gradient(90deg,var(--color-online-plum-start),var(--color-online-plum-end));color:var(--color-online-plum-text)}
-.owL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-24) var(--spacing-40);margin:var(--spacing-40) 0 0}
-.owL div{display:grid;align-content:start;grid-template-columns:40px minmax(0,1fr);gap:0 var(--spacing-16)}
-.owL i{height:20px;margin-top:var(--spacing-4);border-radius:var(--radius-full);background:var(--color-surface-primary)}.owL div+div i{background:linear-gradient(90deg,var(--color-online-apricot-start),var(--color-online-sunset-start) 50%,var(--color-online-plum-end))}
-.owL dt{font:var(--text-title-m);font-weight:600}.owL dd{grid-column:2;max-width:480px;margin:var(--spacing-4) 0 0;font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
-/* уже 1024: расписание строками. Подписаны все шесть дней, как на широком экране; между днями онлайна линий нет, это один свободный отрезок (Василиса, 23.12) */
-.owR{display:none}
-@media (max-width:1199px){.owG{grid-auto-rows:72px}.owP{padding:0 var(--spacing-16) 0 var(--spacing-20);font-size:16px;line-height:20px}.owP.on{padding:0 var(--spacing-24)}}
-@media (max-width:1023px){.owW{display:none}.owR{display:grid;gap:var(--spacing-8);margin-top:var(--spacing-40)}
-.owR div.r{display:grid;grid-template-columns:var(--spacing-48) repeat(2,minmax(0,1fr));gap:var(--spacing-8);align-items:center;padding:var(--spacing-12) 0;border-top:1px solid var(--color-border-secondary);margin-bottom:calc(var(--spacing-8)*-1)}
-.owR div.o{padding:0;border:0;margin:0}.owR div.r:not(.o)+.o{padding-top:var(--spacing-12);border-top:1px solid var(--color-border-secondary);margin-top:var(--spacing-8)}
-.owR .d{font:var(--text-title-s);font-weight:600;color:var(--color-text-secondary)}
-.owR .owP{grid-area:auto;min-height:64px;padding:var(--spacing-8) var(--spacing-24);font:var(--text-title-s);font-weight:600}
-.owR .owP.on{grid-column:span 2;min-height:72px;padding:var(--spacing-8) var(--spacing-28);font:var(--text-title-m);font-weight:600}.owR .owP.o1{margin-right:33.33%}}
-@media (max-width:767px){.owR{gap:var(--spacing-4);margin-top:var(--spacing-32)}.owR div.r{grid-template-columns:var(--spacing-32) repeat(2,minmax(0,1fr));gap:var(--spacing-4);margin-bottom:calc(var(--spacing-4)*-1)}.owR div.o{margin:0}.owR div.r:not(.o)+.o{margin-top:var(--spacing-4)}
-.owR .d{font:var(--text-body-m);font-weight:600}
-.owR .owP{min-height:56px;padding:var(--spacing-8) var(--spacing-8) var(--spacing-8) var(--spacing-16);font-size:16px;line-height:20px;letter-spacing:-.03em}.owR .owP.on{min-height:64px;padding:var(--spacing-8) var(--spacing-16);gap:var(--spacing-8);font-size:16px;line-height:20px;letter-spacing:-.03em}.owR small{font-size:14px;line-height:20px;letter-spacing:0}.owR .owP.o1{margin-right:25%}
-.owL{grid-template-columns:minmax(0,1fr);margin-top:var(--spacing-32)}}
 
 /* ── «Обзор»: «Изучай больше», виды выбора строками, заголовок сбоку (Василиса, 19.12). При наведении градиент «Маршрута» сверху и снизу строки */
 .sec.chO,.chO+.sec{margin-top:var(--spacing-120)}@media (max-width:767px){.sec.chO,.chO+.sec{margin-top:var(--spacing-96)}}
@@ -2824,19 +2810,20 @@ P.overview=()=>{const ct=[H.tel?`<a href="${telHref(H.tel)}"><svg class="i s" vi
 const PLAN_ON=false;
 /* виды выбора: тексты из таблицы УрФУ 18.12 (Бак/Спец) */
 const CH=[['mnDq','Дополнительная квалификация','Получи вторую профессию в рамках основной программы'],['mnOn','Онлайн-курсы','Возможность гибко подойти к своему процессу обучения'],['mnEl','Факультативы','Дополнительно проходи дисциплины, которые тебя сделают более конкурентоспособным']];
-/* «Дополнительная квалификация»: название программы берётся из заголовка страницы. «Системная аналитика» — пример из программ ДПО УрФУ для студентов (dpo.urfu.ru), список для программы ещё не подтверждён */
-const DQ=(c,q='Системная аналитика')=>{const t=$('.hero h1').innerHTML,o='<i class="dqO" aria-hidden="true"></i>';return `<section class="sec chT" id="${c[0]}"><div class="dqP"><div class="dqT"><div><h2>${c[1]}</h2><p>${c[2]}</p></div><a class="btn p" href="#" onclick="return false">Смотреть все квалификации${ext}</a></div><div class="dqS"><div class="dqA">${o}<small>Основная программа</small><b>${t}</b>${$('.ufLg').outerHTML}</div><div class="dqB">${o}<small>Вторая профессия</small><b>${q}</b></div></div></div></section>`};
-/* «Онлайн-курсы»: дисциплины первого семестра из учебного плана. Онлайн те, для которых есть курс УрФУ на openedu.ru (PHILOSOPHY, ITS, SoftSkills). Расклад по дням — пример: в дни с парами онлайна нет (Василиса, 19.12). Поля: имя, онлайн, строка, столбец, ширина */
-const OWL=[['Математика',0,1,1,1],['Основы экономики',0,1,3,1],['Философия',1,2,4,2],['Иностранный язык',0,2,2,1],['Информационные технологии и&nbsp;сервисы',2,3,4,3],['Основы маркетинга',0,3,1,1],['Математика',0,4,3,1],['Практика эффективной коммуникации',3,4,4,3],['Основы экономики',0,5,2,1]];
-const OW=c=>{const pl=([n,o,r,k,w])=>`<div class="owP${o?' on o'+o:''}" style="--r:${r};--c:${k};--n:${w}"><span>${n}</span>${o?'<small>Онлайн</small>':''}</div>`;return `<section class="sec chT c" id="${c[0]}"><h2>${c[1]}</h2><p>${c[2]}</p><div class="owW"><div class="owD" aria-hidden="true">${['Пн','Вт','Ср','Чт','Пт','Сб'].map(d=>`<span>${d}</span>`).join('')}</div><div class="owG">${OWL.map(pl).join('')}</div></div><div class="owR">${['Пн','Вт','Ср'].map((d,i)=>`<div class="r"><span class="d">${d}</span>${OWL.filter(x=>!x[1]&&x[3]===i+1).map(pl).join('')}</div>`).join('')}${OWL.filter(x=>x[1]).map((x,i)=>`<div class="r o"><span class="d">${['Чт','Пт','Сб'][i]}</span>${pl(x)}</div>`).join('')}</div><dl class="owL"><div><i></i><dt>Очно</dt><dd>Базовые дисциплины проходишь вместе с&nbsp;группой, по&nbsp;расписанию</dd></div><div><i></i><dt>Онлайн</dt><dd>Некоторые дисциплины можно заменить онлайн-курсами и&nbsp;проходить в&nbsp;своём темпе</dd></div></dl></section>`};
-/* «Факультативы»: учебный план 10071 от 31.07.2026 (programs.edu.urfu.ru/media/documents/00114246.pdf), раздел Б4. «Волонтёрская деятельность» — сокращение: «Организация добровольческой (волонтерской) деятельности и взаимодействие с социально ориентированными НКО». Адаптационный модуль для студентов с ОВЗ в список не вынесен. Иконки Lucide */
-const OC=[['Деловой иностранный язык','1–4 семестр',12,'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'],['Карьерное моделирование','1–2 семестр',6,'<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>'],['Русский язык как&nbsp;иностранный','3–4 семестр',6,'<path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/>'],['Прикладные информационные системы и&nbsp;средства программной разработки','5 семестр',3,'<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>'],['Волонтёрская деятельность','2 семестр',1,'<path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/>']];
-const EL=c=>`<section class="gsSec ocS chT" id="${c[0]}"><div class="gsC gsA"><div><h2>${c[1]}</h2><p class="gsT">${c[2]}</p></div><a class="btn p" href="#" onclick="return false">Смотреть все факультативы${ext}</a></div><div class="gsC"><ul class="gsL ocL">${OC.map(([n,t,z,i])=>`<li><svg class="tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg><div><b>${n}</b><i>${t}</i></div><em>${z} з.е.</em></li>`).join('')}</ul></div></section>`;
+const PDL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M12 15V3M7 10l5 5 5-5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>';
+/* перечни общие для всех программ, открываются PDF (звонок 23.12); файлов ещё нет */
+const PDFB=t=>`<a class="btn s" href="#" onclick="return false">${t} (PDF)${PDL}</a>`;
+/* «Дополнительная квалификация»: два диплома (Кульпин, 23.12), название программы берётся из заголовка страницы */
+const DQ=c=>{const t=$('.hero h1').innerHTML,o='<i class="dqO" aria-hidden="true"></i>';return `<section class="sec chT" id="${c[0]}"><div class="dqP"><div class="dqT"><div><h2>${c[1]}</h2><p>${c[2]}</p></div>${PDFB('Все квалификации')}</div><div class="dqS"><div class="dqA">${o}<small>Диплом о высшем образовании</small><b>${t}</b>${$('.ufLg').outerHTML}</div><div class="dqB">${o}<b>Диплом о&nbsp;профессиональной переподготовке</b></div></div></div></section>`};
+/* «Гибкий график»: заголовок и надписи на плашках наши (23.12), в «Обзоре» строка остаётся «Онлайн-курсы» */
+const GFN=[['Утром за кофе','0%','24px',-3],['По дороге домой','50%','0px',2],['После тренировки','4%','112px',2],['В&nbsp;воскресенье','66%','88px',-2],['Ночью, если не&nbsp;спится','42%','180px',-2]];
+const GF=c=>`<section class="sec chT c" id="${c[0]}"><h2>Гибкий график</h2><div class="gfG"><div class="gfC"><div><h3>Очно</h3><p>Базовые дисциплины проходишь вместе<br> с&nbsp;группой, по&nbsp;расписанию</p></div><ul class="gfO" aria-hidden="true">${'<li>Очно</li>'.repeat(9)}</ul></div><div class="gfC on"><div><h3>${c[1]}</h3><p>Замени ими некоторые дисциплины<br> и&nbsp;проходи в&nbsp;своём темпе</p></div><ul class="gfN">${GFN.map(([t,x,y,r])=>`<li style="--x:${x};--y:${y};--r:${r}deg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>${t}</li>`).join('')}</ul></div></div></section>`;
+/* типовой блок «строки»: название, описание, ссылка и вид иконки ('' — страница, 'pdf' — файл). Без ссылки строка не нажимается */
+const RWI={'':'<path d="M5 16h21M18 8l8 8-8 8"/>',pdf:'<path d="M16 5v16M9 14l7 7 7-7M6 27h20"/>'};
+const RW=(h,p,r,id='')=>`<section class="sec chO rw"${id?` id="${id}"`:''}><div><h2>${h}</h2>${p?`<p class="chP">${p}</p>`:''}</div><ul>${r.map(([b,t,u,k=''])=>{const i=`<b>${b}</b><span>${t}</span>`;return `<li>${u?`<a ${u}>${i}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RWI[k]}</svg></a>`:`<div class="ro">${i}</div>`}</li>`}).join('')}</ul></section>`;
 /* «Элективы»: модули по выбору из учебного плана 10071 от 31.07.2026 (00114246.pdf). Пары собраны по совпадению семестров и з.е., РОП ещё не подтвердил; отмеченный модуль — пример выбора; подпись под заголовком наша. Поля: семестры, з.е., модули, отмеченный, цвет */
 const ELM=[['6–7 семестр',10,['Организация и ведение международного бизнеса','Развитие международных экономических отношений'],0,1],['7–8 семестр',9,['Эффективность корпоративной среды международного бизнеса','Международная финансовая деятельность'],1,2],['7–8 семестр',15,['Инструменты и стратегии международного бизнеса','Эффективность внешнеэкономической деятельности'],0,3]];
-const ELC=()=>`<section class="sec chT elS" id="mnEc"><h2>Элективы</h2><p class="elP">Модули по&nbsp;выбору с&nbsp;6 по&nbsp;8 семестр</p><ul class="elL">${ELM.map(([t,z,m,k,o])=>`<li><div><b>${t}</b><small>${z} з.е.</small></div><div class="elC">${m.map((n,i)=>`<div class="elO${i===k?' on o'+o:''}">${i===k?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>':''}<span>${n}</span></div>`).join('')}</div></li>`).join('')}</ul></section>`;
-/* типовой блок «цифры списком»: заголовок и пары «цифра, подпись», всегда по две в ряд (Василиса, 23.12) */
-const STB=(t,n)=>`<section class="sec stB"><h2>${t}</h2><ul>${n.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul></section>`;
+const ELC=()=>`<section class="sec chT elS" id="mnEc"><div class="elH"><div><h2>Элективы</h2><p class="elP">Обязательная часть программы, в&nbsp;которой есть выбор</p></div>${PDFB('Все элективы')}</div><ul class="elL">${ELM.map(([t,z,m,k,o],q)=>`<li><div><b>Электив ${q+1}</b><small>Выбираешь один</small></div><div class="elC">${m.map((n,i)=>`<div class="elO${i===k?' on o'+o:''}">${i===k?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>':''}<span>${n}</span></div>`).join('')}</div></li>`).join('')}</ul></section>`;
 /* «Обзор»: строки ведут в «Содержание» к своему блоку. Набор для бакалавриата и специалитета */
 const CHO=()=>`<section class="sec chO"><div><h2>Изучай <br>больше</h2><p class="chP">Добавляй к основной программе дисциплины и курсы, которые интересны именно тебе</p></div><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
 /* пример заполнения: цифры с programms.edu.urfu.ru/ru/10071/ (описание и инфографика), подписи наши (Василиса, 19.12). Без повторов «Программы в цифрах» */
@@ -2850,10 +2837,12 @@ P.trajectories=()=>{const Y=[0,1,2,3];
 <section class="sec">${SH('Учебный план 2024+','Дисциплины по семестрам, в з.е.',T('docs','УП в документах'))}
  <div class="legend" id="leg">${D.legend.map(l=>`<button class="lg" data-k="${l[0]}" aria-pressed="false" style="--c:var(--color-track-${l[0]})"><i></i>${l[1]}</button>`).join('')}<button class="lg en" data-k="en" aria-pressed="false"><b>EN</b>На английском</button></div>
  <div class="years" id="yrs">${Y.map(y=>`<div class="yr"><div class="yh"><b>${y+1} курс</b><div class="cap">${D.plan[2*y][0]+D.plan[2*y+1][0]} з.е.</div></div>${sem(2*y)}${sem(2*y+1)}</div>`).join('')}</div></section>`:''}
-<section class="sec chT" id="mn"><div class="mnT"><div><h2>Майноры</h2><p>Развивай себя в разных сферах. Например, обучайся на программе «Мировая экономика и международный бизнес» и пройди курс по нейробиологии</p></div><a class="btn p" href="#" onclick="return false">Смотреть все майноры${ext}</a><div class="mnN"><b>300+</b><span>майноров на выбор</span></div></div><canvas class="mnC" role="img" aria-label="Примеры майноров: видеоблогинг, личная эффективность, основы критического мышления, искусственный интеллект в мультимедиа, основы астрономии, искусство публичных выступлений, юридическая поддержка стартапов"></canvas></section>
-${CH.map(c=>c[0]==='mnDq'?DQ(c):c[0]==='mnOn'?OW(c):EL(c)).join('')}
+<section class="sec chT" id="mn"><div class="mnT"><div><h2>Майноры</h2><p>Развивай себя в разных сферах. Например, обучайся на программе «Мировая экономика и международный бизнес» и пройди курс по нейробиологии</p></div>${PDFB('Все майноры')}<div class="mnN"><b>300+</b><span>майноров на выбор</span></div></div><canvas class="mnC" role="img" aria-label="Примеры майноров: видеоблогинг, личная эффективность, основы критического мышления, искусственный интеллект в мультимедиа, основы астрономии, искусство публичных выступлений, юридическая поддержка стартапов"></canvas></section>
+${DQ(CH[0])}
 ${ELC()}
-${STB('Семестр <br>за&nbsp;рубежом',D.exchange.nums)}`};
+${GF(CH[1])}
+${RW('Семестр <br>за&nbsp;рубежом','',[['Семестр в&nbsp;другом вузе','60 академических партнёров в&nbsp;25&nbsp;странах, уезжают 20&#8288;–&#8288;25&nbsp;студентов в&nbsp;год',`href="${SRC}pages/exchange/" target="_blank" rel="noopener"`],['Летние школы','Едут 5&#8288;–&#8288;8&nbsp;студентов'],['Международные модули','Проходят все студенты, прямо в&nbsp;УрФУ']])}
+${RW(CH[2][1],CH[2][2],[['Учебный план','Полный набор факультативов программы','href="#docs"']],CH[2][0])}`};
 
 /* «Майноры», «Маршрут» (19.12): бледные линии, среди них рисуется одна яркая, каждый раз через другие майноры. Вне экрана стоит; при prefers-reduced-motion — один готовый кадр */
 function mnInit(){const cv=$('.mnC'),c=cv.getContext('2d'),root=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)'),cs=getComputedStyle(root),css=k=>cs.getPropertyValue(k).trim(),FF='Montserrat,system-ui,sans-serif',T=7;
@@ -2894,7 +2883,9 @@ P.career=()=>{
  /* «Карьера» по Figma «Карьера: Light/Dark» (1505:11841, 1505:12239), 13.12 */
  const s=Object.fromEntries(D.stats.flatMap(g=>g[1]).map(x=>[x[0],x[1]]));
  const ARW='<svg class="bnA" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 22L22 10M22 20V10H12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const PRC={4:'Практика I',6:'Практика II',8:'Практика III'};
+ /* названия практик по семестрам; если их несколько или название длинное, под шкалой количество, названия в подсказке (звонок 23.12). ?prk=3 — показать такое состояние */
+ const PRC={4:['Практика I'],6:['Практика II'],8:['Практика III']};if(/[?&]prk=3\b/.test(location.search))Object.assign(PRC,{4:['Научно-исследовательская','Технологическая','Педагогическая'],6:['Технологическая','Проектная'],8:['Преддипломная']});
+ const prL=a=>a&&(a.length>1||a[0].length>12),prT=a=>!a?'':!prL(a)?a[0]:a.length+(a.length<2?' практика':a.length<5?' практики':' практик');
  setTimeout(crFit,0);(document.fonts?document.fonts.ready:Promise.resolve()).then(crFit);
  const lgN=LGW.length, lgVis=18;
  return `
@@ -2903,7 +2894,7 @@ P.career=()=>{
 <section class="sec crS"><h2 class="crT">Практика и стажировки</h2>
  <div class="bn crR1"><a class="accent" href="#projects"><div class="bnV"><b>50+</b>${ARW}</div><span>компаний-партнёров: реальные проекты во время учёбы</span></a>
   <div class="w2 crTl"><div class="t">Практики по семестрам</div>
-   <div class="crSem">${[1,2,3,4,5,6,7,8].map(n=>`<div><div class="h">${n} сем.</div><i class="${PRC[n]?'on':''}"></i><div class="p">${PRC[n]||''}</div></div>`).join('')}</div></div></div></section>
+   <div class="crSem">${[1,2,3,4,5,6,7,8].map(n=>`<div${prL(PRC[n])?` tabindex="0" data-tip="${PRC[n].join('\n')}"`:''}><div class="h">${n} сем.</div><i class="${PRC[n]?'on':''}"></i><div class="p">${prT(PRC[n])}</div></div>`).join('')}</div></div></div></section>
 <section class="crS crTb"><div class="crTbl">${[
   ['<b>2 диплома</b>: УрФУ и партнёрской бизнес-школы — KEDGE (Франция), Пфорцхайм (Германия) или Загреб (Хорватия)',L(SRC+'pages/double/','Второй диплом')],
   ['<b>25 стран</b>, где студенты 2–4 курсов бесплатно учатся семестр или несколько',L(SRC+'pages/exchange/','Семестр в зарубежном вузе')],
