@@ -1584,7 +1584,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(e.key=
 drawNav();
 
 // ——— шаг 2 ———
-const PATHS=[{n:'Первое высшее',c:'var(--color-track-first)',tc:'var(--color-text-on-accent)',lv:[['Бакалавриат',81],['Специалитет',17],['Базовое высшее',90]]},{n:'Есть диплом',c:'var(--color-track-diploma)',tc:'var(--color-text-on-media)',lv:[['Магистратура',92],['Специализированное высшее',85]]},{n:'Хочу в науку',c:'var(--color-track-science)',tc:'var(--color-text-on-media)',lv:[['Аспирантура',142]]}];
+const PATHS=[{n:'Первое высшее',c:'var(--color-track-first-button)',tc:'var(--color-text-on-accent)',lv:[['Бакалавриат',81],['Специалитет',17],['Базовое высшее',90]]},{n:'Есть диплом',c:'var(--color-track-diploma-button)',tc:'var(--color-text-on-media)',lv:[['Магистратура',92],['Специализированное высшее',85]]},{n:'Хочу в науку',c:'var(--color-track-science-button)',tc:'var(--color-text-on-media)',lv:[['Аспирантура',142]]}];
 const f2=document.querySelector('.f2');let cp=0,offs=new Set();
 const FIGMAP=[0,1,2];
 // показ v16: фигура пути — 9 эллипсов из макета «Каталог · шапка (эскиз)»; при смене пути — морфинг формы и цвета; в покое — «дыхание» волной по кольцам
