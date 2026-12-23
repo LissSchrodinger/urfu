@@ -2049,22 +2049,25 @@ html .pjPg{min-width:36px;height:36px}
 @media (max-width:767px){.dqT{padding:var(--spacing-20) var(--spacing-20) 0}.dqT p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.dqS{padding:var(--spacing-32) var(--spacing-12) 0}
 .dqA,.dqB{width:86%}.dqA{--f1:var(--text-title-m);height:376px;padding:var(--spacing-20) var(--spacing-20) 0}.dqB{--f1:var(--text-title-m);height:208px;margin:-160px 0 -32px 14%;padding:var(--spacing-20)}.dqA .ufLg{display:none}}
 
-/* «Элективы»: карточка на каждый электив, в ней два модуля и «или» посередине (Василиса, 23.12) */
+/* «Элективы»: стопка карточек, листается по одной; карточка целиком кнопка (Василиса, 23.12) */
 .elS .elP{margin-top:var(--spacing-16);font:var(--text-title-l);font-weight:500;color:var(--color-text-secondary)}
 .elH{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--spacing-24)}
-.elL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-12);margin:var(--spacing-48) 0 0;padding:0;list-style:none}
-.elL li{display:grid;grid-template-rows:auto 1fr auto 1fr;padding:var(--spacing-32);border-radius:var(--radius-20);background:var(--color-surface-primary)}
-.elL small{margin-bottom:var(--spacing-32);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary)}
-.elO{display:flex;align-items:center;gap:var(--spacing-16);min-width:0;font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
-.elO span{min-width:0;overflow-wrap:break-word}
-.elO i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--color-border-secondary)}
-.elO svg{width:18px;height:18px;color:#fff}
-.elO.on{font-weight:600;color:var(--color-text-primary)}.elO.on i{box-shadow:none;background:var(--c)}
-.elL em{display:flex;align-items:center;gap:var(--spacing-16);margin:var(--spacing-16) 0;font:var(--text-body-m);font-weight:500;font-style:normal;color:var(--color-text-tertiary)}
-.elL em::before,.elL em::after{content:"";flex:1;height:1px;background:var(--color-border-secondary)}
-@media (max-width:1199px){.elL li{padding:var(--spacing-24)}.elO{gap:var(--spacing-12);font-size:18px;line-height:24px}}
-@media (max-width:1199px){.elL{grid-template-columns:minmax(0,1fr)}.elL li{grid-template:auto auto/minmax(0,1fr) auto minmax(0,1fr);column-gap:var(--spacing-24)}.elL small{grid-column:1/-1;margin-bottom:var(--spacing-20)}.elL em{margin:0}.elL em::before,.elL em::after{content:none}}
-@media (max-width:767px){.elH{flex-direction:column;align-items:flex-start}.elS .elP{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.elL{gap:var(--spacing-8);margin-top:var(--spacing-32)}.elL li{display:block;padding:var(--spacing-20)}.elL small{display:block;margin-bottom:var(--spacing-16);font-size:16px;line-height:24px}.elO{font-size:16px;line-height:24px}.elL em{margin:var(--spacing-12) 0}.elL em::before,.elL em::after{content:""}}
+.elL{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-48);margin:var(--spacing-64) 0 0;padding:0 var(--spacing-20);list-style:none}
+.elL li{position:relative;isolation:isolate;min-width:0;touch-action:pan-y}
+.elL .k{position:absolute;z-index:-2;inset:0;border-radius:var(--radius-20);background:color-mix(in srgb,var(--c) var(--m),var(--color-surface-primary));transform:rotate(var(--r))}
+.elC{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;min-height:264px;padding:var(--spacing-32);border:0;border-radius:var(--radius-20);background:var(--color-surface-primary);color:var(--color-text-primary);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.elC .t{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-16);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary)}
+.elC .t i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--color-border-secondary);color:var(--color-text-primary);transition:background .2s,color .2s}
+.elC .t svg{width:24px;height:24px}
+.elC small{margin-top:auto;padding-top:var(--spacing-20);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary)}
+.elC b{margin-top:var(--spacing-8);font:var(--text-title-l);font-weight:600;overflow-wrap:break-word}
+.elC small:empty{padding:0}
+@media (hover:hover){.elC:hover .t i{background:var(--color-text-primary);color:var(--color-surface-primary);box-shadow:none}}
+.elC:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+.elC.fly{position:absolute;inset:0;pointer-events:none;box-shadow:0 8px 32px rgba(20,20,40,.14)}.elL li:has(.fly){z-index:1}
+@media (max-width:1199px){.elL{gap:var(--spacing-32)}.elC{padding:var(--spacing-24)}.elC b{font:var(--text-title-m);font-weight:600}}
+@media (max-width:1023px){.elL{grid-template-columns:minmax(0,1fr)}.elL .k{--q:.35;transform:rotate(calc(var(--r)*var(--q)))}.elC{min-height:200px}}
+@media (max-width:767px){.elH{flex-direction:column;align-items:flex-start}.elS .elP{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.elL{margin-top:var(--spacing-48);padding:0 var(--spacing-8)}.elL .k{--q:.6}.elC{min-height:188px;padding:var(--spacing-20)}.elC .t,.elC small{font-size:16px;line-height:24px}}
 /* «Содержание»: расстояния между разделами как в Figma (Василиса, 19.12): сумма нижнего отступа верхнего блока и верхнего отступа нижнего. Ниже 1200 остаётся общий шаг */
 #mn.sec{margin-top:var(--spacing-120)}
 @media (min-width:1200px){#mnDq.sec{margin-top:calc(var(--spacing-48) + var(--spacing-64))}#mnEc.sec,#mnOn.sec{margin-top:calc(var(--spacing-64) + var(--spacing-64))}}
@@ -2838,10 +2841,24 @@ function ocInit(){const e=$('.oc');if(!e||matchMedia('(prefers-reduced-motion: r
 /* типовой блок «строки»: название, описание, ссылка и вид иконки ('' — страница, 'pdf' — файл). Без ссылки строка не нажимается */
 const RWI={'':'<path d="M5 16h21M18 8l8 8-8 8"/>',pdf:'<path d="M16 5v16M9 14l7 7 7-7M6 27h20"/>'};
 const RW=(h,p,r,id='')=>`<section class="sec chO rw"${id?` id="${id}"`:''}><div><h2>${h}</h2>${p?`<p class="chP">${p}</p>`:''}</div><ul>${r.map(([b,t,u,k=''])=>{const i=`<b>${b}</b><span>${t}</span>`;return `<li>${u?`<a ${u}>${i}<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RWI[k]}</svg></a>`:`<div class="ro">${i}</div>`}</li>`}).join('')}</ul></section>`;
-/* «Элективы»: модули по выбору из учебного плана 10071 от 31.07.2026 (00114246.pdf). Пары собраны по совпадению семестров и з.е., РОП ещё не подтвердил; отмеченный модуль — пример выбора; подпись под заголовком наша. Поля: модули, отмеченный, цвет */
+/* «Элективы»: модули по выбору из учебного плана 10071 от 31.07.2026 (00114246.pdf). Пары собраны по совпадению семестров и з.е., РОП ещё не подтвердил; первым показан пример выбора; подпись под заголовком наша. Поля: модули, какой сверху, цвет */
 const ELM=[[['Организация и ведение международного бизнеса','Развитие международных экономических отношений'],0,1],[['Эффективность корпоративной среды международного бизнеса','Международная финансовая деятельность'],1,2],[['Инструменты и стратегии международного бизнеса','Эффективность внешнеэкономической деятельности'],0,3]];
-const ELK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-const ELC=()=>`<section class="sec chT elS" id="mnEc"><div class="elH"><div><h2>Элективы</h2><p class="elP">Обязательная часть программы, в&nbsp;которой есть выбор</p></div>${PDFB('Все элективы')}</div><ul class="elL">${ELM.map(([m,k,o],q)=>`<li style="--c:var(--mn-${o})"><small>Электив ${q+1}</small>${m.map((n,i)=>`<div class="elO${i===k?' on':''}"><i>${i===k?ELK:''}</i><span>${n}</span></div>`).join('<em>или</em>')}</li>`).join('')}</ul></section>`;
+const ELR=[[-4,4],[4,-3],[-3,4]];
+const ELT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>';
+/* счётчик появляется, когда дисциплин больше двух: полные перечни ждём от УрФУ */
+const elN=(m,i)=>m.length>2?`${i+1}&nbsp;из&nbsp;${m.length}`:'';
+const ELC=()=>`<section class="sec chT elS" id="mnEc"><div class="elH"><div><h2>Элективы</h2><p class="elP">Обязательная часть программы, в&nbsp;которой есть выбор</p></div>${PDFB('Все элективы')}</div><ul class="elL">${ELM.map(([m,k,o],q)=>`<li style="--c:var(--mn-${o})" data-q="${q}" data-i="${k}"><span class="k" style="--r:${ELR[q][0]}deg;--m:60%"></span><span class="k" style="--r:${ELR[q][1]}deg;--m:25%"></span><button type="button" class="elC"><span class="t"><span>Электив ${q+1}</span><i title="Следующая дисциплина">${ELT}</i></span><small>${elN(m,k)}</small><b aria-live="polite">${m[k]}</b></button></li>`).join('')}</ul></section>`;
+/* верхняя карточка уходит вбок и ложится под стопку, под ней уже следующая; на телефоне ещё и свайпом */
+function elInit(){const calm=matchMedia('(prefers-reduced-motion: reduce)');document.querySelectorAll('.elL li').forEach(li=>{const c=li.querySelector('.elC'),q=+li.dataset.q,m=ELM[q][0];let x0=null,swiped=false;
+const go=(d,side)=>{const n=(+li.dataset.i+d+m.length)%m.length;li.querySelectorAll('.fly').forEach(e=>e.remove());const f=c.cloneNode(true);li.dataset.i=n;c.querySelector('b').textContent=m[n];c.querySelector('small').innerHTML=elN(m,n);if(calm.matches)return;
+f.classList.add('fly');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.querySelector('b').removeAttribute('aria-live');li.append(f);const s=side||(q===2&&innerWidth>=1024?-1:1);
+const out=`translateX(${s*56}%) rotate(${s*9}deg)`,kc=getComputedStyle(li.querySelector('.k')),back=kc.transform,k=kc.backgroundColor,w=getComputedStyle(c).backgroundColor,o={duration:640,easing:'cubic-bezier(.3,0,.3,1)'};
+f.animate([{transform:'none',zIndex:2,backgroundColor:w},{transform:out,zIndex:2,backgroundColor:w,offset:.48},{transform:out,zIndex:-1,backgroundColor:w,offset:.481},{transform:back,zIndex:-1,backgroundColor:k}],o).onfinish=()=>f.remove();
+for(const e of f.children)e.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0,offset:.7},{opacity:0}],o);
+c.animate([{transform:`rotate(${ELR[q][1]/2}deg) scale(.97)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})};
+c.addEventListener('click',()=>{if(swiped){swiped=false;return}go(1)});
+li.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;swiped=false},{passive:true});
+li.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){swiped=true;setTimeout(()=>{swiped=false},400);go(dx<0?1:-1,Math.sign(dx))}})})}
 /* «Обзор»: строки ведут в «Содержание» к своему блоку. Набор для бакалавриата и специалитета */
 const CHO=()=>`<section class="sec chO"><div><h2>Изучай <br>больше</h2><p class="chP">Добавляй к основной программе дисциплины и курсы, которые интересны именно тебе</p></div><ul>${[['mn','Майноры','Развивай себя в разных сферах'],...CH].map(c=>`<li><a href="#trajectories" data-jump="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>`).join('')}</ul></section>`;
 /* пример заполнения: цифры с programms.edu.urfu.ru/ru/10071/ (описание и инфографика), подписи наши (Василиса, 19.12). Без повторов «Программы в цифрах» */
@@ -3481,7 +3498,7 @@ function init(id){
   {const L=D.reviews.filter(r=>r.n!==RFT);$$('.rvm .rvc').forEach(a=>{const nm=a.querySelector('.nm');const r=nm&&L.find(x=>x.n===nm.textContent.trim());a.dataset.k=r?r._i:0});const m=$('#rvMore');m&&m.addEventListener('click',()=>{const h=$$('.rvc.rx').sort((x,y)=>RXI(x)-RXI(y)).slice(0,RVN);h.forEach(x=>x.classList.remove('rx'));if(!$$('.rvc.rx').length)m.parentElement.remove()})}
   $$('.rqC .more,.rvc .more,.rvf .more').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('article');c.classList.toggle('open');b.firstElementChild.textContent=c.classList.contains('open')?'Свернуть':'Читать полностью'}));
   rqInit()}
- if(id==='trajectories'){mnInit();ocInit();if(PLAN_ON){const on=new Set();$('#leg').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));
+ if(id==='trajectories'){mnInit();ocInit();elInit();if(PLAN_ON){const on=new Set();$('#leg').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));
   const y=$('#yrs');y.classList.toggle('f',on.size>0);const tr=[...on].filter(x=>x!=='en'),en=on.has('en');
   $$('.dis',y).forEach(d=>d.classList.toggle('hit',(!tr.length||tr.includes(d.dataset.k))&&(!en||d.dataset.e==='1')))})}}
  if(id==='docs'){docsInit()}
