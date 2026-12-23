@@ -2055,7 +2055,7 @@ html .pjPg{min-width:36px;height:36px}
 .fk ul{margin:0;padding:0;list-style:none}
 .fk li{padding:var(--spacing-20) 0;border-top:1px solid var(--color-border-secondary)}.fk li:first-child{padding-top:0;border-top:0}.fk li:last-child{padding-bottom:0}
 .fk b,.fk small{display:block}.fk b{font:var(--text-title-m);font-weight:600}.fk small{margin-top:var(--spacing-4);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary);text-wrap:pretty}
-.fk li{display:flex;align-items:center;gap:var(--spacing-20)}.fk .ic{flex:none;width:32px;height:32px;color:var(--color-track-first-link)}.fk .btn{flex:none;margin-left:auto}
+.fk li{display:flex;align-items:flex-start;gap:var(--spacing-20)}.fk .ic{flex:none;width:32px;height:32px;color:var(--color-track-first-link)}.fk .btn{flex:none;margin-left:auto}
 @media (max-width:1199px){.fk{row-gap:var(--spacing-40)}.fk>div,.fk>ul{grid-column:1/-1}.fk p{max-width:none}}
 @media (max-width:767px){.fk{row-gap:var(--spacing-32)}.fk p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.fk b{font-size:18px;line-height:24px}.fk small{font-size:16px;line-height:24px}.fk li{padding:var(--spacing-16) 0}.fk li{flex-wrap:wrap;gap:var(--spacing-16)}.fk .ic{width:28px;height:28px}.fk li>span{flex:1 0 calc(100% - 44px);min-width:0}.fk .btn{margin-left:44px}}
 /* «Элективы»: стопка карточек, листается по одной; карточка целиком кнопка (Василиса, 23.12) */
@@ -2101,13 +2101,15 @@ html .pjPg{min-width:36px;height:36px}
 #pg-trajectories .btn.s{box-shadow:inset 0 0 0 1px var(--color-border-secondary)}
 .chO.rw h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
 .chO.rw b{font:var(--text-title-l);font-weight:600;letter-spacing:0}.chO.rw li span{font:var(--text-body-l);font-weight:500}
-@media (min-width:768px){.chO.rw a,.chO.rw .ro{grid-template-columns:minmax(0,5fr) minmax(0,6fr) var(--spacing-32);min-height:var(--spacing-96);padding:var(--spacing-20) 0}}
+@media (min-width:768px){.chO.rw a,.chO.rw .ro{grid-template-columns:minmax(0,5fr) minmax(0,6fr) var(--spacing-32);align-items:baseline;min-height:0;padding:var(--spacing-32) 0}}
+/* название, подпись и стрелка стоят на первой строке, даже если подпись в три строки (Василиса, 23.12) */
+.chO.rw svg{align-self:start}
 @media (max-width:1023px){.chO.rw b{font:var(--text-title-m);font-weight:600}.chO.rw li span{font-size:16px;line-height:24px}}
 .chO .ro{display:grid;grid-template-columns:calc((100% - var(--spacing-20))/2) minmax(0,1fr) var(--spacing-32);gap:var(--spacing-20);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;transition:opacity .3s}
 .chO .ro span{font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
 .chO li span{text-wrap:pretty}
 @media (hover:hover){.chO ul:has(a:hover) .ro{opacity:.45}}
-@media (max-width:767px){.chO.rw h2{font:var(--text-heading-s);font-weight:600}.chO .ro{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-height:0;padding:var(--spacing-20) 0}}
+@media (max-width:767px){.chO.rw h2{font:var(--text-heading-s);font-weight:600}.chO.rw svg{grid-row:1;margin-top:var(--spacing-2)}.chO .ro{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-height:0;padding:var(--spacing-20) 0}}
 /* «Онлайн-курсы»: плашки на свободной линии, без дней недели (звонок 23.12; вариант 5 выбрала Василиса, пока) */
 :root{--on-1:var(--p-apricot-20);--on-2:var(--p-magenta-20);--on-3:var(--p-violet-20)}
 :root[data-theme=dark]{--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}
