@@ -559,6 +559,8 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 @media (min-width:768px) and (max-width:1199px){.crR1 .accent span{max-width:none}}
 @media (max-width:767px){.crR1>.accent,.crEm>div:last-child{grid-column:auto}}
 @media (max-width:1199px){.crPr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--spacing-32)}}
+@media (max-width:1199px){.crW:not(.ptG) .c{padding:0 16px}.crW:not(.ptG) img{width:calc(var(--w)*.8px)}} /* шесть в ряд на 1024: логотипы 80%, иначе широкие почти касаются линии */
+@media (max-width:1023px){.crW img{width:calc(var(--w)*.8px)}}
 @media (max-width:1023px){.crW{grid-template-columns:repeat(4,minmax(0,1fr))}.crW .c{height:112px;padding:0 16px}.crW .c:nth-child(6n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(4n){box-shadow:none}.crW.cut .c:nth-child(n+13){display:none}
  .crPr{grid-template-columns:minmax(0,1fr);gap:var(--spacing-16)}.crPc{padding:var(--spacing-24)}}
 /* телефон */
