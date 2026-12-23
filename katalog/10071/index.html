@@ -483,28 +483,26 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
 .crLi::before{top:2px}
 .crLi b{font-weight:600}
 .crA{padding-left:30px}
-/* стена логотипов: одним цветом (маска text/primary), цвет по наведению */
-.crW{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.crW .c{height:136px;display:grid;place-items:center;padding:0 23px;box-shadow:inset -1px 0 0 var(--cr-ln)}
+/* стена логотипов: цветные всегда (заказчик, Василиса 23.12). --w — ширина логотипа, подобрана по площади, чтобы длинные и квадратные выглядели одного размера.
+   Тёмная тема: каждый логотип на одинаковой светлой плашке, фирменные цвета не меняются и не инвертируются */
+:root{--lg-h:136px;--lg-r:0;--lg-bg:transparent;--lg-gap:0px;--lg-ln:var(--cr-ln)}
+:root[data-theme=dark]{--lg-h:112px;--lg-r:var(--radius-16);--lg-bg:var(--pr-gray-15);--lg-gap:var(--spacing-12);--lg-ln:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lg-h:112px;--lg-r:var(--radius-16);--lg-bg:var(--pr-gray-15);--lg-gap:var(--spacing-12);--lg-ln:transparent}}
+.crW{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--lg-gap);--cr-ln:var(--lg-ln)}
+.crW .c{height:var(--lg-h);display:grid;place-items:center;padding:0 23px;background:var(--lg-bg);border-radius:var(--lg-r);box-shadow:inset -1px 0 0 var(--cr-ln)}
 .crW .c:nth-child(6n){box-shadow:none}
 .crW.cut .c:nth-child(n+19){display:none}
-.crW .lgm{position:relative;display:grid;place-items:center;max-width:180px;width:100%;height:56px}
-.crW .lgm::before{content:"";position:absolute;inset:0;background:var(--color-text-primary);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:opacity .2s}
-.crW img{max-width:100%;max-height:56px;object-fit:contain;opacity:0;mix-blend-mode:multiply;transition:opacity .2s}
-.crW .c:hover img{opacity:1}.crW .c:hover .lg::before{opacity:0}
-[data-theme=dark] .crW .c:hover img{opacity:0}[data-theme=dark] .crW .c:hover .lg::before{opacity:1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .crW .c:hover img{opacity:0}:root:not([data-theme=light]) .crW .c:hover .lg::before{opacity:1}}
+.crW .lgm{display:grid;place-items:center;width:100%}
+.crW img,.ptLg img{display:block;width:calc(var(--w)*1px);max-width:100%;height:auto;mix-blend-mode:multiply}
 .crMore{display:flex;justify-content:center;margin-top:var(--spacing-24)}
 .crMore .btn{height:48px;padding:0 var(--spacing-20);box-shadow:inset 0 0 0 1px var(--color-border-secondary)} /* 20.12: Button secondary medium, как в Figma 1825:33677 */
-@media (hover:none){.crW .c:hover img{opacity:0}.crW .c:hover .lg::before{opacity:1}}
 /* 18.12, «Партнёры» по макету Ксении. Полосы — только токены трека, поэтому тема переключается сама; градиент раскрытой полосы — слой цвета под альфа-маской, как затухание текста */
 :root{--color-track-first-strong:var(--pr-apricot-70)}
 .ptK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--spacing-12);align-items:start}
 /* 21.12: сетка как в «Отзывах» — независимые колонки, раскрытая карточка сдвигает только свою колонку (задумка Ксюши, Василиса) */
 .ptK>div{display:grid;gap:var(--spacing-12);align-content:start}
 .ptCd{background:var(--color-surface-primary);border-radius:var(--radius-24);padding:var(--spacing-20);display:flex;flex-direction:column}
-.ptLg{height:80px;display:grid;place-items:center}
-.ptLg::before{content:"";width:min(180px,100%);height:56px;background:var(--color-text-primary);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ptLg{height:80px;display:grid;place-items:center;background:var(--lg-bg);border-radius:var(--radius-12)}
 .ptTx{margin-top:var(--spacing-20);height:40px;overflow:hidden;font:var(--text-body-s);color:var(--color-text-secondary);transition:height .3s}
 .ptTx p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ptTx.op{height:auto}.ptTx.op p{display:block}
@@ -572,7 +570,7 @@ a.card:hover,.card.cl:hover{box-shadow:var(--effect-shadow-hover)}
  .crSem{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--spacing-16)}.crSem .p{text-align:left;direction:ltr}
  .crTbl{grid-template-columns:minmax(0,1fr)}.crI,.crI:nth-child(even),.crI:last-child:nth-child(odd){padding:var(--spacing-16) 0;grid-column:auto}
  .crLi{font:var(--text-body-m)}.crLi::before{top:0}
- .crW{grid-template-columns:repeat(2,minmax(0,1fr))}.crW .c{height:88px;padding:0 12px}.crW .c:nth-child(4n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(2n){box-shadow:none}.crW.cut .c:nth-child(n+9){display:none}.crW .lgm{height:40px}.crW img{max-height:40px}}
+ .crW{grid-template-columns:repeat(2,minmax(0,1fr))}.crW .c{height:88px;padding:0 12px}.crW .c:nth-child(4n){box-shadow:inset -1px 0 0 var(--cr-ln)}.crW .c:nth-child(2n){box-shadow:none}.crW.cut .c:nth-child(n+9){display:none}.crW img{width:calc(var(--w)*.8px)}}
 
 /* чему учим */
 .learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--spacing-48)}
@@ -2754,7 +2752,8 @@ const contacts=()=>`<div class="card"><span class="tag">Руководитель
  <div class="where"><div class="lbl">Где найти</div><div class="val">${D.addr}</div></div></div>`;
 const figs=[`<circle cx="80" cy="80" r="70"/><circle cx="96" cy="72" r="50"/><circle cx="104" cy="66" r="30"/>`,`<path d="M80 8l72 72-72 72L8 80z"/><path d="M80 30l50 50-50 50-50-50z"/><path d="M80 52l28 28-28 28-28-28z"/>`,`<ellipse cx="80" cy="80" rx="72" ry="30"/><ellipse cx="80" cy="80" rx="72" ry="30" transform="rotate(60 80 80)"/><ellipse cx="80" cy="80" rx="72" ry="30" transform="rotate(120 80 80)"/>`,`<rect x="10" y="10" width="140" height="140" rx="40"/><rect x="40" y="40" width="80" height="80" rx="24"/>`];
 const projCard=p=>`<a class="card pj pjw" href="${p[1]}" target="_blank" rel="noopener"><img src="${p[4]}" alt="" loading="lazy">${p[3].length?`<div class="tg">${p[3].map(t=>`<span>${t}</span>`).join('')}</div>`:''}<div class="bd"><div class="t">${p[0]}</div><div class="cu"><div class="cap">Заказчик</div><div>${p[2]}</div></div></div></a>`;
-const LGW=["Альфа-Банк", "Сбер", "ВТБ", "Райффайзенбанк", "Т-Банк", "УБРиР", "Банк России, Уральское ГУ", "Angel Invests", "ДРТ", "Б1", "Kept", "Технологии доверия", "Axenix", "Bain & Company", "АЦ «Эксперт»", "Хенш Развитие Качества", "Unilever", "Арнест ЮниРусь", "Procter & Gamble", "Nestlé", "Mars", "L’Oréal", "Philip Morris International", "Мултон Партнерс", "Золотое яблоко", "Жизньмарт", "Газпром", "Лукойл", "Роснефть", "РУСАЛ", "ТМК", "Русская медная компания", "Группа Синара", "Брусника", "Контур", "Ростелеком", "УЦСБ", "Biohid", "Emerging Travel Group", "Sublime China Information", "Уральские авиалинии", "Минмеждународных и внешнеэкономических связей СО", "Агентство по привлечению инвестиций СО", "ОЭЗ «Титановая долина»", "Свердловскстат", "УФНС по Свердловской области", "Деловая Русь"]; /* «Где работают выпускники» 10071: 47 после чистки дублей, порядок по отраслям (эскизы 13.12); картинки lg/m (одним цветом, маска) и lg/c (цвет, наведение) */
+const LGW=["Альфа-Банк", "Сбер", "ВТБ", "Райффайзенбанк", "Т-Банк", "УБРиР", "Банк России, Уральское ГУ", "Angel Invests", "ДРТ", "Б1", "Kept", "Технологии доверия", "Axenix", "Bain & Company", "АЦ «Эксперт»", "Хенш Развитие Качества", "Unilever", "Арнест ЮниРусь", "Procter & Gamble", "Nestlé", "Mars", "L’Oréal", "Philip Morris International", "Мултон Партнерс", "Золотое яблоко", "Жизньмарт", "Газпром", "Лукойл", "Роснефть", "РУСАЛ", "ТМК", "Русская медная компания", "Группа Синара", "Брусника", "Контур", "Ростелеком", "УЦСБ", "Biohid", "Emerging Travel Group", "Sublime China Information", "Уральские авиалинии", "Минмеждународных и внешнеэкономических связей СО", "Агентство по привлечению инвестиций СО", "ОЭЗ «Титановая долина»", "Свердловскстат", "УФНС по Свердловской области", "Деловая Русь"]; /* «Где работают выпускники» 10071: 47 после чистки дублей, порядок по отраслям (эскизы 13.12); логотипы цветные: lg/s — SVG, lg/c — PNG, пока SVG нет (второе число 0); первое число — ширина */
+const LGZ=[[148,1],[148,1],[116,1],[131,1],[128,1],[92,0],[138,1],[148,0],[100,0],[60,0],[101,0],[135,1],[92,1],[88,0],[118,0],[93,0],[51,0],[86,0],[56,1],[54,0],[129,1],[135,1],[145,1],[126,0],[148,0],[85,0],[100,1],[148,1],[116,1],[101,1],[113,0],[104,0],[148,0],[148,0],[124,0],[137,1],[126,1],[91,0],[148,1],[140,0],[148,1],[101,0],[56,0],[126,1],[123,0],[55,0],[148,0]],lgI=(n,k)=>{const f=String(k).padStart(2,'0'),[w,v]=LGZ[k];return `<img src="lg/${v?'s':'c'}/${f}.${v?'svg':'png'}" alt="${esc(n)}" style="--w:${w}" loading="lazy">`};
 const logos=()=>`<div class="logos">${LG.map((l,i)=>`<div class="logo1" data-tip="${esc(l[0])}"><img class="lt" src="${l[1]}" alt="${esc(l[0])}"><img class="dk" src="${D.ov.logos_dk[i]}" alt=""></div>`).join('')}</div>`;
 
 const P={};
@@ -2891,7 +2890,7 @@ P.career=()=>{
   ['<b>20–25 студентов</b> в год уезжают на семестр'],['<b>5–8 студентов</b> — на летние школы'],
   ...D.practice.slice(1).map(x=>[x])].map(([t,l])=>`<div class="crI"><div class="crLi">${t}</div>${l?`<div class="crA">${l}</div>`:''}</div>`).join('')}</div></section>
 <section class="sec crS crG"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
- <div class="crW${lgN>lgVis?' cut':''}" id="crW">${LGW.map((n,k)=>`<div class="c"><div class="lgm" data-tip="${esc(n)}" style="--m:url(lg/m/${String(k).padStart(2,'0')}.png)"><img src="lg/c/${String(k).padStart(2,'0')}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
+ <div class="crW${lgN>lgVis?' cut':''}" id="crW">${LGW.map((n,k)=>`<div class="c"><div class="lgm" data-tip="${esc(n)}">${lgI(n,k)}</div></div>`).join('')}</div>
  ${lgN>lgVis?`<div class="crMore"><button class="btn s sm" id="crMore">Показать все ${lgN}</button></div>`:''}</section>
 <section class="sec crS"><h2 class="crT">Трудоустройство в цифрах</h2>
  <div class="bn crEm"><div class="dark"><div class="bnV"><b>&gt;2 000</b></div><span>${s['>2 000']}</span></div>
@@ -2914,12 +2913,12 @@ orgsDemo:['Альфа-Банк','Контур','enix','УЦСБ','Банк ВТ�
   ['Трудоустройство','выпускников','Учебные проекты и опыт практики помогут рассказать о твоих навыках в резюме и на собеседовании. Используй портфолио, чтобы показать, какие задачи решаешь и какой вклад вносишь в работу команды.']]};
 P.partners=()=>{const pd=k=>String(k).padStart(2,'0');
  return `<section class="sec"><h2 class="rvh crH">Ключевые <span>партнёры</span></h2>
-<div class="ptK">${[0,1,2,3].map(c=>`<div>${PTN.key.map((x,i)=>[x,i]).filter(([,i])=>i%4==c).map(([[k,n],i])=>`<article class="ptCd">${k==null?`<div class="ptNm">${esc(n)}</div>`:`<div class="ptLg" role="img" aria-label="${esc(n)}" data-tip="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"></div>`}<div class="ptTx" id="ptT${i}"><p>${PTN.txt}</p></div><button type="button" class="more ptMr" aria-expanded="false" aria-controls="ptT${i}"><span>Читать полностью</span>${tri}</button></article>`).join('')}</div>`).join('')}</div></section>
+<div class="ptK">${[0,1,2,3].map(c=>`<div>${PTN.key.map((x,i)=>[x,i]).filter(([,i])=>i%4==c).map(([[k,n],i])=>`<article class="ptCd">${k==null?`<div class="ptNm">${esc(n)}</div>`:`<div class="ptLg" data-tip="${esc(n)}">${lgI(n,k)}</div>`}<div class="ptTx" id="ptT${i}"><p>${PTN.txt}</p></div><button type="button" class="more ptMr" aria-expanded="false" aria-controls="ptT${i}"><span>Читать полностью</span>${tri}</button></article>`).join('')}</div>`).join('')}</div></section>
 <section class="sec crS"><h2 class="crT">Как партнёры участвуют в&nbsp;программе</h2><div class="ptR${PTN.orgs.length+PTN.orgsDemo.length?'':' solo'}">
 ${PTN.orgs.length+PTN.orgsDemo.length?`<div class="ptOr"><div class="ptOl"><ul class="crL" aria-label="Организации-партнёры">${PTN.orgs.map(n=>`<li>${n}</li>`).join('')}${PTN.orgsDemo.map(n=>`<li data-demo>${n}</li>`).join('')}</ul></div></div>`:''}
 <div class="ptS${PTN.fmt.length>5?' mny':''}" id="ptS" style="--n:${PTN.fmt.length}">${PTN.fmt.map(([t,d,x],k)=>`<div class="ptP s${k+1}${k?'':' on'}"><button type="button" class="ptB" aria-expanded="${!k}" aria-controls="ptC${k}"><span class="v">${t.replace(/(^|\s)([а-яё]{1,2}) (?=\S)/gi,"$1$2\u00a0")}</span><span class="n" aria-hidden="true">${pd(k+1)}</span></button><div class="ptBg" aria-hidden="true">${pd(k+1)}</div><div class="ptC" id="ptC${k}"><h3>${t}</h3><div class="d">${d}</div><p>${x.replace(/(^|[\s(«])([а-яё]{1,2}) (?=\S)/gi,"$1$2\u00a0").replace(/ —/g,"\u00a0—")}</p></div></div>`).join('')}</div></div></section>
 <section class="sec ptGs"><h2 class="rvh crH">Где работают <span>наши выпускники</span></h2>
-<div class="crW ptG cut" id="ptG">${LGW.map((n,k)=>`<div class="c"><div class="lgm" data-tip="${esc(n)}" style="--m:url(lg/m/${pd(k)}.png)"><img src="lg/c/${pd(k)}.png" alt="${esc(n)}" loading="lazy"></div></div>`).join('')}</div>
+<div class="crW ptG cut" id="ptG">${LGW.map((n,k)=>`<div class="c"><div class="lgm" data-tip="${esc(n)}">${lgI(n,k)}</div></div>`).join('')}</div>
 <div class="crMore"><button type="button" class="btn s sm" id="ptGm" aria-expanded="false">Показать все ${LGW.length}</button></div></section>`};
 function ptInit(){const S=$('#ptS');if(!S||S.dataset.i)return;S.dataset.i=1;
  const ps=[...S.children],show=k=>ps.forEach((p,i)=>{p.classList.toggle('on',i===k);p.firstElementChild.setAttribute('aria-expanded',i===k)});
