@@ -1185,6 +1185,41 @@ mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);ma
 .dwr{display:none}
 @keyframes trm{from{transform:translateY(16px);opacity:0}}
 @keyframes dwup{from{transform:translateY(100%)}to{transform:none}}
+/* 23.12: у неподходящей по ЕГЭ программы видна причина; плитка бледнее, как строка */
+html:not([data-st51=T]) .dim3 .st{display:block}
+.dim3 .st-no{color:var(--color-text-secondary)}
+.kd.dim3 .k25ti,.kd.dim3 .k25r{opacity:.5}.dim3 .k25r .ti,.t4 .dim3 .r4f .ti{opacity:1}
+/* 23.12: на 1280–1439 «Специализированное высшее» выходило за карточку пути — карточки шире, заголовок чуть меньше */
+@media (min-width:1280px) and (max-width:1439px){
+.h16 .t16{font-size:calc((100vw - 80px)*.067)}
+.pt16{width:calc((100vw - 80px)*.51);gap:var(--spacing-8)}
+.pc16{padding-inline:var(--spacing-16)}
+}
+/* ── 23.12, полировка: планшет 768–1279. Пути — рядом под заголовком, фильтры — кнопкой и панелью справа, список во всю ширину */
+@media (min-width:768px) and (max-width:1279px){
+.frame,.frame.f2,.frame.f3{min-width:0}
+.frame .k2 .h16{height:auto;display:flex;flex-direction:column;padding-top:var(--spacing-64)}
+.fig16{left:auto;right:0;top:0;width:420px;height:420px}
+.h16 .yr3{position:relative;left:0;top:0;align-self:flex-start}
+.h16 .t16{position:relative;top:0;margin-top:var(--spacing-20);font-size:72px}
+.h16 .t16 span + span{margin:var(--spacing-12) 0 0 var(--spacing-48)}
+.pt16{position:relative;top:0;right:auto;width:100%;height:auto;flex:none;margin-top:var(--spacing-48)}
+.pc16{gap:var(--spacing-24);padding:var(--spacing-20)}
+.pc16 .pn{font-size:20px;line-height:28px}
+.pc16 .pn br{display:none}
+.pc16 .pl{gap:var(--spacing-6)}
+.cat{margin-top:var(--spacing-32)}
+.dwf{display:flex;flex-direction:column-reverse;gap:var(--spacing-4)}
+.dwf .btn3{width:100%;height:48px;flex:none}
+.dwr{display:block;height:44px;padding:0 var(--spacing-20);border-radius:var(--radius-12);background:transparent;color:var(--color-text-primary);font:500 var(--text-label-m)}
+.dwr:disabled{color:var(--color-text-disabled);cursor:default}
+.h16 .bsearch{position:relative;top:0;margin-top:var(--spacing-12)}
+.cat .tb .fall{order:2;margin:0}
+.cat .tb .cn{order:1}
+.cat .tb .seg3{order:3;margin-left:0}
+.cat .tb .chips3{order:1;flex:1}
+.cat .tb .fall:not(.has) b{display:none}
+}
 @media (max-width:767px){
 /* каркас и хедер */
 .frame,.frame.f2,.frame.f3{min-width:0}
@@ -1213,6 +1248,7 @@ mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);ma
 .cat .tb{position:sticky;top:0;z-index:5;margin-inline:calc(-1*var(--spacing-16));padding:var(--spacing-8) var(--spacing-16);background:transparent;transition:background-color .3s;flex-wrap:wrap;row-gap:var(--spacing-8)}
 .cat .tb.stuck{background:var(--color-surface-glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 .cat .tb .cn{order:1;font-size:18px;line-height:24px;margin-right:auto}
+.cat .tb .cnw{display:none}
 .cat .tb .fall{order:2;margin:0}
 .cat .tb .fall:not(.has) b{display:none}
 .cat .tb .seg3{display:none}
@@ -2022,7 +2058,7 @@ const fbtn=(k,t,inner)=>`<div class="fbw" data-fbw="${k}"><button type="button" 
 const cat=$('#cat'),side=$('#side'),fbar=$('#fbar'),dwb=$('#dwb'),bq=$('#bq');
 function build(){side.innerHTML=fbar.innerHTML=dwb.innerHTML='';const eg=cp===0;
   const stack=(eg?`<div class="fcard">${group('ege','Экзамены ЕГЭ','')}</div>`:'')+(PATHS[cp].lv.length>1?`<div class="fcard">${group('lv','Уровень',PATHS[cp].lv.map((l,j)=>`<button type="button" class="fo" role="checkbox" aria-checked="true" data-lvx="${j}"><i class="cb"></i><span>${l[0]}&nbsp;<em></em></span></button>`).join(''))}</div>`:'')+`<div class="fcard">${GR.map(([k,t,vs])=>group(k,t,vs.map(v=>opt(k,v)).join(''))).join('')}</div>`;
-  const fvx=matchMedia('(max-width:767px)').matches?'C':S.fv;cat.dataset.fv=fvx;if(!window.__mq){window.__mq=1;matchMedia('(max-width:767px)').addEventListener('change',()=>build())}if(fvx==='A')side.innerHTML=stack;else if(fvx==='C')dwb.innerHTML=stack;
+  const fvx=matchMedia('(max-width:1279px)').matches?'C':S.fv;cat.dataset.fv=fvx;if(!window.__mq){window.__mq=1;for(const q of ['(max-width:767px)','(max-width:1279px)'])matchMedia(q).addEventListener('change',()=>build())}if(fvx==='A')side.innerHTML=stack;else if(fvx==='C')dwb.innerHTML=stack;
   else fbar.innerHTML=(eg?fbtn('ege','Экзамены ЕГЭ',''):'')+GR.map(([k,t,vs])=>fbtn(k,t,vs.map(v=>opt(k,v)).join(''))).join('');
   if(!eg&&S.pop==='ege')S.pop=null;drawEge();sync();fin()}
 function drawEge(){const el=$('#egeb');if(!el)return;
@@ -2041,7 +2077,7 @@ function sync(){
   if(eg)EXS.forEach(x=>{if(S.ex[x]&&S.ex[x].on&&!LOCK.includes(x))ch.push(`<span class="fchip">${x}<button type="button" data-unex="${x}" aria-label="Убрать ${x}">${XI}</button></span>`)}); /* v56 — предметы ЕГЭ чипами, как другие фильтры */
   const any=tot||S.q||offs.size||(cp===0&&Object.keys(S.ex).some(x=>S.ex[x].v));
   {const r=$('.dwr');if(r)r.disabled=!(tot||offs.size||(cp===0&&Object.keys(S.ex).some(x=>S.ex[x].v)))}$('#chips').innerHTML=ch.join('')+(any?'<button type="button" class="reset" data-reset>Сбросить всё</button>':'');
-  const rows=rowsFor().filter(r=>!(r.ev&&r.ev[0]>1)),n=rows.length;$('#cn').textContent=n+' '+(eg?plural(n):progW(n));$('#dwgo').textContent='Показать '+rows.length+' '+progW(rows.length).replace(/а$/,'у');
+  /* 23.12: неподходящие по ЕГЭ не прячем — ниже подходящих, бледнее и с причиной (решение 12.11 и 30.11); в счётчике только подходящие */const rows=rowsFor(),n=rows.filter(r=>!(r.ev&&r.ev[0]>1)).length;$('#cn').innerHTML=n+' '+(eg?plural(n).replace(/^(\S+) /,'<span class="cnw">$1 </span>'):progW(n));$('#dwgo').textContent='Показать '+n+' '+progW(n).replace(/а$/,'у');
   $$('[data-vw]').forEach(b=>{const on=b.dataset.vw===S.view;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   const st=ev=>{if(!ev||ev[0]===4)return '';const c=ev[0]===0?'ok':ev[0]<=2?'warn':'no';return `<span class="st st-${c}">${ev[0]===0&&!exScored()?'Подходит по твоим предметам':ev[1].replace(/^✓\s*/,'')}</span>`};
   const cb=p=>{if(p.past)return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="false" aria-disabled="true" data-tip="Сравнивать можно только программы текущего набора" aria-label="Сравнивать можно только программы текущего набора">${CMP}</button>`;const on=S.cmp.includes(p.id),full=!on&&S.cmp.length>=5,tp=on?'Убрать из сравнения':full?'Сравнить можно до 5 программ. Убери одну, чтобы добавить другую':'Сравнить';return `<button type="button" class="cmpb" data-cmp="${p.id}" aria-pressed="${on}"${full?' aria-disabled="true"':''} data-tip="${tp}" aria-label="${tp}">${CMP}</button>`};
@@ -2059,7 +2095,7 @@ return `<div class="kd k25c${ev&&ev[0]>1?' dim3':''}"><span class="rp"><i></i></
   const pr=pastFor(),pOn=pr.length&&pastOpen===S.q;
   const pastV=()=>{let i=0;return `<h4 class="pastH">Прошлые наборы (${pr.length})</h4>`+view(pr).replace(/(<span class="k25l"[^>]*>[^<]*<\/span>)/g,m=>`<span class="pastL">${m}<span class="pastT">Набор ${pr[i++].p.yrs}</span></span>`)};
   const emp=(t,x,a)=>`<div class="empty3"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div class="et"><b>${t}</b><span>${x}</span></div>${a}</div>`;
-  ls.innerHTML=(rows.length?view(rows):pr.length?(pOn?'':emp('В наборе 2026 ничего не нашлось',`${pr.length%10===1&&pr.length%100!==11?'Нашлась':'Нашлось'} ${pr.length} ${progW(pr.length)} прошлых наборов.`,'<button type="button" data-past>Показать</button>')):emp('Ничего не нашлось','Попробуй другое название или код направления.','<button type="button" data-reset>Сбросить всё</button>'))+(pOn?pastV():rows.length&&pr.length?`<button type="button" class="pastB" data-past>Ещё ${pr.length} в прошлых наборах</button>`:'');
+  ls.innerHTML=(rows.length?view(rows):pr.length?(pOn?'':emp('В наборе 2026 ничего не нашлось',`${pr.length%10===1&&pr.length%100!==11?'Нашлась':'Нашлось'} ${pr.length} ${progW(pr.length)} прошлых наборов.`,'<button type="button" data-past>Показать</button>')):emp('Ничего не нашлось',S.q?'Попробуй другое название или код направления.':'Убери часть фильтров.','<button type="button" data-reset>Сбросить всё</button>'))+(pOn?pastV():rows.length&&pr.length?`<button type="button" class="pastB" data-past>Ещё ${pr.length} в прошлых наборах</button>`:'');
   const tr=$('#tray');tr.hidden=!S.cmp.length;tr.querySelector('b').textContent=S.cmp.length}
 function fin(){$$('.fbw').forEach(w=>{const on=S.pop===w.dataset.fbw;w.querySelector('.fpop').hidden=!on;const b=w.querySelector('.fb');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
   $$('.gh[data-g]').forEach(b=>b.setAttribute('aria-expanded',!!S.og[b.dataset.g]));$('#drawer').hidden=$('#dws').hidden=!S.drawer}
