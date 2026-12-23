@@ -1271,6 +1271,7 @@ html .tShT{gap:0}html .tShN{margin-bottom:var(--spacing-8)}.tShG{display:flex;fl
 .dkR .tx .t{display:flex;gap:.3em;min-width:0;color:var(--color-text-tertiary);font:var(--text-body-s);font-weight:500}
 .dkR .tx .t .sz{flex:none}
 .dkR .tx .t .n{font:inherit;color:inherit;min-width:0}
+@media (max-width:767px){.dkR .tx .t .cm{display:none}.dkR .tx .t .n{width:0;flex:none;font-size:0}} /* телефон: под названием только размер, имя обрезалось до пары букв (Василиса 23.12); ссылка на всю строку остаётся */
 .dkR:hover .tx .h,.dkR:hover .tx .t .n{color:var(--color-track-first-link)}
 .dkY .seg{background:var(--color-surface-primary);box-shadow:inset 0 0 0 1px var(--color-border-primary)}
 .dkY .seg button[aria-pressed=true]{background:var(--color-surface-sunken);box-shadow:none}
@@ -3071,7 +3072,7 @@ const SIG=f=>f.sig?`<a class="sig" href="${U(f.u)}.sig" data-tip="Электро
 const nb1=s=>s.replace(/(^|[\s(])([а-яё]{1,2}|для|при|над|под) /gi,'$1$2\u00a0'),nb=s=>nb1(nb1(s));
 /* в папке: программа модуля первой, оценочные материалы по алфавиту и номеру */
 const isO=f=>/^Оценочные/.test(f.n),ordF=a=>[...a].sort((x,y)=>isO(x)-isO(y)||(isO(x)?x.n.localeCompare(y.n,'ru',{numeric:true}):0));
-const ROW=(t,f)=>`<div class="dkR${f.sig?"":" noS"}">${FILE(f)}<span class="tx">${t?`<span class="h">${t}</span><span class="t"><span class="sz">${f.s},</span> <a class="n" href="${U(f.u)}" target="_blank" rel="noopener">${fname(f)}</a></span>`:`<a class="n h" href="${U(f.u)}" target="_blank" rel="noopener">${fname(f)}</a><span class="t"><span class="sz">${f.s}</span></span>`}</span>${SIG(f)}${DLB(f)}</div>`;
+const ROW=(t,f)=>`<div class="dkR${f.sig?"":" noS"}">${FILE(f)}<span class="tx">${t?`<span class="h">${t}</span><span class="t"><span class="sz">${f.s}<span class="cm">,</span></span> <a class="n" href="${U(f.u)}" target="_blank" rel="noopener">${fname(f)}</a></span>`:`<a class="n h" href="${U(f.u)}" target="_blank" rel="noopener">${fname(f)}</a><span class="t"><span class="sz">${f.s}</span></span>`}</span>${SIG(f)}${DLB(f)}</div>`;
 const LEFT=(t,sub,extra='')=>`<div class="dkL"><div class="dkH" role="heading" aria-level="2">${t}</div>${sub?`<p class="dkS">${sub}</p>`:''}${extra}</div>`;
 D.doc_years=D.doc_years.filter(y=>top(y).length||rpm(y));let Y=D.doc_years[0];
 const NONE='';
