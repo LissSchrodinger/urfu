@@ -1185,6 +1185,8 @@ mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);ma
 .dwr{display:none}
 @keyframes trm{from{transform:translateY(16px);opacity:0}}
 @keyframes dwup{from{transform:translateY(100%)}to{transform:none}}
+@media (min-width:768px){.k25 .eg20{flex-wrap:nowrap;white-space:nowrap}}
+@media (min-width:768px) and (max-width:1279px){.kd.k25c{padding:var(--spacing-16)}}
 /* 23.12: у неподходящей по ЕГЭ программы видна причина; плитка бледнее, как строка */
 html:not([data-st51=T]) .dim3 .st{display:block}
 .dim3 .st-no{color:var(--color-text-secondary)}
@@ -1195,7 +1197,7 @@ html:not([data-st51=T]) .dim3 .st{display:block}
 .cat .fall b{background:color-mix(in srgb,var(--tc) 16%,transparent);color:inherit}
 /* 23.12: на 1280–1439 «Специализированное высшее» выходило за карточку пути — карточки шире, заголовок чуть меньше */
 @media (min-width:1280px) and (max-width:1439px){
-.h16 .t16{font-size:calc((100vw - 80px)*.067)}
+.h16 .t16{font-size:72px}/* 23.12: стиль ДС, как в Figma и на планшете */
 .pt16{width:calc((100vw - 80px)*.51);gap:var(--spacing-8)}
 .pc16{padding-inline:var(--spacing-16)}
 }
