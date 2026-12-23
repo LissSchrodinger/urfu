@@ -1189,6 +1189,10 @@ mark{color:inherit;border-radius:var(--radius-6);padding:1px var(--spacing-4);ma
 html:not([data-st51=T]) .dim3 .st{display:block}
 .dim3 .st-no{color:var(--color-text-secondary)}
 .kd.dim3 .k25ti,.kd.dim3 .k25r{opacity:.5}.dim3 .k25r .ti,.t4 .dim3 .r4f .ti{opacity:1}
+/* 23.12 (Василиса): «Фильтры» и «Показать» — цветом пути, как Button primary color=track (02, 01.12) */
+.cat .fall,.drawer .dwf #dwgo{background:var(--pc);color:var(--tc)}
+.cat .fall:hover,.drawer .dwf #dwgo:hover{background:var(--color-track-button-hover,var(--pc));opacity:1}
+.cat .fall b{background:color-mix(in srgb,var(--tc) 16%,transparent);color:inherit}
 /* 23.12: на 1280–1439 «Специализированное высшее» выходило за карточку пути — карточки шире, заголовок чуть меньше */
 @media (min-width:1280px) and (max-width:1439px){
 .h16 .t16{font-size:calc((100vw - 80px)*.067)}
