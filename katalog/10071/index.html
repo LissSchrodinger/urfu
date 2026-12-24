@@ -2006,10 +2006,10 @@ html .pjPg{min-width:36px;height:36px}
 /* 18.12 (Василиса, вариант A): на телефоне фото 72×96, чтобы «Персональная страница» и стрелка шли одной строкой */
 @media (max-width:767px){.tShH{grid-template-columns:72px minmax(0,1fr) 32px;gap:var(--spacing-16)}.tShP{width:72px;height:96px}.tShA{white-space:nowrap}}
 
-/* ── «Содержание»: «Майноры», иллюстрация «Маршрут» (Василиса, 19.12; Figma minors 2045:35336). --mn-2, --mn-3 — новые цвета, вне токенов */
-:root{--mn-line:var(--p-gray-30);--mn-1:#FF9A3C;--mn-2:#C24A22;--mn-3:#7E2A8A}
-:root[data-theme=dark]{--mn-line:var(--p-gray-60);--mn-2:#DC5F34;--mn-3:#A64DB5}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mn-line:var(--p-gray-60);--mn-2:#DC5F34;--mn-3:#A64DB5}}
+/* ── «Содержание»: «Майноры», иллюстрация «Маршрут» (Василиса, 19.12; Figma minors 2045:35336). --mn-* — градиент пути, как у фигур каталога (FIGG в katalog/index.html; Василиса, 24.12) */
+:root{--mn-line:var(--p-gray-30);--mn-1:#FF9A3C;--mn-2:#FF4D5E;--mn-3:#C93DB5}
+:root[data-theme=dark]{--mn-line:var(--p-gray-60)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mn-line:var(--p-gray-60)}}
 .mnT{display:grid;grid-template-columns:minmax(0,640px) auto;justify-content:space-between;align-items:end;gap:0 var(--spacing-24)}
 .mnT h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em}
 .mnT p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
@@ -2116,12 +2116,14 @@ html .pjPg{min-width:36px;height:36px}
 @media (hover:hover){.chO ul:has(a:hover) .ro{opacity:.45}}
 @media (max-width:767px){.chO.rw h2{font:var(--text-heading-s);font-weight:600}.chO.rw svg{grid-row:1;margin-top:var(--spacing-2)}.chO .ro{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-height:0;padding:var(--spacing-20) 0}}
 /* «Онлайн-курсы»: плашки на свободной линии, без дней недели (звонок 23.12; вариант 5 выбрала Василиса, пока) */
-:root{--on-1:var(--p-apricot-20);--on-2:var(--p-magenta-20);--on-3:var(--p-violet-20)}
+:root{--on-1:var(--p-apricot-20);--on-2:#FFD6D9;--on-3:var(--p-magenta-20)}
 :root[data-theme=dark]{--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}}
-/* «Есть диплом»: фон и линия от фиолетового к коралловому (23.12, 24.12) */
-:root [data-track=diploma]{--mn-1:#4D22C4;--mn-2:#A34792;--mn-3:#FF875C;--on-1:#D3CDFA;--on-2:#E9D2E8;--on-3:#FFD9C7}
-:root[data-theme=dark] [data-track=diploma]{--mn-1:var(--p-violet-50);--mn-2:var(--p-magenta-50);--mn-3:#FF875C;--on-1:#2E2351;--on-2:#492E48;--on-3:#603431}
+/* остальные пути; в тёмной теме начало и середина «Есть диплом» светлее, иначе линия тонет в фоне */
+:root [data-track=diploma]{--mn-1:#4D22C4;--mn-2:#A65590;--mn-3:#FF875C;--on-1:#D3CDFA;--on-2:#E9D4E3;--on-3:#FFD9C7}
+:root[data-theme=dark] [data-track=diploma]{--mn-1:#8264D6;--mn-2:#B36EA1;--on-1:#2E2351;--on-2:#492E48;--on-3:#603431}
+:root [data-track=science]{--mn-1:#2A9A72;--mn-2:#2A9492;--mn-3:#2B8FB3;--on-1:#CAE6DC;--on-2:#CAE4E4;--on-3:#CAE3EC}
+:root[data-theme=dark] [data-track=science]{--on-1:#20372F;--on-2:#203837;--on-3:#203C46}
 .oc{position:relative;height:480px;padding:var(--spacing-40);border-radius:var(--radius-20);background:linear-gradient(125deg,var(--on-1),var(--on-2) 55%,var(--on-3));overflow:hidden}
 .oc h2,.oc p{position:relative;margin:0}.oc p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
 .oc .ocL{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:3;stroke-linecap:round}
