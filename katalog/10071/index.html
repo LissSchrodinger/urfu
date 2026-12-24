@@ -2035,7 +2035,7 @@ html .pjPg{min-width:36px;height:36px}
 .dqS{padding-top:var(--spacing-48)}
 .dqA,.dqB{position:relative;width:68%;overflow:hidden;border-radius:var(--radius-16);box-shadow:var(--effect-shadow-l);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .dqA{--f1:var(--text-display-2xs);height:448px;padding:var(--spacing-32) var(--spacing-36) 0;background:linear-gradient(125deg,var(--gradient-apricot-start),var(--gradient-apricot-end));color:var(--color-text-on-accent);transform:rotate(-6deg)}
-.dqB{--f1:var(--text-display-xs);height:300px;margin:-264px 0 -52px 32.5%;padding:var(--spacing-32) var(--spacing-36);background:linear-gradient(125deg,var(--gradient-sunset-start),var(--gradient-sunset-end) 70%);color:#fff;transform:rotate(5deg)}
+.dqB{--f1:var(--text-display-xs);height:300px;margin:-264px 0 -52px 32.5%;padding:var(--spacing-32) var(--spacing-36);background:linear-gradient(125deg,color-mix(in srgb,var(--mn-2),var(--mn-3)),var(--mn-3) 70%);color:#fff;transform:rotate(5deg)} /* вторая половина градиента пути: корочки вместе идут из оранжевого в розовый; начало темнее, чтобы читался белый (Василиса, 24.12) */
 .dqS small{position:relative;display:block;font:var(--text-label-m);font-weight:500}
 .dqS b{position:relative;display:block;margin-top:var(--spacing-8);letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word}
 .dqS b{font:var(--f1);font-weight:600}
@@ -2110,10 +2110,9 @@ html .pjPg{min-width:36px;height:36px}
 /* название, подпись и стрелка стоят на первой строке, даже если подпись в три строки (Василиса, 23.12) */
 .chO.rw svg{align-self:start}
 @media (max-width:1023px){.chO.rw b{font:var(--text-title-m);font-weight:600}.chO.rw li span{font-size:16px;line-height:24px}}
-.chO .ro{display:grid;grid-template-columns:calc((100% - var(--spacing-20))/2) minmax(0,1fr) var(--spacing-32);gap:var(--spacing-20);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;transition:opacity .3s}
+.chO .ro{position:relative;cursor:default;display:grid;grid-template-columns:calc((100% - var(--spacing-20))/2) minmax(0,1fr) var(--spacing-32);gap:var(--spacing-20);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;transition:opacity .3s}
 .chO .ro span{font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
 .chO li span{text-wrap:pretty}
-@media (hover:hover){.chO ul:has(a:hover) .ro{opacity:.45}}
 @media (max-width:767px){.chO.rw h2{font:var(--text-heading-s);font-weight:600}.chO.rw svg{grid-row:1;margin-top:var(--spacing-2)}.chO .ro{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8);min-height:0;padding:var(--spacing-20) 0}}
 /* «Онлайн-курсы»: плашки на свободной линии, без дней недели (звонок 23.12; вариант 5 выбрала Василиса, пока) */
 :root{--on-1:var(--p-apricot-20);--on-2:#FFD7E1;--on-3:var(--p-magenta-20)}
@@ -2153,17 +2152,18 @@ html .pjPg{min-width:36px;height:36px}
 .chO li{border-top:1px solid var(--color-border-secondary)}.chO li:last-child{border-bottom:1px solid var(--color-border-secondary)}
 .chO ul{list-style:none;margin:0;padding:0}
 .chO a{position:relative;display:grid;grid-template-columns:calc((100% - var(--spacing-20))/2) minmax(0,1fr) var(--spacing-32);gap:var(--spacing-20);align-items:center;min-height:var(--spacing-120);padding:var(--spacing-24) 0;color:var(--color-text-primary);text-decoration:none;transition:opacity .3s}
-.chO a::before,.chO a::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--mn-1),var(--mn-2),var(--mn-3));transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.chO a::before{top:-1px}.chO a::after{bottom:-1px}
+/* наведение у всех строк; у строки без ссылки курсор обычный, она не нажимается (Василиса, 24.12) */
+.chO li>*::before,.chO li>*::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--mn-1),var(--mn-2),var(--mn-3));transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.chO li>*::before{top:-1px}.chO li>*::after{bottom:-1px}
 .chO b{font:var(--text-heading-s);font-weight:600;letter-spacing:-.01em}
 .chO a span{font:var(--text-body-m);font-weight:500;color:var(--color-text-secondary)}
 .chO svg{width:var(--spacing-32);height:var(--spacing-32);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .chO a:focus-visible{outline:2px solid var(--color-track-first-link);outline-offset:2px}
 .chO a:focus-visible::before,.chO a:focus-visible::after{transform:none}
-@media (hover:hover){.chO a:hover::before,.chO a:hover::after{transform:none}.chO a:hover svg{transform:translateX(var(--spacing-4))}.chO ul:has(a:hover) a:not(:hover){opacity:.45}}
+@media (hover:hover){.chO li>:hover::before,.chO li>:hover::after{transform:none}.chO a:hover svg{transform:translateX(var(--spacing-4))}.chO ul:has(li>:hover) li>:not(:hover){opacity:.45}}
 @media (max-width:1199px){.chO>div,.chO>ul{grid-column:1/-1}.chO>div{padding-right:0}.chO h2 br{display:none}}
 @media (max-width:767px){.chO{row-gap:var(--spacing-24)}.chO h2{font:var(--text-heading-s);font-weight:600}.chO .chP{font:var(--text-body-m);font-weight:500;margin-top:var(--spacing-12)}.chO a{grid-template-columns:minmax(0,1fr) var(--spacing-24);gap:var(--spacing-8) var(--spacing-16);min-height:0;padding:var(--spacing-20) 0}.chO a span{grid-column:1}.chO svg{grid-column:2;grid-row:1/3;width:var(--spacing-24);height:var(--spacing-24)}.chO b{font:var(--text-title-l);font-weight:600}}
-@media (prefers-reduced-motion:reduce){.chO a,.chO a::before,.chO a::after,.chO svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.chO li>*,.chO li>*::before,.chO li>*::after,.chO svg{transition:none}}
 .chT{scroll-margin-top:var(--spacing-32)}.chT h2{font:var(--text-heading-m);font-weight:600;letter-spacing:-.02em;outline:none}
 .chT.c>p{margin-top:var(--spacing-16);max-width:640px;font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
 @media (max-width:767px){.chT h2{font:var(--text-heading-s);font-weight:600}.chT.c>p{font-size:16px;line-height:24px}}
