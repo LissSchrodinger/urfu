@@ -550,7 +550,9 @@ html .pc b{-webkit-line-clamp:6;overflow-wrap:break-word}
 html .pc small.in{white-space:normal;overflow-wrap:break-word}
 /* Названия файлов целиком: в одну строку два разных документа выглядели одинаково (Василиса, 23.12); в узкой колонке без иконки, формат под названием */
 html .flk{align-items:flex-start}html .flk span{white-space:normal}html .flk small{line-height:20px}
-@media(max-width:767px),(min-width:1024px) and (max-width:1279px){html .flk{flex-direction:column;gap:var(--spacing-4)}html .flk svg{display:none}html .flk span{flex:none;width:100%}}
+/* узкая колонка (24.12): на 1024 иконка у первой строки, формат под названием; на телефоне иконка и формат строкой над названием, чтобы слова не обрезались */
+@media(min-width:1024px) and (max-width:1279px){html .flk{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--spacing-4) var(--spacing-8)}html .flk small{grid-column:2}}
+@media(max-width:767px){html .flk{flex-wrap:wrap;justify-content:space-between;gap:var(--spacing-8)}html .flk span{order:1;flex:0 0 100%}}
 @media(max-width:1439px){html .pc b{hyphens:auto;hyphenate-limit-chars:16 6 4}}
 @media(min-width:1024px){
   .head .slw{position:sticky;right:0;z-index:2}

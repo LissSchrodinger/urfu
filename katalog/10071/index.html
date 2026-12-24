@@ -1397,6 +1397,11 @@ html .opMore svg.tri,html .more svg.tri{width:10px;height:7px;fill:currentColor;
 .svTb td p{margin:0}
 /* Три колонки и больше: колонка не уже 140, на узком экране таблица прокручивается вбок внутри карточки */
 .svTb:has(td:nth-child(3)) td{width:auto;min-width:140px;box-sizing:border-box}
+/* Выравнивание абзаца из редактора: влево по умолчанию, по центру, вправо, по ширине. На телефоне «по ширине» становится «влево»: в короткой строке между словами дыры */
+.svT .alC{text-align:center}.svT .alR{text-align:right}.svT .alJ{text-align:justify;hyphens:auto}
+/* Индексы: нижний и верхний, строку не раздвигают */
+.svT sub,.svT sup{font-size:.7em;line-height:0;position:relative;vertical-align:baseline}.svT sub{top:.3em}.svT sup{top:-.5em}
+@media (max-width:767px){.svT .alJ{text-align:left;hyphens:manual}}
 @media (max-width:767px){.svG{display:flex;flex-direction:column}.svT h3,.svT h4{margin-top:var(--spacing-48)}}
 
 /* ── Подвал (05.12, содержание — подвал programms.edu.urfu.ru) */
@@ -2055,7 +2060,7 @@ html .pjPg{min-width:36px;height:36px}
 .fk ul{margin:0;padding:0;list-style:none}
 .fk li{padding:var(--spacing-20) 0;border-top:1px solid var(--color-border-secondary)}.fk li:first-child{padding-top:0;border-top:0}.fk li:last-child{padding-bottom:0}
 .fk b,.fk small{display:block}.fk b{font:var(--text-title-m);font-weight:600}.fk small{margin-top:var(--spacing-4);font:var(--text-body-l);font-weight:500;color:var(--color-text-secondary);text-wrap:pretty}
-.fk li{display:flex;align-items:flex-start;gap:var(--spacing-20)}.fk .ic{flex:none;width:32px;height:32px;margin-top:14px;color:var(--color-track-first-link)}.fk .btn{flex:none;margin:var(--spacing-4) 0 0 auto} /* иконка и кнопка по центру пары «название + подпись»; при длинном тексте остаются у первых строк */
+.fk li{display:flex;align-items:flex-start;gap:var(--spacing-20)}.fk .ic{flex:none;width:32px;height:32px;margin-top:14px;color:var(--color-track-accent)}.fk .btn{flex:none;margin:var(--spacing-4) 0 0 auto} /* иконка и кнопка по центру пары «название + подпись»; при длинном тексте остаются у первых строк */
 @media (max-width:1199px){.fk{row-gap:var(--spacing-40)}.fk>div,.fk>ul{grid-column:1/-1}.fk p{max-width:none}}
 @media (max-width:767px){.fk{row-gap:var(--spacing-32)}.fk p{margin-top:var(--spacing-12);font-size:16px;line-height:24px}.fk b{font-size:18px;line-height:24px}.fk small{font-size:16px;line-height:24px}.fk li{padding:var(--spacing-16) 0}.fk li{flex-wrap:wrap;gap:var(--spacing-16)}.fk .ic{width:28px;height:28px;margin-top:var(--spacing-12)}.fk li>span{flex:1 0 calc(100% - 44px);min-width:0}.fk .btn{margin:0 0 0 44px}}
 /* «Элективы»: стопка карточек, листается по одной; карточка целиком кнопка (Василиса, 23.12) */
@@ -2114,13 +2119,16 @@ html .pjPg{min-width:36px;height:36px}
 :root{--on-1:var(--p-apricot-20);--on-2:var(--p-magenta-20);--on-3:var(--p-violet-20)}
 :root[data-theme=dark]{--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--on-1:color-mix(in srgb,var(--mn-1) 26%,var(--color-surface-primary));--on-2:color-mix(in srgb,var(--mn-2) 30%,var(--color-surface-primary));--on-3:color-mix(in srgb,var(--mn-3) 38%,var(--color-surface-primary))}}
+/* «Есть диплом»: фон и линия от фиолетового к коралловому (23.12, 24.12) */
+:root [data-track=diploma]{--mn-1:#4D22C4;--mn-2:#A34792;--mn-3:#FF875C;--on-1:#D3CDFA;--on-2:#E9D2E8;--on-3:#FFD9C7}
+:root[data-theme=dark] [data-track=diploma]{--mn-1:var(--p-violet-20);--mn-2:var(--p-magenta-20);--mn-3:var(--p-apricot-20);--on-1:#4D22C4;--on-2:#8B3EA3;--on-3:#C4503F}
 .oc{position:relative;height:480px;padding:var(--spacing-40);border-radius:var(--radius-20);background:linear-gradient(125deg,var(--on-1),var(--on-2) 55%,var(--on-3));overflow:hidden}
 .oc h2,.oc p{position:relative;margin:0}.oc p{margin-top:var(--spacing-16);font:var(--text-title-m);font-weight:500;color:var(--color-text-secondary)}
 .oc .ocL{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:3;stroke-linecap:round}
 .oc .ocL path{vector-effect:non-scaling-stroke}.oc .ocL.b,.oc .ocL.c,.oc .ocL.d{display:none}
 .oc ul{list-style:none;margin:0;padding:0}
 .oc li{position:absolute;left:var(--xa);top:var(--ya);display:flex;align-items:center;gap:var(--spacing-10);height:var(--spacing-56);padding:0 var(--spacing-24);border-radius:var(--radius-full);background:var(--color-surface-elevated);box-shadow:var(--effect-shadow-m);font:var(--text-title-s);font-weight:600;white-space:nowrap;transform:translate(-50%,-50%) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.oc li svg{flex:none;width:20px;height:20px;color:var(--color-track-first-link)}
+.oc li svg{flex:none;width:20px;height:20px;color:var(--color-track-accent)}
 /* появление (Василиса, 23.12: один раз, не по кругу): линия прочерчивается, плашка всплывает, когда линия до неё дошла */
 .oc.wait .ocL{visibility:hidden}
 .oc.wait li,.oc.run li{opacity:0;transform:translate(-50%,-50%) translateY(var(--spacing-12)) scale(.7) rotate(0)}
