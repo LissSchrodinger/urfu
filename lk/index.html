@@ -163,7 +163,8 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .lb{font-size:14px;line-height:20px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dsh{position:absolute;left:.5px;top:.5px;width:calc(100% - 1px);height:calc(100% - 1px);pointer-events:none;overflow:visible;display:none}
 .dsh rect{fill:none;stroke:var(--border-secondary);stroke-dasharray:6 6}
-.add .dsh,.edit .tile .dsh{display:block}
+.add .dsh,.edit .wg>.dsh{display:block}
+.edit .wg.lifted-w>.dsh{display:none}
 .edit .tile{cursor:grab;touch-action:none}
 .edit .tile:hover,.edit .tile:active{box-shadow:none;background-color:var(--surface-primary)}
 .fv{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:12px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--bg-warning);opacity:0;transition:opacity .15s ease-out,transform .2s cubic-bezier(.3,1.6,.5,1)}
@@ -244,7 +245,6 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .wg{position:relative;border-radius:32px;z-index:1;min-width:0}
 .wg .row{margin-top:0}
 .wg-h{display:none;align-items:center;gap:8px;height:40px;margin-bottom:8px}
-.edit .wg{outline:1px solid var(--border-secondary);outline-offset:-1px}
 .edit .wg-f{padding:12px;border-radius:32px}
 .edit .wg-f .wg-h{display:flex}
 .wg-grip{height:40px;border-radius:12px;border:0;background:none;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;cursor:grab;font-size:14px;line-height:20px;font-weight:600;color:var(--text-primary);touch-action:none;transition:background .15s ease-out}
@@ -517,12 +517,13 @@ const lastRow=()=>Math.max(-1,...Object.values(lay).map(p=>p.r));
 const place=(el,p)=>{el.style.gridRow=(p.r+1)+'';el.style.gridColumn=(p.c+1)+' / span '+p.w};
 const skel={rows:'<div class="ln"><i></i><i class="e"></i></div>'.repeat(3),blocks:'<div class="ln"></div>'.repeat(3),
   dots:'<div class="ln"><i class="d"></i><i></i></div>'.repeat(3),search:'<div class="fld"></div><div class="av"><b></b><i></i></div><div class="av"><b></b><i></i></div>'};
+const WDSH=DSH.replace('rx="19.5"','rx="31.5"');wgFav.insertAdjacentHTML('beforeend',WDSH);
 const els={fav:wgFav};
 function widgetEl(id){
   if(els[id])return els[id];const W=WID[id],d=document.createElement('section');d.className='wg';d.dataset.id=id;d.setAttribute('aria-label',W.t);
   d.innerHTML=`<div class="wcard"><h3>${W.t}</h3><div class="sk" aria-hidden="true">${skel[W.pv]}</div>
   <div class="tb"><button class="g" aria-label="Переместить виджет «${W.t}», стрелки">${svg('grip')}</button>${W.s.length>1?W.s.map(z=>`<button class="sz" data-z="${z}" aria-label="Размер ${z}">${z}</button>`).join(''):''}<button class="rmw" aria-label="Убрать виджет «${W.t}» с главной">${svg('trash')}</button></div></div>`;
-  return els[id]=d;
+  d.insertAdjacentHTML('beforeend',WDSH);return els[id]=d;
 }
 function syncSizes(id){const el=els[id],p=lay[id];if(!el||!p)return;el.querySelectorAll('.sz').forEach(b=>{const w=SPAN[b.dataset.z];b.setAttribute('aria-pressed',w===p.w);b.setAttribute('aria-disabled',w!==p.w&&!fits(id,p.r,Math.min(p.c,3-w),w))})}
 function renderBoard(){
