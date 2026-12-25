@@ -485,7 +485,7 @@ function syncAdd(){
   if(fav.length<MAX&&!a){const n=addEl();n.classList.add('in');row.appendChild(n)}
   if(fav.length>=MAX&&a)a.remove();
 }
-/* picker: all services, favourites first in their categories */
+/* picker: services in alphabetical order, in «Все» and in each category */
 const EXTRA={'Рейтинг НПР':'indicators','Заказ документов':'finance','Библиотека':'library'};
 function meta(n){if(S[n])return S[n];for(const [k,,ic,l] of CATS)if(l.includes(n))return[ic,k];const k=EXTRA[n]||'corporate';return[CATS.find(c=>c[0]===k)[2],k]}
 const ALL=[];{const seen=new Set();for(const [k,name,,l] of CATS){for(const n of l){if(seen.has(n))continue;seen.add(n);ALL.push([n,k,name])}}
@@ -496,7 +496,7 @@ pkC.innerHTML=`<button class="chip" data-c="all" aria-pressed="true">Все</but
 function pkRender(){
   const t=pkQ.value.trim().toLowerCase();
   const list=ALL.filter(([n,k])=>(pkCat==='all'||k===pkCat)&&(!t||n.toLowerCase().includes(t)));
-  list.sort((a,b)=>(fav.includes(b[0])-fav.includes(a[0])));
+  list.sort((a,b)=>a[0].localeCompare(b[0],'ru',{sensitivity:'base',numeric:true}));
   const full=pick.length>=MAX;
   pkG.innerHTML=list.length?list.map(([n,k,cn])=>{const on=pick.includes(n),[ic,c]=meta(n);return `<button class="sc" data-n="${esc(n)}" aria-pressed="${on}"${!on&&full?' aria-disabled="true"':''}><span class="ic" style="background:var(--svc-${c}-bg);color:var(--svc-${c}-ic)">${svg(ic)}</span><span class="tx"><span class="tt">${hl(n,t)}</span><span class="ds">${cn}</span></span><span class="st">${svg('star')}</span></button>`}).join(''):`<div class="empty">Ничего не нашлось</div>`;
   pkN.textContent=`Выбрано ${pick.length} из ${MAX}`;
