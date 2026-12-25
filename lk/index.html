@@ -166,10 +166,13 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .add .dsh,.edit .tile .dsh{display:block}
 .edit .tile{cursor:grab;touch-action:none}
 .edit .tile:hover,.edit .tile:active{box-shadow:none;background-color:var(--surface-primary)}
-.fv{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:12px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--bg-warning);opacity:0;transition:background .15s ease-out,opacity .15s ease-out,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.fv{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:12px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--bg-warning);opacity:0;transition:opacity .15s ease-out,transform .2s cubic-bezier(.3,1.6,.5,1)}
 .fv svg.i{width:20px;height:20px;fill:currentColor}
 .tile:hover .fv,.tile:focus-visible .fv,.fv:focus-visible,.edit .fv{opacity:1}
-.fv:hover{background:var(--surface-hover)}.fv:active{transform:scale(.85)}
+.fv svg.i{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.fv:hover svg.i{transform:scale(1.1)}.fv:active svg.i{transform:scale(.85)}
+.fv .tip{z-index:5;left:auto;right:0;top:auto;bottom:calc(100% + 8px);transform:translateY(4px)}
+.fv .tip::before{left:auto;right:10px;top:100%;border:6px solid transparent;border-bottom:0;border-top:5px solid var(--surface-inverse)}
+.fv:hover .tip,.fv:focus-visible .tip{opacity:1;transform:none}
 .add{display:grid;place-items:center;transition:background .15s ease-out;cursor:pointer;border:0;padding:0;background-color:transparent}
 .add svg.i{width:24px;height:24px}
 .add:hover{background-color:var(--surface-hover-subtle)}
@@ -330,7 +333,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 </aside>
 <aside class="rl" id="rl" aria-label="Меню личного кабинета, свёрнуто"></aside>
 <div class="sbz" id="sbz" aria-hidden="true"></div>
-<button class="sbt" id="sbt" aria-label="Свернуть меню" title="Свернуть меню (Ctrl+\\)"></button>
+<button class="sbt" id="sbt" aria-label="Свернуть меню"></button>
 <div class="menu" id="profileMenu" role="menu" style="left:280px;top:92px;width:272px">
   <button class="mi" role="menuitem"><svg class="i" viewBox="0 0 24 24" data-i="user"></svg><span>Мой профиль</span></button>
   <button class="mi" role="menuitem"><svg class="i" viewBox="0 0 24 24" data-i="square-user"></svg><span>Персональная страница</span></button>
@@ -467,7 +470,7 @@ function renderRail(){
 function setRail(on,save=true){
   document.body.classList.toggle('rail-on',on);
   sbt.innerHTML=svg(on?'chevron-right':'chevron-left');
-  sbt.setAttribute('aria-label',on?'Развернуть меню':'Свернуть меню');sbt.title=(on?'Развернуть меню':'Свернуть меню')+' (Ctrl+\\)';
+  sbt.setAttribute('aria-label',on?'Развернуть меню':'Свернуть меню');
   sbEl.inert=on;rl.inert=!on;
   if(on)renderRail();
   if(save)localStorage.setItem('urfu-lk-rail',on?'1':'');
@@ -537,7 +540,7 @@ function renderHead(){
 function tileEl(name){
   const [ic,c]=meta(name);const d=document.createElement('div');
   d.className='tile';d.dataset.name=name;d.tabIndex=0;d.setAttribute('role',edit?'listitem':'link');
-  d.innerHTML=`<span class="ic" style="background:var(--svc-${c}-bg);color:var(--svc-${c}-ic)">${svg(ic)}</span><span class="lb" title="${name}">${name}</span><button class="fv" aria-label="Убрать «${name}» из избранного" title="Убрать из избранного">${svg('star')}</button>${DSH}`;
+  d.innerHTML=`<span class="ic" style="background:var(--svc-${c}-bg);color:var(--svc-${c}-ic)">${svg(ic)}</span><span class="lb" title="${name}">${name}</span><button class="fv" aria-label="Убрать «${name}» из избранного">${svg('star')}<span class="tip" aria-hidden="true">Убрать из избранного</span></button>${DSH}`;
   return d;
 }
 function addEl(){const d=document.createElement('button');d.className='add';d.setAttribute('aria-label','Добавить сервис');d.innerHTML=svg('plus')+DSH;return d}
