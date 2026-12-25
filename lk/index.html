@@ -238,27 +238,27 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 /* ---------- Board & widgets ---------- */
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(128px,auto);gap:12px;margin-top:12px;position:relative}
 .edit .board{gap:24px;margin-top:24px}
-.cell{border-radius:20px;border:1px dashed var(--border-secondary);min-height:128px;z-index:0}
+.cell{border-radius:32px;min-height:128px;z-index:0;position:relative}
+.cell .dsh{display:block}
 .cell.occ{visibility:hidden}
-.wg{position:relative;border-radius:28px;z-index:1;min-width:0}
+.wg{position:relative;border-radius:32px;z-index:1;min-width:0}
 .wg .row{margin-top:0}
 .wg-h{display:none;align-items:center;gap:8px;height:40px;margin-bottom:8px}
-.edit .wg{outline:1px dashed var(--border-secondary);outline-offset:-1px}
+.edit .wg{outline:1px solid var(--border-secondary);outline-offset:-1px}
 .edit .wg-f{padding:12px;border-radius:32px}
-.wg:not(.wg-f){border-radius:24px}
 .edit .wg-f .wg-h{display:flex}
 .wg-grip{height:40px;border-radius:12px;border:0;background:none;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;cursor:grab;font-size:14px;line-height:20px;font-weight:600;color:var(--text-primary);touch-action:none;transition:background .15s ease-out}
 .wg-grip:hover{background:var(--surface-hover-subtle)}.wg-grip svg.i{color:var(--text-tertiary)}
 .wg-h .icb{margin-left:auto}
-.wg.lifted-w{position:fixed!important;z-index:20;margin:0;outline:0;border-radius:24px;box-shadow:var(--shadow-l);transform:rotate(-1deg);transition:transform .15s ease-out;pointer-events:none}
+.wg.lifted-w{position:fixed!important;z-index:20;margin:0;outline:0;border-radius:32px;box-shadow:var(--shadow-l);transform:rotate(-1deg);transition:transform .15s ease-out;pointer-events:none}
 .wg-f.lifted-w{background:var(--bg-primary);outline:6px solid var(--bg-primary);outline-offset:0}
-.wslot{border-radius:24px;background:var(--surface-sunken);z-index:1;transition:opacity .15s ease-out}
+.wslot{border-radius:32px;background:var(--surface-sunken);z-index:1;transition:opacity .15s ease-out}
 .wslot.bad{opacity:0}
 .wg.out-w{transition:opacity .2s ease-out,transform .2s ease-out;opacity:0;transform:scale(.98)}
 .wg.in-w{animation:wgin .4s ease-out both}
 @keyframes wgin{from{opacity:0;transform:translateY(8px)}}
 /* widget card (stub content) */
-.wcard{background:var(--surface-primary);border-radius:24px;padding:20px;height:100%;min-height:264px;display:flex;flex-direction:column;gap:16px;position:relative}
+.wcard{background:var(--surface-primary);border-radius:32px;padding:20px;height:100%;min-height:264px;display:flex;flex-direction:column;gap:16px;position:relative}
 .wcard h3{margin:0;font-size:16px;line-height:24px;font-weight:600}
 .sk{display:flex;flex-direction:column;gap:12px}
 .sk .ln{display:flex;align-items:center;gap:12px;min-height:40px;border-radius:12px;background:var(--surface-sunken-subtle);padding:0 12px}
@@ -528,7 +528,7 @@ function syncSizes(id){const el=els[id],p=lay[id];if(!el||!p)return;el.querySele
 function renderBoard(){
   Object.values(els).forEach(x=>{x.classList.remove('lifted-w');x.style.width=x.style.left=x.style.top=''});
   board.innerHTML='';const R=edit?Math.max(4,lastRow()+2):lastRow()+1;
-  if(edit)for(let r=0;r<R;r++)for(let c=0;c<3;c++){const x=document.createElement('div');x.className='cell'+(Object.values(lay).some(p=>p.r===r&&c>=p.c&&c<p.c+p.w)?' occ':'');x.dataset.r=r;x.dataset.c=c;x.setAttribute('aria-hidden','true');place(x,{r,c,w:1});board.appendChild(x)}
+  if(edit)for(let r=0;r<R;r++)for(let c=0;c<3;c++){const x=document.createElement('div');x.className='cell'+(Object.values(lay).some(p=>p.r===r&&c>=p.c&&c<p.c+p.w)?' occ':'');x.dataset.r=r;x.dataset.c=c;x.setAttribute('aria-hidden','true');x.innerHTML=DSH.replace('rx="19.5"','rx="31.5"');place(x,{r,c,w:1});board.appendChild(x)}
   Object.entries(lay).sort((a,b)=>a[1].r-b[1].r||a[1].c-b[1].c).forEach(([id,p])=>{const el=widgetEl(id);place(el,p);board.appendChild(el);syncSizes(id)});
   if(!lay.fav&&wgFav.parentNode)wgFav.remove();
 }
