@@ -134,10 +134,12 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .rl .av:hover .tip,.rl .av:focus-visible .tip{opacity:1;transform:none}
 .content{transition:margin .25s cubic-bezier(.2,.7,.2,1)}
 .rail-on .content{margin-left:120px}
-.sbt{position:fixed;top:36px;left:276px;z-index:11;width:24px;height:24px;border-radius:9999px;border:1px solid var(--border-primary);background:var(--surface-raised);color:var(--text-tertiary);padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-hover);opacity:0;transition:opacity .15s ease-out,left .25s cubic-bezier(.2,.7,.2,1),color .15s ease-out}
+.sbz{position:fixed;top:16px;bottom:16px;left:280px;width:24px;z-index:11}
+.rail-on .sbz{left:80px}
+.sbt{position:fixed;top:50%;margin-top:-12px;left:276px;z-index:11;width:24px;height:24px;border-radius:9999px;border:1px solid var(--border-primary);background:var(--surface-raised);color:var(--text-tertiary);padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-hover);opacity:0;transition:opacity .15s ease-out,left .25s cubic-bezier(.2,.7,.2,1),color .15s ease-out}
 .sbt svg.i{width:16px;height:16px;stroke-width:2}
 .sbt:hover{color:var(--text-primary)}
-.sb:hover~.sbt,.rl:hover~.sbt,.sbt:hover,.sbt:focus-visible{opacity:1}
+.sbz:hover~.sbt,.sbt:hover,.sbt:focus-visible{opacity:1}
 .rail-on .sbt{left:76px}
 
 /* ---------- Content ---------- */
@@ -324,6 +326,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
   </div>
 </aside>
 <aside class="rl" id="rl" aria-label="Меню личного кабинета, свёрнуто"></aside>
+<div class="sbz" id="sbz" aria-hidden="true"></div>
 <button class="sbt" id="sbt" aria-label="Свернуть меню" title="Свернуть меню (Ctrl+\\)"></button>
 <div class="menu" id="profileMenu" role="menu" style="left:280px;top:92px;width:272px">
   <button class="mi" role="menuitem"><svg class="i" viewBox="0 0 24 24" data-i="user"></svg><span>Мой профиль</span></button>
