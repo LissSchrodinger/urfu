@@ -185,6 +185,15 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .sc[aria-disabled=true]{cursor:default}.sc[aria-disabled=true]:hover{background:var(--surface-secondary)}
 .sc[aria-disabled=true] .tt,.sc[aria-disabled=true] .ds,.sc[aria-disabled=true] .st{color:var(--text-disabled)}.sc[aria-disabled=true] .ic{opacity:.5}
 .grid .empty{grid-column:1/-1}
+/* scroll: thumb from ДС ЛК SelectScrollbar (4px, border/secondary), soft edges where content continues */
+.gw{position:relative;min-height:0;display:flex;flex-direction:column}
+.grid{scrollbar-width:none}.grid::-webkit-scrollbar{display:none}
+.sbar{position:absolute;right:-20px;top:4px;bottom:4px;width:8px;opacity:0;transition:opacity .2s ease-out}
+.gw:hover .sbar.on,.sbar.on.act{opacity:1}
+.sbar i{position:absolute;left:2px;width:4px;border-radius:9999px;background:var(--border-secondary);cursor:grab}
+.fade-y{--ft:0px;--fb:0px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%)}
+.fade-x{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.fade-y.t{--ft:32px}.fade-y.b{--fb:32px}.fade-x.l{--fl:48px}.fade-x.r{--fr:48px}
 .pk-f{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none}
 .pk-f .cnt{font-size:14px;line-height:20px;color:var(--text-secondary)}
 .pk-f .actions{margin:0}
@@ -234,8 +243,8 @@ mark{background:none;color:var(--text-primary);font-weight:600}
   <div class="pk" role="dialog" aria-modal="true" aria-labelledby="pkT">
     <div class="pk-h"><h2 id="pkT">Добавить в избранное</h2><button class="icb" id="pkX" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" data-i="x"></svg></button></div>
     <label class="pk-s"><svg class="i" viewBox="0 0 24 24" data-i="search"></svg><input id="pkQ" type="search" placeholder="Найти сервис по названию" autocomplete="off" aria-label="Найти сервис по названию"></label>
-    <div class="chips" id="pkC" role="group" aria-label="Разделы"></div>
-    <div class="grid" id="pkG"></div>
+    <div class="chips fade-x" id="pkC" role="group" aria-label="Разделы"></div>
+    <div class="gw"><div class="grid fade-y" id="pkG"></div><div class="sbar" id="pkB"><i></i></div></div>
     <div class="pk-f"><span class="cnt" id="pkN"></span><div class="actions"><button class="btn sec" id="pkCancel">Отмена</button><button class="btn pri" id="pkSave">Сохранить</button></div></div>
   </div>
 </div>
@@ -373,6 +382,7 @@ function pkRender(){
   const full=pick.length>=MAX;
   pkG.innerHTML=list.length?list.map(([n,k,cn])=>{const on=pick.includes(n),[ic,c]=meta(n);return `<button class="sc" data-n="${esc(n)}" aria-pressed="${on}"${!on&&full?' aria-disabled="true"':''}><span class="ic" style="background:var(--svc-${c}-bg);color:var(--svc-${c}-ic)">${svg(ic)}</span><span class="tx"><span class="tt">${hl(n,t)}</span><span class="ds">${cn}</span></span><span class="st">${svg('star')}</span></button>`}).join(''):`<div class="empty">Ничего не нашлось</div>`;
   pkN.textContent=`Выбрано ${pick.length} из ${MAX}`;
+  requestAnimationFrame(()=>{edges(pkG);edges(pkC)});
 }
 function pkSync(){const full=pick.length>=MAX;pkG.querySelectorAll('.sc').forEach(b=>{const on=pick.includes(b.dataset.n);b.setAttribute('aria-pressed',on);b.toggleAttribute('aria-disabled',!on&&full);if(!on&&full)b.setAttribute('aria-disabled','true')});pkN.textContent=`Выбрано ${pick.length} из ${MAX}`}
 function openPicker(from){pkBack=from||document.activeElement;pick=fav.slice();pkCat='all';pkQ.value='';pkC.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c==='all'));pkRender();pkG.scrollTop=0;pkC.scrollLeft=0;
@@ -385,9 +395,17 @@ function savePicker(){
     const old=[...row.querySelectorAll('.tile')];old.filter(t=>removed.includes(t.dataset.name)).forEach(t=>t.classList.add('out'));
     setTimeout(()=>flip(()=>{old.filter(t=>removed.includes(t.dataset.name)).forEach(t=>t.remove());const a=row.querySelector('.add');added.forEach(n=>{const t=tileEl(n);t.classList.add('in');row.insertBefore(t,a)});syncAdd()}),removed.length?200:0)},180);
 }
+const pkB=document.getElementById('pkB'),pkT=pkB.firstChild;let sbT;
+function thumb(){const h=pkG.clientHeight,H=pkG.scrollHeight,tr=pkB.clientHeight;pkB.classList.toggle('on',H>h+2);if(H<=h)return;const th=Math.max(40,tr*h/H);pkT.style.height=th+'px';pkT.style.top=((tr-th)*pkG.scrollTop/(H-h))+'px'}
+pkG.addEventListener('scroll',()=>{thumb();pkB.classList.add('act');clearTimeout(sbT);sbT=setTimeout(()=>pkB.classList.remove('act'),800)},{passive:true});
+pkT.addEventListener('pointerdown',e=>{e.preventDefault();pkT.setPointerCapture(e.pointerId);const y0=e.clientY,s0=pkG.scrollTop,k=(pkG.scrollHeight-pkG.clientHeight)/(pkB.clientHeight-pkT.offsetHeight);
+  const mv=ev=>{pkG.scrollTop=s0+(ev.clientY-y0)*k};const up=()=>{pkT.removeEventListener('pointermove',mv);pkT.removeEventListener('pointerup',up)};pkT.addEventListener('pointermove',mv);pkT.addEventListener('pointerup',up)});
+function edges(el){if(el===pkG)thumb();if(el.classList.contains('fade-y')){el.classList.toggle('t',el.scrollTop>2);el.classList.toggle('b',el.scrollTop+el.clientHeight<el.scrollHeight-2)}else{const m=32;el.classList.toggle('l',el.scrollLeft>2);el.classList.toggle('r',el.scrollLeft+el.clientWidth<el.scrollWidth-2)}}
+[pkG,pkC].forEach(el=>el.addEventListener('scroll',()=>edges(el),{passive:true}));
+pkC.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){pkC.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 pkG.addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b||b.getAttribute('aria-disabled')==='true')return;const n=b.dataset.n;
   if(pick.includes(n))pick=pick.filter(x=>x!==n);else{pick.push(n);b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),200)}pkSync()});
-pkC.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;pkCat=c.dataset.c;pkC.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));pkRender();pkG.scrollTop=0});
+pkC.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;c.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});pkCat=c.dataset.c;pkC.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));pkRender();pkG.scrollTop=0});
 pkQ.addEventListener('input',()=>{pkRender();pkG.scrollTop=0});
 document.getElementById('pkX').onclick=closePicker;document.getElementById('pkCancel').onclick=closePicker;document.getElementById('pkSave').onclick=savePicker;
 ov.addEventListener('mousedown',e=>{if(e.target===ov)closePicker()});
