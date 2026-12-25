@@ -240,7 +240,9 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .wg{position:relative;border-radius:28px;z-index:1;min-width:0}
 .wg .row{margin-top:0}
 .wg-h{display:none;align-items:center;gap:8px;height:40px;margin-bottom:8px}
-.edit .wg{outline:1px dashed var(--border-secondary);outline-offset:6px}
+.edit .wg{outline:1px dashed var(--border-secondary);outline-offset:-1px}
+.edit .wg-f{padding:12px;border-radius:32px}
+.wg:not(.wg-f){border-radius:24px}
 .edit .wg-f .wg-h{display:flex}
 .wg-grip{height:40px;border-radius:12px;border:0;background:none;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;cursor:grab;font-size:14px;line-height:20px;font-weight:600;color:var(--text-primary);touch-action:none;transition:background .15s ease-out}
 .wg-grip:hover{background:var(--surface-hover-subtle)}.wg-grip svg.i{color:var(--text-tertiary)}
