@@ -151,8 +151,10 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .add:hover{background-color:var(--surface-hover-subtle)}
 .slot{background:var(--surface-sunken)}
 .lifted{position:absolute!important;z-index:5;box-shadow:var(--shadow-l)!important;cursor:grabbing!important;transform:rotate(-3deg);transition:transform .15s ease-out}
-.toast{position:fixed;bottom:24px;left:50%;z-index:30;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 48px);padding:8px 8px 8px 18px;border-radius:999px;background:var(--surface-raised);border:1px solid var(--border-primary);box-shadow:var(--shadow-m);color:var(--text-primary);font-size:14px;line-height:20px;font-weight:500;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out}
-.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toasts{position:fixed;bottom:24px;left:50%;z-index:30;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;max-width:calc(100vw - 48px);pointer-events:none}
+.toast{display:flex;align-items:center;gap:16px;max-width:100%;padding:8px 8px 8px 18px;border-radius:999px;background:var(--surface-raised);border:1px solid var(--border-primary);box-shadow:var(--shadow-m);color:var(--text-primary);font-size:14px;line-height:20px;font-weight:500;pointer-events:auto;animation:toastin .2s ease-out both}
+.toast.gone{transition:opacity .2s ease-out,transform .2s ease-out;opacity:0;transform:translateY(8px)}
+@keyframes toastin{from{opacity:0;transform:translateY(16px)}}
 .toast .tm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .toast button{flex:none;height:28px;padding:0 12px;border:0;border-radius:999px;background:var(--surface-hover);color:var(--text-primary);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s ease-out}
 .toast button:hover{background:var(--bg-secondary-hover)}
@@ -316,7 +318,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
   <div class="board" id="board"></div>
   <section class="wg wg-f" id="wgFav" data-id="fav" aria-label="Избранное"><div class="wg-h"><button class="wg-grip g" aria-label="Переместить виджет «Избранное», стрелки"><svg class="i" viewBox="0 0 24 24" data-i="grip"></svg>Избранное</button><button class="icb rmw" aria-label="Убрать виджет «Избранное» с главной"><svg class="i" viewBox="0 0 24 24" data-i="trash"></svg></button></div><div class="row" id="row" aria-label="Избранные сервисы"></div></section>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite"><span class="tm" id="toastT"></span><button type="button" id="toastU">Отменить</button></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="ov" id="ov" aria-hidden="true">
   <div class="pk" role="dialog" aria-modal="true" aria-labelledby="pkT">
     <div class="pk-h"><h2 id="pkT">Добавить в избранное</h2><button class="icb" id="pkX" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" data-i="x"></svg></button></div>
@@ -530,27 +532,38 @@ ov.addEventListener('mousedown',e=>{if(e.target===ov)closePicker()});
 ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();if(pkQ.value&&document.activeElement===pkQ){pkQ.value='';pkRender()}else closePicker()}
   if(e.key==='Tab'){const f=[...ov.querySelectorAll('button:not([aria-disabled=true]),input')].filter(x=>x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 async function removeTile(t){
-  const name=t.dataset.name,i=fav.indexOf(name);
+  const name=t.dataset.name,snap=fav.slice();
   fav=fav.filter(n=>n!==name);save();t.classList.add('out');
-  showToast(`Убрали из избранного: ${name}`,()=>restoreTile(name,i));
+  showToast(`Убрали из избранного: ${name}`,()=>restoreTile(name,snap));
   await new Promise(r=>setTimeout(r,200));flip(()=>{t.remove();syncAdd()});
 }
-function restoreTile(name,i){
+function restoreTile(name,snap){
   if(fav.includes(name)||fav.length>=MAX)return;
   row.querySelectorAll('.tile.out').forEach(x=>{if(x.dataset.name===name)x.remove()});
-  const at=Math.min(i,fav.length);fav.splice(at,0,name);save();
+  const k=snap.indexOf(name),at=fav.filter(n=>{const j=snap.indexOf(n);return j>-1&&j<k}).length;fav.splice(at,0,name);save();
   flip(()=>{const n=tileEl(name);n.classList.add('in');row.insertBefore(n,row.querySelectorAll('.tile')[at]||row.querySelector('.add'));syncAdd()});
 }
-/* toast with undo */
-const toast=document.getElementById('toast'),toastT=document.getElementById('toastT'),toastU=document.getElementById('toastU');
-let toastUndo=null,toastTimer=0;
-function placeToast(){const r=app.getBoundingClientRect();toast.style.left=(r.left+r.width/2)+'px'}
-function hideToast(){toast.classList.remove('on');toastUndo=null;clearTimeout(toastTimer)}
-function armToast(){clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,5000)}
-function showToast(text,undo){toastT.textContent=text;toastUndo=undo;placeToast();toast.classList.add('on');armToast()}
-toastU.onclick=()=>{const u=toastUndo;hideToast();if(u)u()};
-toast.addEventListener('mouseenter',()=>clearTimeout(toastTimer));toast.addEventListener('mouseleave',()=>{if(toast.classList.contains('on'))armToast()});
-toast.addEventListener('focusin',()=>clearTimeout(toastTimer));toast.addEventListener('focusout',()=>{if(toast.classList.contains('on'))armToast()});
+/* toasts with undo: up to 3, newest at the bottom */
+const toasts=document.getElementById('toasts'),TMAX=3;
+function placeToast(){const r=app.getBoundingClientRect();toasts.style.left=(r.left+r.width/2)+'px'}
+function dropToast(el){if(!el.isConnected||el.classList.contains('gone'))return;clearTimeout(el._t);el.classList.add('gone');setTimeout(()=>el.remove(),200)}
+function armToast(el){clearTimeout(el._t);el._t=setTimeout(()=>dropToast(el),5000)}
+function liveToasts(){return [...toasts.children].filter(x=>!x.classList.contains('gone'))}
+function hideToast(){liveToasts().forEach(dropToast)}
+function showToast(text,undo){
+  placeToast();
+  const el=document.createElement('div');el.className='toast';
+  el.innerHTML='<span class="tm"></span><button type="button">Отменить</button>';
+  el.firstChild.textContent=text;
+  el.lastChild.onclick=()=>{dropToast(el);undo()};
+  toasts.appendChild(el);
+  const live=liveToasts();while(live.length>TMAX)dropToast(live.shift());
+  if(!toasts.matches(':hover,:focus-within'))armToast(el);
+}
+toasts.addEventListener('mouseenter',()=>liveToasts().forEach(x=>clearTimeout(x._t)));
+toasts.addEventListener('mouseleave',()=>{if(!toasts.matches(':focus-within'))liveToasts().forEach(armToast)});
+toasts.addEventListener('focusin',()=>liveToasts().forEach(x=>clearTimeout(x._t)));
+toasts.addEventListener('focusout',e=>{if(!toasts.contains(e.relatedTarget)&&!toasts.matches(':hover'))liveToasts().forEach(armToast)});
 addEventListener('resize',placeToast);
 head.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
   if(a==='edit'){startEdit()}
