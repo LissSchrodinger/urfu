@@ -9,15 +9,117 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg-primary:#f3f4f6;--surface-primary:#fff;--surface-sunken:#ececf0;--surface-hover:rgba(20,20,22,.08);--surface-hover-subtle:rgba(20,20,22,.04);
-  --text-primary:#141416;--text-secondary:#2f2f37;--text-tertiary:#6a6a72;--border-primary:#e3e3e7;--border-focus:#141416;
-  --bg-secondary:#ececf0;--bg-secondary-hover:#e3e3e7;--accent-button:#141416;--accent-button-hover:#232329;
-  --shadow-hover:0 6px 24px rgba(20,20,23,.08);--shadow-l:0 28px 70px -12px rgba(20,20,23,.3),0 6px 18px -6px rgba(20,20,23,.12);
+  --bg-primary:#f3f4f6;--surface-primary:#fff;--surface-sunken:#ececf0;--surface-sunken-hover:#e3e3e7;--surface-sunken-subtle:#f5f5f7;
+  --surface-hover:rgba(20,20,22,.08);--surface-hover-subtle:rgba(20,20,22,.04);--surface-raised:#fff;--surface-inverse:#141416;--surface-segment-selected:#fff;
+  --text-primary:#141416;--text-secondary:#2f2f37;--text-tertiary:#6a6a72;--text-inverse:#ececf0;
+  --border-primary:#e3e3e7;--border-secondary:#c9c9d0;--border-focus:#141416;
+  --bg-secondary:#ececf0;--bg-secondary-hover:#e3e3e7;--bg-danger:#d92d20;--accent-button:#141416;--accent-button-hover:#232329;--accent-on-button:#fff;
+  --svc-corporate-bg:#ffeadf;--svc-corporate-ic:#ae4c00;--svc-finance-bg:#d5f6f6;--svc-finance-ic:#067676;--svc-innovation-bg:#f3eaff;--svc-innovation-ic:#864ebc;
+  --svc-indicators-bg:#e9f3da;--svc-indicators-ic:#567202;--svc-hr-bg:#fee9e8;--svc-hr-ic:#bd3743;--svc-study-bg:#ddf6e4;--svc-study-ic:#007a44;
+  --svc-campus-bg:#faedd5;--svc-campus-ic:#896300;--svc-science-bg:#e2f0ff;--svc-science-ic:#006cb4;--svc-it-bg:#fee7f2;--svc-it-ic:#b13a80;--svc-library-bg:#eaedfe;--svc-library-ic:#595bcc;
+  --shadow-m:0 12px 32px rgba(20,20,22,.12);--shadow-hover:0 6px 24px rgba(20,20,22,.08);--shadow-l:0 28px 70px -12px rgba(20,20,22,.3),0 6px 18px -6px rgba(20,20,22,.12);
+  --dash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 171 128'%3E%3Crect x='.5' y='.5' width='170' height='127' rx='19.5' fill='none' stroke='%23e3e3e7' stroke-dasharray='6 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg-primary:#141416;--surface-primary:#232329;--surface-sunken:#2f2f37;--surface-sunken-hover:#3d3d44;--surface-sunken-subtle:#2f2f37;
+  --surface-hover:rgba(255,255,255,.08);--surface-hover-subtle:rgba(255,255,255,.04);--surface-raised:#2f2f37;--surface-inverse:#ececf0;--surface-segment-selected:#3d3d44;
+  --text-primary:#ececf0;--text-secondary:#c9c9d0;--text-tertiary:#9a9aa3;--text-inverse:#141416;
+  --border-primary:#2f2f37;--border-secondary:#3d3d44;--border-focus:#ececf0;
+  --bg-secondary:#2f2f37;--bg-secondary-hover:#3d3d44;--accent-button:#fff;--accent-button-hover:#ececf0;--accent-on-button:#141416;
+  --svc-corporate-bg:#fea06e;--svc-finance-bg:#23d4d4;--svc-innovation-bg:#cea5fd;--svc-indicators-bg:#a7c968;--svc-hr-bg:#fe9a9a;--svc-study-bg:#6fd395;
+  --svc-campus-bg:#e4b24d;--svc-science-bg:#80c1fe;--svc-it-bg:#f897c9;--svc-library-bg:#aab4fe;
+  --svc-corporate-ic:#141416;--svc-finance-ic:#141416;--svc-innovation-ic:#141416;--svc-indicators-ic:#141416;--svc-hr-ic:#141416;--svc-study-ic:#141416;
+  --svc-campus-ic:#141416;--svc-science-ic:#141416;--svc-it-ic:#141416;--svc-library-ic:#141416;
+  --dash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 171 128'%3E%3Crect x='.5' y='.5' width='170' height='127' rx='19.5' fill='none' stroke='%232f2f37' stroke-dasharray='6 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);-webkit-font-smoothing:antialiased;min-width:1440px}
-.sidebar{position:fixed;left:16px;top:16px;width:272px;height:868px;max-height:calc(100vh - 32px);object-fit:cover;object-position:top}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);-webkit-font-smoothing:antialiased;min-width:1440px;transition:background .2s ease-out}
+button{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+:where(button,a,input,[tabindex]):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--border-focus)}
+[hidden]{display:none!important}
+
+/* ---------- Sidebar ---------- */
+.sb{position:fixed;left:16px;top:16px;width:272px;height:calc(100vh - 32px);background:var(--surface-primary);border-radius:24px;padding:16px 12px 0;display:flex;flex-direction:column;gap:16px;z-index:10;transition:background .2s ease-out}
+.sb-head{display:flex;flex-direction:column;gap:16px;flex:none}
+.logo-row{height:40px;display:flex;align-items:center;justify-content:space-between;padding-left:12px}
+.logo{width:94px;height:32px;color:var(--text-primary)}
+.ib{width:40px;height:40px;border-radius:12px;border:0;background:none;padding:0;display:grid;place-items:center;position:relative;cursor:pointer;transition:background .15s ease-out}
+.ib:hover{background:var(--surface-hover-subtle)}.ib:active{background:var(--surface-sunken-hover)}
+.dot{position:absolute;left:26px;top:6px;width:8px;height:8px;border-radius:9999px;background:var(--bg-danger)}
+.tip{position:absolute;left:50px;top:3px;white-space:nowrap;background:var(--surface-inverse);color:var(--text-inverse);font-size:13px;line-height:18px;padding:8px 12px;border-radius:8px;box-shadow:var(--shadow-m);pointer-events:none;opacity:0;transform:translateX(-4px);transition:opacity .15s ease-out,transform .15s ease-out}
+.tip::before{content:"";position:absolute;left:-5px;top:11px;border:6px solid transparent;border-left:0;border-right:5px solid var(--surface-inverse)}
+.ib:hover .tip,.ib:focus-visible .tip{opacity:1;transform:none}
+.profile{height:48px;border-radius:12px;border:0;background:none;padding:0 12px 0 6px;display:flex;align-items:center;gap:6px;cursor:pointer;text-align:left;transition:background .15s ease-out}
+.profile:hover{background:var(--surface-hover-subtle)}.profile[aria-expanded=true]{background:var(--surface-sunken)}
+.av{width:32px;height:32px;border-radius:9999px;background:var(--bg-secondary);display:grid;place-items:center;font-size:13px;line-height:18px;font-weight:600;color:var(--text-secondary);flex:none}
+.profile[aria-expanded=true] .av{background:var(--surface-segment-selected)}
+.nm{font-size:14px;line-height:20px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:8px;padding-bottom:12px;scrollbar-width:none;margin:0 -12px;padding-left:12px;padding-right:12px}
+.sb-scroll::-webkit-scrollbar{display:none}
+.nav{display:flex;flex-direction:column;gap:2px;padding-bottom:8px}
+.it{height:40px;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:500;color:var(--text-primary);text-decoration:none;border:0;background:none;width:100%;text-align:left;cursor:pointer;transition:background .15s ease-out;flex:none}
+.it:hover{background:var(--surface-hover-subtle)}.it:active{background:var(--surface-sunken-hover)}
+.it[aria-current=page]{background:var(--surface-sunken);font-weight:600}
+.cap{padding:0 12px;font-size:12px;line-height:16px;color:var(--text-tertiary);flex:none}
+.search-sticky{position:sticky;top:0;z-index:2;background:var(--surface-primary);flex:none;transition:background .2s ease-out}
+.search{height:40px;border-radius:9999px;background:var(--surface-sunken-subtle);padding:0 12px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s ease-out;cursor:text}
+.search:hover{box-shadow:inset 0 0 0 1px var(--border-secondary)}
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--border-focus)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font:400 14px/20px Montserrat,sans-serif;color:var(--text-primary);padding:0}
+.search input:focus-visible{box-shadow:none}
+.search input::placeholder{color:var(--text-tertiary)}
+.search input::-webkit-search-cancel-button{display:none}
+.key{width:20px;height:20px;border-radius:6px;background:var(--surface-segment-selected);display:grid;place-items:center;font-size:12px;line-height:16px;font-weight:500;color:var(--text-tertiary);flex:none}
+.search:focus-within .key{display:none}
+.items{display:flex;flex-direction:column;gap:2px}
+.cat{display:flex;flex-direction:column}
+.cat-h{height:40px;border-radius:12px;padding:0 12px 0 10px;display:flex;align-items:center;gap:10px;border:0;background:none;width:100%;text-align:left;cursor:pointer;font-size:14px;line-height:20px;font-weight:500;transition:background .15s ease-out}
+.cat-h:hover{background:var(--surface-hover-subtle)}.cat-h:active{background:var(--surface-sunken-hover)}
+.cat.open .cat-h{font-weight:600}
+.ct{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ct svg.i{width:14px;height:14px;stroke-width:1.71}
+.cat-h .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{width:16px;height:16px;color:var(--text-tertiary);transition:transform .2s ease-out}
+.chev svg.i{width:16px;height:16px;stroke-width:2}
+.cat.open .chev{transform:rotate(180deg)}
+.cat-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s cubic-bezier(.2,.7,.2,1)}
+.cat.open .cat-b{grid-template-rows:1fr}
+.cat-b>div{overflow:hidden;visibility:hidden;transition:visibility 0s .25s}
+.cat.open .cat-b>div{visibility:visible;transition:none}
+.list{display:flex;padding:4px 0 4px 10px}
+.rail{width:24px;flex:none;position:relative}.rail::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:var(--border-primary)}
+.subs{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sub{min-height:32px;border-radius:8px;padding:6px 10px;border:0;background:none;text-align:left;font-size:14px;line-height:20px;color:var(--text-secondary);cursor:pointer;transition:background .15s ease-out}
+.sub:hover{background:var(--surface-hover-subtle)}.sub:active{background:var(--surface-sunken-hover)}
+.sub[aria-current=page]{background:var(--surface-sunken);color:var(--text-primary);font-weight:600}
+.sub mark{background:none;color:var(--text-primary);font-weight:600}
+.empty{padding:10px 12px;font-size:14px;line-height:20px;color:var(--text-tertiary)}
+.foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex:none}
+.lang{height:40px;border-radius:9999px;border:0;background:var(--surface-sunken);padding:0 12px;display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:background .15s ease-out}
+.lang:hover,.lang[aria-expanded=true]{background:var(--surface-sunken-hover)}
+.lang[aria-expanded=true] .chev{transform:rotate(180deg)}
+.theme{width:72px;height:40px;border-radius:9999px;background:var(--surface-sunken);padding:4px;display:flex;position:relative;transition:background .15s ease-out}
+.theme:hover{background:var(--surface-sunken-hover)}
+.theme::before{content:"";position:absolute;left:4px;top:4px;width:32px;height:32px;border-radius:9999px;background:var(--surface-segment-selected);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+[data-theme=dark] .theme::before{transform:translateX(32px)}
+.theme button{width:32px;height:32px;border-radius:9999px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--text-tertiary);position:relative;transition:color .15s ease-out}
+.theme button[aria-pressed=true]{color:var(--text-primary)}
+/* menus */
+.menu{position:fixed;z-index:30;background:var(--surface-raised);border-radius:16px;padding:8px;box-shadow:var(--shadow-m);display:flex;flex-direction:column;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease-out,transform .15s ease-out}
+.menu.up{transform:translateY(4px)}
+.menu.show{opacity:1;transform:none;pointer-events:auto}
+.mi{height:36px;border-radius:8px;padding:0 8px;display:flex;align-items:center;gap:12px;border:0;background:none;width:100%;text-align:left;font-size:14px;line-height:20px;cursor:pointer;color:var(--text-primary);transition:background .15s ease-out}
+.mi:hover{background:var(--surface-hover)}.mi:active{background:var(--surface-sunken-hover)}
+.mi span{flex:1}
+.mi[aria-checked=true]{font-weight:500}
+.mi .ck{width:16px;height:16px;stroke-width:2;visibility:hidden}.mi[aria-checked=true] .ck{visibility:visible}
+.dv{padding:8px}.dv::before{content:"";display:block;height:1px;background:var(--border-primary)}
+
+/* ---------- Content ---------- */
 .content{margin-left:320px;padding:40px 0 32px;width:1088px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;min-height:76px;gap:24px}
 .head .t{display:flex;flex-direction:column;gap:4px}
@@ -25,29 +127,24 @@ body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg-primary);co
 .head h1{margin:0;font-size:28px;line-height:36px;font-weight:600}
 .actions{display:flex;gap:8px;margin-top:24px}
 .btn{height:40px;border-radius:12px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;font:600 14px/20px Montserrat,sans-serif;border:0;background:none;color:var(--text-primary);cursor:pointer;transition:background .15s ease-out}
-.btn svg{width:20px;height:20px}
 .btn.sec{background:var(--bg-secondary)}.btn.sec:hover{background:var(--bg-secondary-hover)}
 .btn.gh:hover{background:var(--surface-hover)}
-.btn.pri{background:var(--accent-button);color:#fff}.btn.pri:hover{background:var(--accent-button-hover)}
-.btn:focus-visible,.tile:focus-visible,.add:focus-visible,.rm:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--border-focus)}
-[hidden]{display:none!important}
+.btn.pri{background:var(--accent-button);color:var(--accent-on-button)}.btn.pri:hover{background:var(--accent-button-hover)}
 .row{display:flex;gap:12px;margin-top:12px;position:relative;min-height:128px}
 .tile,.add,.slot{width:calc((100% - 60px)/6);height:128px;border-radius:20px;flex:none;position:relative}
 .tile{background:var(--surface-primary);padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:box-shadow .15s ease-out,background .15s ease-out;cursor:pointer;user-select:none;outline:none}
 .tile:hover{box-shadow:var(--shadow-hover)}
-.tile:active{background:#ebebec;box-shadow:none}
+.tile:active{background:var(--surface-sunken);box-shadow:none}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
-.ic svg{width:20px;height:20px}
 .lb{font-size:14px;line-height:20px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dash{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 171 128'%3E%3Crect x='.5' y='.5' width='170' height='127' rx='19.5' fill='none' stroke='%23e3e3e7' stroke-dasharray='6 6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");background-size:100% 100%}
+.dash{background-image:var(--dash);background-size:100% 100%}
 .edit .tile{cursor:grab;touch-action:none}
 .edit .tile:hover,.edit .tile:active{box-shadow:none;background-color:var(--surface-primary)}
 .rm{display:none;position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:12px;border:0;background:none;place-items:center;padding:0;cursor:pointer;transition:background .15s ease-out}
-.rm svg{width:20px;height:20px}
 .rm:hover{background:var(--surface-hover)}
 .edit .rm{display:grid}
 .add{display:grid;place-items:center;transition:background .15s ease-out;cursor:pointer;border:0;padding:0;background-color:transparent}
-.add svg{width:24px;height:24px}
+.add svg.i{width:24px;height:24px}
 .add:hover{background-color:var(--surface-hover-subtle)}
 .slot{background:var(--surface-sunken)}
 .lifted{position:absolute!important;z-index:5;box-shadow:var(--shadow-l)!important;cursor:grabbing!important;transform:rotate(-3deg);transition:transform .15s ease-out}
@@ -59,40 +156,130 @@ body{font-family:Montserrat,system-ui,sans-serif;background:var(--bg-primary);co
 </style>
 </head>
 <body>
-<img class="sidebar" src="sidebar.svg" alt="Меню личного кабинета">
+<aside class="sb" id="sb" aria-label="Меню личного кабинета">
+  <div class="sb-head">
+    <div class="logo-row">
+      <svg class="logo" viewBox="23.582 20.218 94 32" role="img" aria-label="Уральский федеральный университет"><path d="M24.582 21.4278C27.0098 21.4278 28.0369 23.1202 29.1262 24.9371L38.059 40.2543C38.4792 41.0208 38.8955 41.9429 38.8838 42.8066C38.8527 45.0592 35.927 45.884 34.1762 45.9696C32.8962 46.0319 31.6279 45.7323 30.4879 45.2187L29.776 46.133C30.1922 47.8993 31.8263 50.0469 34.075 50.0314C37.9812 50.0041 40.0315 46.4326 41.5994 43.5224L44.5057 38.134L36.067 23.661C35.2889 22.3655 36.5689 21.4239 37.9267 21.4162L38.238 20.2179H24.8933L24.582 21.4201V21.4278Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M100.487 28.3531V22.1437H99.2222L96.6622 26.3767V22.1437H95.4094V28.3531H96.6739L99.2183 24.1396V28.3531H100.487ZM96.3159 20.9882C97.2691 21.708 98.623 21.708 99.5762 20.9882L99.0588 20.2256C98.374 20.7236 97.522 20.7236 96.8334 20.2256L96.3159 20.9882Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M59.5967 26.295V24.1512C59.5967 22.8012 58.877 22.0348 57.5386 22.0348C57.0329 22.0348 56.1653 22.2371 55.8112 22.525C55.6984 22.3343 55.5817 22.132 55.321 22.0348L54.5234 22.7701C54.8269 22.9724 54.8347 23.3692 54.8347 23.5443V30.3567H56.1264V28.1858C56.5154 28.3764 57.134 28.4542 57.4375 28.4542C58.6474 28.4542 59.5967 27.6956 59.5967 26.295ZM58.2973 26.4272C58.2973 26.968 57.7565 27.2987 57.2663 27.2987C56.8617 27.2987 56.387 27.1353 56.1341 26.9602V23.6143C56.422 23.3225 57.0017 23.1591 57.3441 23.1591C57.8343 23.1591 58.3012 23.5132 58.3012 24.054V26.4272H58.2973Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M71.2405 28.357V22.132H66.9764V25.9876C66.9764 26.7696 66.4862 27.4232 65.8053 27.4427C65.4902 27.4504 65.0039 27.2404 65.0039 26.7579V24.1357C65.0039 22.8479 64.3191 22.0309 62.8718 22.0309C61.8875 22.0309 61.1211 22.4472 60.7048 22.8751L61.3857 23.7116C61.8136 23.2953 62.4322 23.1319 62.7474 23.1319C63.1753 23.1319 63.7161 23.3225 63.7161 23.9022V24.5636H62.6579C61.1444 24.5636 60.5142 25.5246 60.5142 26.5323C60.5142 27.5399 61.0472 28.4503 62.5723 28.4503C63.0391 28.4503 63.6383 28.213 64.0079 27.8512C64.6226 28.4075 65.1906 28.5087 65.8404 28.4892C67.3071 28.4425 68.2486 27.6528 68.2097 25.9409V23.1942H69.9838V28.3531H71.2444L71.2405 28.357ZM63.7083 26.9252C63.401 27.3221 62.8407 27.4388 62.4128 27.361C62.0821 27.3026 61.8058 26.968 61.7981 26.6101C61.7903 26.151 62.0782 25.653 62.7551 25.653H63.7083V26.9252Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M88.2934 28.3608L85.9863 25.0733L88.1416 22.1437H86.6749L85.0564 24.5792H84.2627V22.132H82.9983V28.3608H84.2394L84.2511 25.6452H85.0408L86.8188 28.3608H88.2934Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M72.5483 28.3686V22.1281H73.84V24.2407H74.7504C76.2638 24.2407 77.0653 25.1628 77.0536 26.2249C77.042 27.287 76.2911 28.3647 74.7699 28.3647H72.5522L72.5483 28.3686ZM73.8361 27.2909H74.9216C75.4896 27.2909 75.7192 26.6684 75.7192 26.2522C75.7192 25.8359 75.4818 25.3106 74.9021 25.3106H73.8361V27.2948V27.2909Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M82.1773 27.6567L81.6482 26.719C80.9168 27.2365 80.4772 27.3882 80.1114 27.3882C79.594 27.3882 79.0804 27.1236 79.0804 26.5829V24.1707C79.0804 23.6143 79.594 23.2253 80.1893 23.2253C80.5666 23.2253 81.0841 23.4509 81.4615 23.8556L82.1307 23.0074C81.6755 22.4511 81.0335 22.0503 80.0375 22.0503C78.7653 22.0503 77.7771 22.8323 77.7771 24.1824V26.5167C77.7771 27.8395 78.8003 28.462 80.0609 28.462C81.1074 28.462 81.8155 27.9679 82.1773 27.6644V27.6567Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M94.1021 28.3531V22.1437H92.8377L90.2777 26.3805V22.1437H89.0249V28.3531H90.2932L92.8377 24.1396V28.3531H94.1021Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M53.0524 20.2256L51.9397 23.9295C51.9202 23.9995 51.893 24.0734 51.8774 24.1435C51.8619 24.2174 51.8463 24.2796 51.8385 24.3302C51.8307 24.3808 51.8269 24.408 51.8269 24.4119C51.8269 24.4119 51.823 24.3847 51.8152 24.3341C51.8074 24.2835 51.7918 24.2213 51.7763 24.1512C51.7607 24.0812 51.7413 24.0073 51.714 23.9412L50.0683 20.2256H48.6016L51.2394 26.0187L51.0721 26.4389C50.862 26.9019 50.3056 27.4154 49.3096 27.4582L49.4692 28.462C50.932 28.4931 51.893 27.8473 52.2665 26.7579L54.5036 20.2256H53.0524Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M117.41 38.8849V32.6755H116.146L113.586 36.9084V32.6755H112.333V38.8849H113.598L116.142 34.6714V38.8849H117.41ZM113.244 31.5161C114.197 32.2359 115.551 32.2359 116.504 31.5161L115.987 30.7536C115.302 31.2515 114.45 31.2515 113.761 30.7536L113.244 31.5161Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M111.025 32.6755H109.761V38.8849H111.025V32.6755Z" fill="currentColor"/> <path d="M104.56 38.916V32.6755H105.851V34.7881H106.766C108.279 34.7881 109.08 35.7102 109.069 36.7723C109.057 37.8344 108.306 38.9121 106.785 38.9121H104.567L104.56 38.916ZM105.851 37.8383H106.937C107.505 37.8383 107.734 37.2158 107.734 36.7995C107.734 36.3832 107.497 35.858 106.917 35.858H105.851V37.8422V37.8383Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M55.896 36.8267V34.683C55.896 33.333 55.2736 32.5666 53.9391 32.5666C53.5773 32.5666 53.1882 32.6716 52.912 32.835V31.664H51.6203V32.835C51.348 32.6716 50.955 32.5666 50.5932 32.5666C49.2548 32.5666 48.6362 33.3369 48.6362 34.683V36.8267C48.6362 38.2274 49.4844 38.986 50.6943 38.986C50.9978 38.986 51.4841 38.8382 51.6203 38.7176V40.8885H52.912V38.7176C53.0481 38.8382 53.5345 38.986 53.8379 38.986C55.0479 38.986 55.896 38.2274 55.896 36.8267ZM51.6203 34.0722V37.5154C51.4958 37.706 51.274 37.8578 50.8694 37.8578C50.3792 37.8578 49.9357 37.5309 49.9357 36.9863V34.613C49.9357 34.0722 50.3014 33.7182 50.7916 33.7182C51.134 33.7182 51.5114 33.9088 51.6164 34.0995L51.6203 34.0722ZM54.5927 36.9629C54.5927 37.5037 54.1531 37.8344 53.659 37.8344C53.2543 37.8344 53.0326 37.6866 52.9081 37.492V34.0489C53.0131 33.8582 53.3944 33.6676 53.7329 33.6676C54.2231 33.6676 54.5888 34.0216 54.5888 34.5624V36.9357L54.5927 36.9629Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M61.6773 38.1612L61.1326 37.1886C60.514 37.6943 59.9109 37.8578 59.4091 37.8578C58.7905 37.8578 58.3158 37.5154 58.3158 36.8501V36.2743H61.545V34.7609C61.545 33.1852 60.5451 32.5782 59.3507 32.5782C57.9773 32.5782 57.0164 33.2824 57.0164 34.8348V36.9046C57.0164 38.2896 57.9268 38.986 59.3118 38.986C60.3311 38.986 60.9497 38.6553 61.6812 38.1651L61.6773 38.1612ZM60.2378 34.434V35.2083H58.3119V34.5235C58.3119 33.9672 58.7905 33.652 59.3429 33.652C59.6853 33.652 60.2378 33.8777 60.2378 34.434Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M67.7392 37.8383V32.6755H63.4751V36.107C63.4751 36.889 63.016 37.815 62.3313 37.8344H62.2107V40.4061H63.4401V38.9004H67.1829V40.4061H68.4434V37.8344H67.7353L67.7392 37.8383ZM64.2027 37.8383C64.5178 37.492 64.7162 36.8306 64.7046 36.1537V33.7415H66.4787V37.8383H64.2027Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M103.256 38.8849V32.6755H101.988V35.1032H99.4317V32.6755H98.179V38.8849H99.4317V36.1653H101.988V38.8849H103.256Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M79.784 36.8384V34.6947C79.784 33.3447 79.0642 32.5782 77.7259 32.5782C77.2201 32.5782 76.3525 32.7805 75.9985 33.0684C75.8856 32.8778 75.7689 32.6755 75.5083 32.5782L74.7107 33.3136C75.0142 33.5159 75.0219 33.9127 75.0219 34.0878V40.9002H76.3136V38.7292C76.7027 38.9199 77.3213 38.9977 77.6247 38.9977C78.8347 38.9977 79.784 38.239 79.784 36.8384ZM78.4807 36.9746C78.4807 37.5154 77.9399 37.8461 77.4497 37.8461C77.045 37.8461 76.5704 37.6827 76.3175 37.5037V34.1578C76.6093 33.866 77.1851 33.7026 77.5275 33.7026C78.0177 33.7026 78.4846 34.0567 78.4846 34.5974V36.9707L78.4807 36.9746Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M91.425 38.9004V32.6755H87.161V36.5311C87.161 37.3131 86.6708 37.9667 85.9899 37.9861C85.6748 37.9939 85.1885 37.7838 85.1885 37.3014V34.6791C85.1885 33.3914 84.5037 32.5743 83.0564 32.5743C82.0721 32.5743 81.3057 32.9906 80.8894 33.4186L81.5702 34.2551C81.9982 33.8388 82.6168 33.6754 82.9319 33.6754C83.3599 33.6754 83.9007 33.866 83.9007 34.4457V35.1071H82.8424C81.329 35.1071 80.6987 36.0681 80.6987 37.0757C80.6987 38.0834 81.2317 38.9938 82.7568 38.9938C83.2237 38.9938 83.8229 38.7565 84.1925 38.3946C84.8072 38.951 85.3752 39.0522 86.0249 39.0327C87.4917 38.986 88.4332 38.1962 88.3943 36.4844V33.7376H90.1684V38.8965H91.4289L91.425 38.9004ZM83.8968 37.4726C83.4221 38.0873 82.006 38.169 81.9865 37.1574C81.9787 36.6984 82.2666 36.2004 82.9436 36.2004H83.8968V37.4726Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M92.7322 38.916V32.6755H94.0239V34.7881H94.9342C96.4477 34.7881 97.2491 35.7102 97.2375 36.7723C97.2258 37.8344 96.4749 38.9121 94.9537 38.9121H92.7361L92.7322 38.916ZM94.0239 37.8383H95.1093C95.6773 37.8383 95.9069 37.2158 95.9069 36.7995C95.9069 36.3832 95.6696 35.858 95.0899 35.858H94.0239V37.8422V37.8383Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M73.937 38.1612L73.3924 37.1886C72.7738 37.6943 72.1707 37.8578 71.6688 37.8578C71.0502 37.8578 70.5756 37.5154 70.5756 36.8501V36.2743H73.8048V34.7609C73.8048 33.1852 72.8049 32.5782 71.6105 32.5782C70.2371 32.5782 69.2761 33.2824 69.2761 34.8348V36.9046C69.2761 38.2896 70.1865 38.986 71.5716 38.986C72.5909 38.986 73.2095 38.6553 73.9409 38.1651L73.937 38.1612ZM72.4975 34.434V35.2083H70.5717V34.5235C70.5717 33.9672 71.0502 33.652 71.6027 33.652C71.9451 33.652 72.4975 33.8777 72.4975 34.434Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M53.9624 43.2229H52.5579L51.2857 48.0511C51.2857 48.0511 51.2974 47.6854 51.1457 47.1679L50.0641 43.2229L48.6362 43.2345C48.6362 43.2345 50.3014 48.4985 50.6905 49.4167C50.4998 50.2298 50.0563 50.7745 49.1148 50.864L49.2354 51.8055C50.6632 51.8055 51.4764 51.0351 51.772 50.0858L53.9624 43.2229Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M59.8448 49.4322V43.2229H58.5804V45.6506H56.0204V43.2229H54.7715V49.4322H56.0204V46.7127H58.5804V49.4322H59.8448Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M66.2295 49.4322V43.2229H64.9651L62.4051 47.4597V43.2229H61.1523V49.4322H62.4168L64.9651 45.2187V49.4322H66.2295Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M67.5369 49.4322V43.2229H69.7545C71.2796 43.2229 71.7542 44.1527 71.7348 44.8608C71.7115 45.5689 71.3185 45.9268 70.9761 46.1058C71.3574 46.2108 72.0305 46.6894 72.0305 47.5842C72.0305 48.479 71.3652 49.4322 69.844 49.4322H67.5369ZM68.8246 44.3005V45.6428H69.7506C70.2681 45.6428 70.4081 45.2926 70.4042 44.9814C70.4042 44.6702 70.2058 44.3005 69.7701 44.3005H68.8208H68.8246ZM68.8246 48.3545H69.9101C70.4781 48.3545 70.7077 47.8993 70.7077 47.4869C70.7077 47.0706 70.4704 46.701 69.8907 46.701H68.8246V48.3545Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M95.7898 43.2229V44.2889H97.3577V49.4478H98.7V44.2889H100.272V43.2229H95.7898Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M106.104 43.2229V44.2889H107.672V49.4478H109.019V44.2889H110.586V43.2229H106.104Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M94.8526 49.4322V43.2229H93.5882L91.0282 47.4597V43.2229H89.7754V49.4322H91.0398L93.5882 45.2187V49.4322H94.8526Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M83.4376 47.3741V45.2304C83.4376 43.8804 82.7178 43.1139 81.3795 43.1139C80.8737 43.1139 80.0061 43.3162 79.652 43.6041C79.5392 43.4135 79.4225 43.2112 79.1618 43.1139L78.3643 43.8492C78.6677 44.0516 78.6755 44.4484 78.6755 44.6235V51.4359H79.9672V49.2649C80.3562 49.4556 80.9748 49.5334 81.2783 49.5334C82.4883 49.5334 83.4376 48.7747 83.4376 47.3741ZM82.1342 47.5064C82.1342 48.0472 81.5934 48.3779 81.1032 48.3779C80.6986 48.3779 80.224 48.2145 79.9711 48.0355V44.6896C80.2629 44.3978 80.8387 44.2344 81.181 44.2344C81.6712 44.2344 82.1381 44.5884 82.1381 45.1292V47.5025L82.1342 47.5064Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M88.9544 48.7202L88.4253 47.7826C87.6939 48.3001 87.2543 48.4518 86.8885 48.4518C86.3711 48.4518 85.8575 48.1872 85.8575 47.6464V45.2343C85.8575 44.6779 86.3711 44.2889 86.9664 44.2889C87.3437 44.2889 87.8612 44.5145 88.2386 44.9192L88.9078 44.071C88.4526 43.5147 87.8106 43.1139 86.8146 43.1139C85.5424 43.1139 84.5542 43.8959 84.5542 45.246V47.5803C84.5542 48.9031 85.5774 49.5256 86.838 49.5256C87.8845 49.5256 88.5887 49.0315 88.9544 48.728V48.7202Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M105.598 48.6969L105.053 47.7243C104.435 48.23 103.832 48.3934 103.33 48.3934C102.711 48.3934 102.237 48.055 102.237 47.3858V46.81H105.466V45.2965C105.466 43.7208 104.47 43.1139 103.272 43.1139C101.898 43.1139 100.937 43.822 100.937 45.3705V47.4364C100.937 48.8214 101.848 49.5178 103.233 49.5178C104.256 49.5178 104.871 49.1871 105.602 48.6969H105.598ZM104.159 44.9697V45.744H102.233V45.0592C102.233 44.5029 102.711 44.1877 103.264 44.1877C103.606 44.1877 104.159 44.4173 104.159 44.9697Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/> <path d="M77.6133 48.6969L77.0686 47.7243C76.45 48.23 75.847 48.3934 75.3451 48.3934C74.7265 48.3934 74.2518 48.055 74.2518 47.3858V46.81H77.481V45.2965C77.481 43.7208 76.4811 43.1139 75.2867 43.1139C73.9134 43.1139 72.9524 43.822 72.9524 45.3705V47.4364C72.9524 48.8214 73.8628 49.5178 75.2478 49.5178C76.2711 49.5178 76.8858 49.1871 77.6172 48.6969H77.6133ZM76.1738 44.9697V45.744H74.248V45.0592C74.248 44.5029 74.7265 44.1877 75.279 44.1877C75.6213 44.1877 76.1738 44.4173 76.1738 44.9697Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>
+      <button class="ib" aria-label="Уведомления"><svg class="i" viewBox="0 0 24 24" data-i="bell"></svg><span class="dot"></span><span class="tip">Уведомления</span></button>
+    </div>
+    <button class="profile" id="profile" aria-haspopup="menu" aria-expanded="false"><span class="av">ВТ</span><span class="nm">Василий Тестухин</span></button>
+  </div>
+  <div class="sb-scroll" id="sbs">
+    <nav class="nav" id="nav">
+      <a class="it" href="#" data-nav="home" aria-current="page"><svg class="i" viewBox="0 0 24 24" data-i="house"></svg>Главная</a>
+      <a class="it" href="#" data-nav="news"><svg class="i" viewBox="0 0 24 24" data-i="newspaper"></svg>Новости</a>
+    </nav>
+    <div class="cap">Сервисы</div>
+    <div class="search-sticky"><label class="search"><svg class="i" viewBox="0 0 24 24" data-i="search"></svg><input id="q" type="search" placeholder="Найти сервис" autocomplete="off" aria-label="Найти сервис"><span class="key" aria-hidden="true">/</span></label></div>
+    <div class="items" id="items"></div>
+    <div class="foot">
+      <button class="lang" id="lang" aria-haspopup="menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" data-i="globe"></svg><span id="langLabel">Русский</span><span class="chev"><svg class="i" viewBox="0 0 24 24" data-i="chevron-down"></svg></span></button>
+      <div class="theme" role="group" aria-label="Тема"><button data-theme-set="light" aria-label="Светлая тема" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" data-i="sun"></svg></button><button data-theme-set="dark" aria-label="Тёмная тема" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" data-i="moon"></svg></button></div>
+    </div>
+  </div>
+</aside>
+<div class="menu" id="profileMenu" role="menu" style="left:280px;top:92px;width:272px">
+  <button class="mi" role="menuitem"><svg class="i" viewBox="0 0 24 24" data-i="user"></svg><span>Мой профиль</span></button>
+  <button class="mi" role="menuitem"><svg class="i" viewBox="0 0 24 24" data-i="square-user"></svg><span>Персональная страница</span></button>
+  <button class="mi" role="menuitem" data-a="edit"><svg class="i" viewBox="0 0 24 24" data-i="sliders"></svg><span>Настроить главную</span></button>
+  <div class="dv" role="separator"></div>
+  <button class="mi" role="menuitem"><svg class="i" viewBox="0 0 24 24" data-i="log-out"></svg><span>Выйти</span></button>
+</div>
+<div class="menu up" id="langMenu" role="menu" style="width:200px">
+  <button class="mi" role="menuitemradio" aria-checked="true" data-lang="Русский"><span>Русский</span><svg class="i ck" viewBox="0 0 24 24" data-i="check"></svg></button>
+  <button class="mi" role="menuitemradio" aria-checked="false" data-lang="English"><span>English</span><svg class="i ck" viewBox="0 0 24 24" data-i="check"></svg></button>
+</div>
 <main class="content" id="app">
   <div class="head" id="head"></div>
   <div class="row" id="row" aria-label="Избранные сервисы"></div>
 </main>
 <div class="demo"><a href="../">Все макеты</a></div>
 <script>
-const I={
-'file-text':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M14 2c.317 0 .63.062.923.183.292.121.558.299.781.523l3.588 3.588c.225.223.403.489.525.782.121.293.183.607.183.924M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/>',
-'award':'<path d="M8.75 13.25 7.5 21.25 12 18.75l4.5 2.5-1.25-8M12 2.75a5.75 5.75 0 1 1 0 11.5 5.75 5.75 0 0 1 0-11.5Z"/>',
-'message-circle':'<path d="M8 12h.01M12 12h.01M16 12h.01M7.9 20.1a9 9 0 1 0-4-4L2.75 21.25 7.9 20.1Z"/>',
-'network':'<path d="M12 7.25v5M5.25 16.75v-2.5a1 1 0 0 1 1-1h11.5a1 1 0 0 1 1 1v2.5M10.75 2.75h2.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1ZM4 16.75h2.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1ZM17.5 16.75H20a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1Z"/>',
-'files':'<path d="M19.75 7.75l-5-5h-4.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-8.5ZM14.75 2.75v5h5M4.75 7.25v12.5a1.5 1.5 0 0 0 1.5 1.5h9"/>',
-'library-big':'<path d="M7 3v18M4 3h6c.55 0 1 .45 1 1v16c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1ZM20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6l5.5 15.2Z"/>',
-'lightbulb':'<path d="M10 20.75h4M9 17.25V16c0-1.2-.6-2-1.45-2.85a6.25 6.25 0 1 1 8.9 0C15.6 14 15 14.8 15 16v1.25H9Z"/>',
-'chart-bars':'<path d="M5 13.25h1c.69 0 1.25.56 1.25 1.25v5c0 .69-.56 1.25-1.25 1.25H5c-.69 0-1.25-.56-1.25-1.25v-5c0-.69.56-1.25 1.25-1.25ZM11.5 8.25h1c.69 0 1.25.56 1.25 1.25v10c0 .69-.56 1.25-1.25 1.25h-1c-.69 0-1.25-.56-1.25-1.25v-10c0-.69.56-1.25 1.25-1.25ZM18 3.25h1c.69 0 1.25.56 1.25 1.25v15c0 .69-.56 1.25-1.25 1.25h-1c-.69 0-1.25-.56-1.25-1.25v-15c0-.69.56-1.25 1.25-1.25Z"/>',
-'rotate-ccw':'<path d="M3.75 12a8.25 8.25 0 1 0 2.4-5.8L3.75 8.5M8.5 8.5H3.75V3.75"/>',
-'plus':'<path d="M5 12h14M12 5v14"/>',
-'trash':'<path d="M3.75 6.25h16.5M9 6.25v-2a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5v2M5.75 6.25l1 13.5a1.75 1.75 0 0 0 1.75 1.5h7a1.75 1.75 0 0 0 1.75-1.5l1-13.5M10 10.5V17M14 10.5V17"/>',
-'sliders':'<path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/>'
-};
-const svg=(n,c='#141416')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const I={"file-text": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M14 2c.317 0 .63.062.923.183.292.121.558.299.781.523l3.588 3.588c.225.223.403.489.525.782.121.293.183.607.183.924M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8\"/>", "award": "<path d=\"M8.75 13.25 7.5 21.25 12 18.75l4.5 2.5-1.25-8M12 2.75a5.75 5.75 0 1 1 0 11.5 5.75 5.75 0 0 1 0-11.5Z\"/>", "message-circle": "<path d=\"M8 12h.01M12 12h.01M16 12h.01M7.9 20.1a9 9 0 1 0-4-4L2.75 21.25 7.9 20.1Z\"/>", "network": "<path d=\"M12 7.25v5M5.25 16.75v-2.5a1 1 0 0 1 1-1h11.5a1 1 0 0 1 1 1v2.5M10.75 2.75h2.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1ZM4 16.75h2.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1ZM17.5 16.75H20a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1Z\"/>", "files": "<path d=\"M19.75 7.75l-5-5h-4.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-8.5ZM14.75 2.75v5h5M4.75 7.25v12.5a1.5 1.5 0 0 0 1.5 1.5h9\"/>", "library-big": "<path d=\"M7 3v18M4 3h6c.55 0 1 .45 1 1v16c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1ZM20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6l5.5 15.2Z\"/>", "lightbulb": "<path d=\"M10 20.75h4M9 17.25V16c0-1.2-.6-2-1.45-2.85a6.25 6.25 0 1 1 8.9 0C15.6 14 15 14.8 15 16v1.25H9Z\"/>", "chart-bars": "<path d=\"M5 13.25h1c.69 0 1.25.56 1.25 1.25v5c0 .69-.56 1.25-1.25 1.25H5c-.69 0-1.25-.56-1.25-1.25v-5c0-.69.56-1.25 1.25-1.25ZM11.5 8.25h1c.69 0 1.25.56 1.25 1.25v10c0 .69-.56 1.25-1.25 1.25h-1c-.69 0-1.25-.56-1.25-1.25v-10c0-.69.56-1.25 1.25-1.25ZM18 3.25h1c.69 0 1.25.56 1.25 1.25v15c0 .69-.56 1.25-1.25 1.25h-1c-.69 0-1.25-.56-1.25-1.25v-15c0-.69.56-1.25 1.25-1.25Z\"/>", "rotate-ccw": "<path d=\"M3.75 12a8.25 8.25 0 1 0 2.4-5.8L3.75 8.5M8.5 8.5H3.75V3.75\"/>", "plus": "<path d=\"M5 12h14M12 5v14\"/>", "trash": "<path d=\"M3.75 6.25h16.5M9 6.25v-2a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5v2M5.75 6.25l1 13.5a1.75 1.75 0 0 0 1.75 1.5h7a1.75 1.75 0 0 0 1.75-1.5l1-13.5M10 10.5V17M14 10.5V17\"/>", "sliders": "<path d=\"M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3\"/>", "bell": "<path d=\"M9.75 20.75C9.95471 21.1727 10.2743 21.5291 10.6723 21.7786C11.0702 22.028 11.5304 22.1603 12 22.1603C12.4696 22.1603 12.9298 22.028 13.3277 21.7786C13.7257 21.5291 14.0453 21.1727 14.25 20.75M6 16.75V10.5C6 8.9087 6.63214 7.38258 7.75736 6.25736C8.88258 5.13214 10.4087 4.5 12 4.5C13.5913 4.5 15.1174 5.13214 16.2426 6.25736C17.3679 7.38258 18 8.9087 18 10.5V16.75L19.75 18.5H4.25L6 16.75Z\"/>", "house": "<path d=\"M9.5 20.75V14.5H14.5V20.75M3.75 10.25L12 3.25L20.25 10.25V19.25C20.25 19.6478 20.092 20.0294 19.8107 20.3107C19.5294 20.592 19.1478 20.75 18.75 20.75H5.25C4.85218 20.75 4.47064 20.592 4.18934 20.3107C3.90804 20.0294 3.75 19.6478 3.75 19.25V10.25Z\"/>", "newspaper": "<path d=\"M16 8V4H5C4.45 4 4 4.45 4 5V18C4 19.1 4.9 20 6 20H18M16 8V18C16 19.1 16.9 20 18 20M16 8H20V18C20 19.1 19.1 20 18 20M7.5 8H12.5M7.5 12H12.5M7.5 16H12.5\"/>", "search": "<path d=\"M21 21L16.66 16.66M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z\"/>", "grid": "<path d=\"M4 3H9C9.55228 3 10 3.44772 10 4V9C10 9.55228 9.55228 10 9 10H4C3.44772 10 3 9.55228 3 9V4C3 3.44772 3.44772 3 4 3ZM15 3H20C20.5523 3 21 3.44772 21 4V9C21 9.55228 20.5523 10 20 10H15C14.4477 10 14 9.55228 14 9V4C14 3.44772 14.4477 3 15 3ZM15 14H20C20.5523 14 21 14.4477 21 15V20C21 20.5523 20.5523 21 20 21H15C14.4477 21 14 20.5523 14 20V15C14 14.4477 14.4477 14 15 14ZM4 14H9C9.55228 14 10 14.4477 10 15V20C10 20.5523 9.55228 21 9 21H4C3.44772 21 3 20.5523 3 20V15C3 14.4477 3.44772 14 4 14Z\"/>", "briefcase": "<path d=\"M8.5 6.75V5C8.5 4.46957 8.71071 3.96086 9.08579 3.58579C9.46086 3.21071 9.96957 3 10.5 3H13.5C14.0304 3 14.5391 3.21071 14.9142 3.58579C15.2893 3.96086 15.5 4.46957 15.5 5V6.75M2.75 12.25C8.5 14.5 15.5 14.5 21.25 12.25M12 12.75V14.25M5.25 6.75H18.75C19.413 6.75 20.0489 7.01339 20.5178 7.48223C20.9866 7.95107 21.25 8.58696 21.25 9.25V17.75C21.25 18.413 20.9866 19.0489 20.5178 19.5178C20.0489 19.9866 19.413 20.25 18.75 20.25H5.25C4.58696 20.25 3.95107 19.9866 3.48223 19.5178C3.01339 19.0489 2.75 18.413 2.75 17.75V9.25C2.75 8.58696 3.01339 7.95107 3.48223 7.48223C3.95107 7.01339 4.58696 6.75 5.25 6.75Z\"/>", "chevron-down": "<path d=\"M6 9L12 15L18 9\"/>", "id-card": "<path d=\"M13.0003 19C13.0003 17.9391 12.5789 16.9217 11.8287 16.1716C11.0786 15.4214 10.0612 15 9.00031 15C7.93944 15 6.92202 15.4214 6.17188 16.1716C5.42173 16.9217 5.00031 17.9391 5.00031 19\"/><path d=\"M15.9997 10H17.9997\"/><path d=\"M15.9997 14H17.9997\"/><path d=\"M12 12C12 13.6569 10.6569 15 9 15C7.34315 15 6 13.6569 6 12C6 10.3431 7.34315 9 9 9C10.6569 9 12 10.3431 12 12Z\"/><path d=\"M4.00031 5H20.0003C21.1049 5 22.0003 5.89543 22.0003 7V17C22.0003 18.1046 21.1049 19 20.0003 19H4.00031C2.89574 19 2.00031 18.1046 2.00031 17V7C2.00031 5.89543 2.89574 5 4.00031 5Z\"/>", "house-door": "<path d=\"M15 21V13C15 12.45 14.55 12 14 12H10C9.45 12 9 12.45 9 13V21M3 10C3 9.4 3.26 8.85 3.71 8.47L10.71 2.47C11.45 1.84 12.55 1.84 13.29 2.47L20.29 8.47C20.74 8.85 21 9.4 21 10V19C21 20.1 20.1 21 19 21H5C3.9 21 3 20.1 3 19V10Z\"/>", "globe": "<path d=\"M12 2.75C17.1 2.75 21.25 6.9 21.25 12M12 2.75C6.9 2.75 2.75 6.9 2.75 12M12 2.75C14.5 5.2 15.75 8.5 15.75 12M12 2.75C9.5 5.2 8.25 8.5 8.25 12M21.25 12C21.25 17.1 17.1 21.25 12 21.25M21.25 12H15.75M12 21.25C6.9 21.25 2.75 17.1 2.75 12M12 21.25C14.5 18.8 15.75 15.5 15.75 12M12 21.25C9.5 18.8 8.25 15.5 8.25 12M2.75 12H8.25M8.25 12H15.75\"/>", "sun": "<path d=\"M12 2.5V4.5M12 19.5V21.5M2.5 12H4.5M19.5 12H21.5M5.3 5.3L6.7 6.7M17.3 17.3L18.7 18.7M5.3 18.7L6.7 17.3M17.3 6.7L18.7 5.3M12 8C14.2 8 16 9.8 16 12C16 14.2 14.2 16 12 16C9.8 16 8 14.2 8 12C8 9.8 9.8 8 12 8Z\"/>", "moon": "<path d=\"M20.5 13.5C19.5 17.8 15.6 21 11 20.5C6.80003 20 3.50003 16.7 3.20003 12.5C2.90003 8.3 5.80003 4.6 9.80003 3.5C8.90003 8.9 14.2 14.9 20.5 13.5Z\"/>", "user": "<path d=\"M4.75 21C4.75 19.0772 5.51384 17.2331 6.87348 15.8735C8.23311 14.5138 10.0772 13.75 12 13.75C13.9228 13.75 15.7669 14.5138 17.1265 15.8735C18.4862 17.2331 19.25 19.0772 19.25 21M12 3.25C13.1272 3.25 14.2082 3.69777 15.0052 4.4948C15.8022 5.29183 16.25 6.37283 16.25 7.5C16.25 8.62717 15.8022 9.70817 15.0052 10.5052C14.2082 11.3022 13.1272 11.75 12 11.75C10.8728 11.75 9.79183 11.3022 8.9948 10.5052C8.19777 9.70817 7.75 8.62717 7.75 7.5C7.75 6.37283 8.19777 5.29183 8.9948 4.4948C9.79183 3.69777 10.8728 3.25 12 3.25Z\"/>", "square-user": "<path d=\"M18 21C18 19.4087 17.3679 17.8826 16.2426 16.7574C15.1174 15.6321 13.5913 15 12 15M12 15C10.4087 15 8.88258 15.6321 7.75736 16.7574C6.63214 17.8826 6 19.4087 6 21M12 15C10.9391 15 9.92172 14.5786 9.17157 13.8284C8.42143 13.0783 8 12.0609 8 11C8 9.93913 8.42143 8.92172 9.17157 8.17157C9.92172 7.42143 10.9391 7 12 7C13.0609 7 14.0783 7.42143 14.8284 8.17157C15.5786 8.92172 16 9.93913 16 11C16 12.0609 15.5786 13.0783 14.8284 13.8284C14.0783 14.5786 13.0609 15 12 15ZM5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3Z\"/>", "log-out": "<path d=\"M9.5 20.25H5.75C4.65 20.25 3.75 19.35 3.75 18.25V5.75C3.75 4.65 4.65 3.75 5.75 3.75H9.5M15.75 7.75L20 12L15.75 16.25M20 12H9.5\"/>", "check": "<path d=\"M20 6L9 17L4 12\"/>", "wallet": "<path d=\"M19 7V4C19 3.73478 18.8946 3.48043 18.7071 3.29289C18.5196 3.10536 18.2652 3 18 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5C3 5.53043 3.21071 6.03914 3.58579 6.41421C3.96086 6.78929 4.46957 7 5 7H19ZM19 7H20C20.2652 7 20.5196 7.10536 20.7071 7.29289C20.8946 7.48043 21 7.73478 21 8V12M21 12H18C17.4696 12 16.9609 12.2107 16.5858 12.5858C16.2107 12.9609 16 13.4696 16 14C16 14.5304 16.2107 15.0391 16.5858 15.4142C16.9609 15.7893 17.4696 16 18 16H21C21.2652 16 21.5196 15.8946 21.7071 15.7071C21.8946 15.5196 22 15.2652 22 15V13C22 12.7348 21.8946 12.4804 21.7071 12.2929C21.5196 12.1054 21.2652 12 21 12Z\"/><path d=\"M3 5V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H20C20.2652 21 20.5196 20.8946 20.7071 20.7071C20.8946 20.5196 21 20.2652 21 20V16\"/>", "rocket": "<path d=\"M12 15V20C12 20 15.03 19.45 16 18C17.08 16.38 16 13 16 13\"/><path d=\"M4.4997 16.5C2.9997 17.76 2.4997 21.5 2.4997 21.5C2.4997 21.5 6.2397 21 7.4997 19.5C8.2097 18.66 8.1997 17.37 7.4097 16.59C7.02101 16.219 6.509 16.0047 5.97193 15.988C5.43486 15.9714 4.91058 16.1538 4.4997 16.5Z\"/><path d=\"M9 12C9.53214 10.6194 10.2022 9.29607 11 8.05C12.1652 6.18699 13.7876 4.65305 15.713 3.5941C17.6384 2.53514 19.8027 1.98637 22 2C22 4.72 21.22 9.5 16 13C14.7367 13.7984 13.3967 14.4684 12 15L9 12Z\"/><path d=\"M8.9997 12H3.9997C3.9997 12 4.5497 8.96999 5.9997 7.99999C7.6197 6.91999 10.9997 8.04999 10.9997 8.04999\"/>", "graduation-cap": "<path d=\"M21.75 9.5L12 14.25L2.25 9.5L12 4.75L21.75 9.5ZM21.75 9.5V14.5M6.25 11.6V16C9.5 18.75 14.5 18.75 17.75 16V11.6\"/>", "flask-conical": "<path d=\"M14.0002 2V8C14 8.33548 14.0843 8.66561 14.2452 8.96L19.7552 19.04C19.9218 19.3446 20.0063 19.6874 20.0003 20.0345C19.9943 20.3817 19.8981 20.7213 19.721 21.02C19.5439 21.3187 19.2921 21.5661 18.9904 21.7379C18.6886 21.9098 18.3474 22.0001 18.0002 22H6.00016C5.65294 22.0001 5.31167 21.9098 5.00995 21.7379C4.70822 21.5661 4.45643 21.3187 4.27935 21.02C4.10226 20.7213 4.00599 20.3817 3.99999 20.0345C3.994 19.6874 4.07849 19.3446 4.24516 19.04L9.75516 8.96C9.91605 8.66561 10.0003 8.33548 10.0002 8V2\"/><path d=\"M6.45343 15H17.5474\"/><path d=\"M8.49969 2H15.4997\"/>", "monitor-smartphone": "<path d=\"M18.0003 8V6C18.0003 5.46957 17.7896 4.96086 17.4145 4.58579C17.0394 4.21071 16.5307 4 16.0003 4H4.00031C3.46987 4 2.96116 4.21071 2.58609 4.58579C2.21102 4.96086 2.00031 5.46957 2.00031 6V13C2.00031 13.5304 2.21102 14.0391 2.58609 14.4142C2.96116 14.7893 3.46987 15 4.00031 15H12.0003\"/><path d=\"M9.99969 19V15.04V18.19\"/><path d=\"M6.99969 19H11.9997\"/><path d=\"M17.9997 12H19.9997C21.1043 12 21.9997 12.8954 21.9997 14V20C21.9997 21.1046 21.1043 22 19.9997 22H17.9997C16.8951 22 15.9997 21.1046 15.9997 20V14C15.9997 12.8954 16.8951 12 17.9997 12Z\"/>"};
+const svg=n=>`<svg class="i" viewBox="0 0 24 24">${I[n]}</svg>`;
+document.querySelectorAll('svg[data-i]').forEach(s=>{s.innerHTML=I[s.dataset.i]});
 const S={
-'Документооборот':['file-text','#ffeadf','#ae4c00'],
-'Рейтинг НПР':['award','#e9f3da','#567202'],
-'Корпоративная почта':['message-circle','#fee7f2','#b13a80'],
-'Оргструктура':['network','#fee9e8','#bd3743'],
-'Заказ документов':['files','#d5f6f6','#067676'],
-'Библиотека':['library-big','#eaedfe','#595bcc'],
-'Центр интеллектуальной собственности УрФУ':['lightbulb','#f3eaff','#864ebc'],
-'Система стимулирования НПР':['chart-bars','#e9f3da','#567202'],
-'Центр трансфера технологий УрФУ':['rotate-ccw','#f3eaff','#864ebc']
+'Документооборот':['file-text','corporate'],
+'Рейтинг НПР':['award','indicators'],
+'Корпоративная почта':['message-circle','it'],
+'Оргструктура':['network','hr'],
+'Заказ документов':['files','finance'],
+'Библиотека':['library-big','library'],
+'Центр интеллектуальной собственности УрФУ':['lightbulb','innovation'],
+'Система стимулирования НПР':['chart-bars','indicators'],
+'Центр трансфера технологий УрФУ':['rotate-ccw','innovation']
 };
-
+/* ---------- Sidebar ---------- */
+const CATS=[
+['corporate','Корпоративные','briefcase',['Приоритет 2030','Генерация опросов','Документооборот','Должностные инструкции','Заседания коллегиальных органов','Каталог','Контакты','Корпоративная почта','ЛК Проживающего','Новости','Оргструктура','Отпуск сотрудников','Приглашение студентов на практику','Профиль','Рассылка уведомлений студентам','Сведения о вакцинации','Служба техподдержки','Транспортная заявка','Управление проектами','Электронный аудит']],
+['finance','Финансы','wallet',['Финансы']],
+['innovation','Инновации','rocket',['Акселератор УрФУ','Интеллектуальная собственность','Новости','Платформа университетского технологического предпринимательства','Стартап как диплом','Стартап-студия УрФУ','Центр интеллектуальной собственности УрФУ','Центр трансфера технологий УрФУ']],
+['indicators','Мои показатели','award',['Система стимулирования НПР','Эффективный контракт высших достижений']],
+['hr','Кадры','id-card',['Заказ документов, подтверждающих трудовую деятельность','Реестр заказов кадровых документов']],
+['study','Учёба','graduation-cap',['БРС','Доп. образование','Общий рейтинг','Рабочие программы','Внеучебный рейтинг','Гиперметод','eLearn','Портфель программ']],
+['campus','Кампус','house-door',[]],
+['science','Наука','flask-conical',['Pure','Доступ к научным ресурсам','Заявка на оказание услуг ЦКП','Портфолио аспиранта','Премия «Молодость. Наука»','Управление аспирантами','Управление публикационной активностью','Управление учетом научных достижений','Учет научных достижений','Учет оборудования']],
+['it','ИТ-сервисы','monitor-smartphone',['Office 365','Wi-Fi','Антивирус','Запрос в техническую поддержку','Имперсонация','Общие папки подразделений и папки обмена данными','Получение лицензионного ПО','Реестр доменных имен','Сервис видео-конференций BigBlueButton','Создание почтового ящика','Управление паспортизацией информационных систем и сервисов','Учет изменений ИС','Учет использования лицензионного ПО УрФУ','Учетная запись AD']],
+['library','Библиотека','library-big',['Антиплагиат','Виртуальная справка библиотеки','Заключение о возможности опубликования','Периодические издания','Подписка на электронные ресурсы и базы данных','Электронная библиотека']]
+];
+const sbs=document.getElementById('sbs'),items=document.getElementById('items'),q=document.getElementById('q'),navEl=document.getElementById('nav');
+let openCat=null,current={nav:'home'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hl=(s,t)=>{if(!t)return esc(s);const i=s.toLowerCase().indexOf(t);return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+t.length))+'</mark>'+esc(s.slice(i+t.length))};
+function renderItems(){
+  const t=q.value.trim().toLowerCase();
+  let h=t?'':`<a class="it" href="#" data-nav="all"${current.nav==='all'?' aria-current="page"':''}>${svg('grid')}Все сервисы</a>`;
+  let found=0;
+  for(const [k,name,ic,list] of CATS){
+    const subs=t?list.filter(s=>s.toLowerCase().includes(t)):list;
+    if(t&&!subs.length)continue;found+=subs.length;
+    const open=t?true:openCat===k;
+    h+=`<div class="cat${open?' open':''}" data-cat="${k}"><button class="cat-h" aria-expanded="${open}"${list.length?'':' aria-disabled="true"'}><span class="ct" style="background:var(--svc-${k}-bg);color:var(--svc-${k}-ic)">${svg(ic)}</span><span class="lbl">${name}</span>${list.length?`<span class="chev">${svg('chevron-down')}</span>`:''}</button>`
+     +(list.length?`<div class="cat-b"><div><div class="list"><span class="rail"></span><div class="subs">${subs.map(s=>`<button class="sub" data-sub="${esc(s)}" data-c="${k}"${current.sub===s&&current.cat===k?' aria-current="page"':''}${open?'':' tabindex="-1"'}>${hl(s,t)}</button>`).join('')}</div></div></div></div>`:'')+`</div>`;
+  }
+  if(t&&!found)h+=`<div class="empty">Ничего не нашлось</div>`;
+  items.innerHTML=h;
+}
+function setNav(){navEl.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',current.nav===a.dataset.nav));navEl.querySelectorAll('[aria-current]').forEach(a=>a.setAttribute('aria-current','page'))}
+function toggleCat(k){
+  const prev=items.querySelector('.cat.open');const el=items.querySelector(`[data-cat="${k}"]`);
+  if(prev&&prev!==el){prev.classList.remove('open');prev.querySelector('.cat-h').setAttribute('aria-expanded','false');prev.querySelectorAll('.sub').forEach(b=>b.tabIndex=-1)}
+  const open=!el.classList.contains('open');el.classList.toggle('open',open);el.querySelector('.cat-h').setAttribute('aria-expanded',open);
+  el.querySelectorAll('.sub').forEach(b=>b.tabIndex=open?0:-1);openCat=open?k:null;
+  if(open)setTimeout(()=>{const r=el.getBoundingClientRect(),sr=sbs.getBoundingClientRect();if(r.bottom>sr.bottom)sbs.scrollBy({top:Math.min(r.bottom-sr.bottom+12,r.top-sr.top-56),behavior:'smooth'})},260);
+}
+items.addEventListener('click',e=>{
+  const h=e.target.closest('.cat-h');if(h){if(!h.hasAttribute('aria-disabled')&&!q.value.trim())toggleCat(h.parentElement.dataset.cat);return}
+  const s=e.target.closest('.sub');if(s){current={nav:null,sub:s.dataset.sub,cat:s.dataset.c};openCat=s.dataset.c;
+    if(q.value.trim()){q.value='';renderItems()}else{items.querySelectorAll('.sub[aria-current]').forEach(b=>b.removeAttribute('aria-current'));s.setAttribute('aria-current','page')}setNav();return}
+  const a=e.target.closest('[data-nav]');if(a){e.preventDefault();current={nav:a.dataset.nav};setNav();renderItems()}
+});
+navEl.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();current={nav:a.dataset.nav};setNav();renderItems()});
+q.addEventListener('input',()=>{renderItems();sbs.scrollTop=Math.min(sbs.scrollTop,items.offsetTop-sbs.offsetTop-8)});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';renderItems();q.blur()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}
+  if(e.key==='Escape')closeMenus(true);
+});
+/* menus */
+const profile=document.getElementById('profile'),pm=document.getElementById('profileMenu'),lang=document.getElementById('lang'),lm=document.getElementById('langMenu');
+let openMenu=null;
+function closeMenus(focus){if(!openMenu)return;const [b,m]=openMenu;m.classList.remove('show');b.setAttribute('aria-expanded','false');if(focus)b.focus();openMenu=null}
+function toggleMenu(b,m,place){const was=openMenu&&openMenu[1]===m;closeMenus();if(was)return;place&&place();m.classList.add('show');b.setAttribute('aria-expanded','true');openMenu=[b,m];m.querySelector('.mi').focus({preventScroll:true})}
+profile.addEventListener('click',e=>{e.stopPropagation();toggleMenu(profile,pm)});
+lang.addEventListener('click',e=>{e.stopPropagation();toggleMenu(lang,lm,()=>{const r=lang.getBoundingClientRect();lm.style.left=r.left+'px';lm.style.top=(r.top-8-88)+'px'})});
+document.addEventListener('click',e=>{if(openMenu&&!openMenu[1].contains(e.target))closeMenus()});
+sbs.addEventListener('scroll',()=>{if(openMenu&&openMenu[1]===lm)closeMenus()});
+[pm,lm].forEach(m=>m.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const b=[...m.querySelectorAll('.mi')],i=b.indexOf(document.activeElement);b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()}));
+pm.addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;closeMenus();if(b.dataset.a==='edit'&&!edit){startEdit()}});
+lm.addEventListener('click',e=>{const b=e.target.closest('.mi');if(!b)return;lm.querySelectorAll('.mi').forEach(x=>x.setAttribute('aria-checked',x===b));document.getElementById('langLabel').textContent=b.dataset.lang;localStorage.setItem('urfu-lk-lang',b.dataset.lang);closeMenus(true)});
+/* theme */
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t));localStorage.setItem('urfu-lk-theme',t)}
+document.querySelector('.theme').addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)});
+setTheme(localStorage.getItem('urfu-lk-theme')||'light');
+{const l=localStorage.getItem('urfu-lk-lang');if(l){const b=lm.querySelector(`[data-lang="${l}"]`);if(b)b.click(),closeMenus()}}
+renderItems();
+/* ---------- Home ---------- */
 const POOL=['Документооборот','Рейтинг НПР','Корпоративная почта','Оргструктура','Заказ документов','Библиотека','Система стимулирования НПР','Центр интеллектуальной собственности УрФУ','Центр трансфера технологий УрФУ'];
 const DEF=POOL.slice(0,5),MAX=6,KEY='urfu-lk-fav';
 let fav=JSON.parse(localStorage.getItem(KEY)||'null')||DEF.slice();let edit=false,before=null;
@@ -105,9 +292,9 @@ function renderHead(){
     :`<div class="t"><span class="hi">Добрый вечер, Василий</span><h1>Вторник, 13 октября</h1></div><div class="actions"><button class="btn sec" data-a="edit">${svg('sliders')}Настроить</button></div>`;
 }
 function tileEl(name){
-  const [ic,bg,fg]=S[name];const d=document.createElement('div');
+  const [ic,c]=S[name];const d=document.createElement('div');
   d.className='tile'+(edit?' dash':'');d.dataset.name=name;d.tabIndex=0;d.setAttribute('role',edit?'listitem':'link');
-  d.innerHTML=`<span class="ic" style="background:${bg}">${svg(ic,fg)}</span><span class="lb" title="${name}">${name}</span><button class="rm" aria-label="Убрать «${name}» из избранного">${svg('trash')}</button>`;
+  d.innerHTML=`<span class="ic" style="background:var(--svc-${c}-bg);color:var(--svc-${c}-ic)">${svg(ic)}</span><span class="lb" title="${name}">${name}</span><button class="rm" aria-label="Убрать «${name}» из избранного">${svg('trash')}</button>`;
   return d;
 }
 function addEl(){const d=document.createElement('button');d.className='add dash';d.setAttribute('aria-label','Добавить сервис');d.innerHTML=svg('plus');return d}
@@ -115,6 +302,7 @@ function renderRow(){
   row.innerHTML='';fav.forEach(n=>row.appendChild(tileEl(n)));
   if(fav.length<MAX)row.appendChild(addEl());
 }
+function startEdit(){before=fav.slice();edit=true;render()}
 function render(){app.classList.toggle('edit',edit);renderHead();renderRow()}
 function flip(mutate){
   const b=new Map([...row.children].map(e=>[e,e.getBoundingClientRect().left]));mutate();
@@ -135,7 +323,7 @@ async function removeTile(t){
   await new Promise(r=>setTimeout(r,200));flip(()=>{t.remove();syncAdd()});
 }
 head.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
-  if(a==='edit'){before=fav.slice();edit=true;render()}
+  if(a==='edit'){startEdit()}
   else if(a==='done'){edit=false;render()}
   else if(a==='reset'){fav=DEF.slice();save();render()}
 });
