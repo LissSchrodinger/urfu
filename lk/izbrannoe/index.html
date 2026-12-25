@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ЛК сотрудника: избранное на главной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg-primary:#f3f4f6;--surface-primary:#fff;--surface-sunken:#ececf0;--surface-hover:rgba(20,20,22,.08);--surface-hover-subtle:rgba(20,20,22,.04);
+  --text-primary:#141416;--text-secondary:#2f2f37;--text-tertiary:#6a6a72;--border-primary:#e3e3e7;--border-focus:#141416;
+  --bg-secondary:#ececf0;--bg-secondary-hover:#e3e3e7;--accent-button:#141416;--accent-button-hover:#232329;
+  --shadow-s:0 1px 4px rgba(20,20,23,.08);--shadow-hover:0 6px 24px rgba(20,20,23,.08);--shadow-l:0 28px 70px -12px rgba(20,20,23,.3),0 6px 18px -6px rgba(20,20,23,.12);
+  --section:#dadde5;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--section);color:var(--text-primary);-webkit-font-smoothing:antialiased}
+.page{padding:48px 48px 96px;max-width:3040px;margin:0 auto}
+.top{display:flex;align-items:baseline;gap:24px;margin:0 0 40px}
+.top a{color:var(--text-tertiary);text-decoration:none;font-size:14px;line-height:20px}
+.top a:hover{color:var(--text-primary)}
+.top h1{margin:0;font-size:28px;line-height:36px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr));gap:64px 48px}
+.case{display:flex;flex-direction:column;gap:32px;min-width:0}
+.label{background:#141416;color:#fff;border-radius:16px;padding:24px 32px 28px;display:flex;flex-direction:column;gap:8px}
+.label small{font-size:12px;line-height:16px;font-weight:500;color:rgba(255,255,255,.64)}
+.label b{font-size:28px;line-height:36px;font-weight:600}
+.browser{background:var(--bg-primary);border-radius:12px;box-shadow:var(--shadow-s);overflow:hidden;position:relative}
+.fit{position:relative;width:100%}
+.stage{position:absolute;left:0;top:0;width:1440px;height:989px;transform-origin:0 0}
+/* browser toolbar */
+.tb{height:89px;background:var(--surface-sunken);position:relative}
+.tabs{height:42px;position:relative}
+.dots{position:absolute;left:16px;top:18px;display:flex;gap:8px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.tab{position:absolute;left:84px;top:8px;width:240px;height:34px;background:var(--surface-primary);border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;line-height:18px;font-weight:500}
+.tab .fav{width:16px;height:16px;flex:none}
+.tab span{flex:1}
+.tab svg.x{width:14px;height:14px}
+.newtab{position:absolute;left:340px;top:16px;width:16px;height:16px}
+.addr{position:absolute;left:0;top:42px;width:1440px;height:47px;background:var(--surface-primary);border-bottom:1px solid var(--border-primary);display:flex;align-items:center;gap:12px;padding:0 16px}
+.addr svg{width:16px;height:16px;flex:none}
+.url{flex:1;height:30px;background:var(--surface-sunken);border-radius:999px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;line-height:18px}
+.url svg{width:14px;height:14px}
+.muted path{stroke:#6a6a72}
+/* screen */
+.screen{position:relative;width:1440px;height:900px;background:var(--bg-primary)}
+.sidebar{position:absolute;left:16px;top:16px;width:272px;height:868px}
+.content{position:absolute;left:320px;top:40px;width:1088px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;height:76px}
+.head .t{display:flex;flex-direction:column;gap:4px}
+.head .hi{font-size:16px;line-height:24px;color:var(--text-secondary)}
+.head h2{margin:0;font-size:28px;line-height:36px;font-weight:600}
+.head.edit .t{gap:4px}
+.head.edit .t .hi{order:2}
+.actions{display:flex;gap:8px;margin-top:24px}
+.btn{height:40px;border-radius:12px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;font:600 14px/20px Montserrat,sans-serif;border:0;background:none;color:var(--text-primary);transition:background .15s ease-out}
+.btn svg{width:20px;height:20px}
+.btn.sec{background:var(--bg-secondary)}.btn.sec:hover{background:var(--bg-secondary-hover)}
+.btn.gh:hover{background:var(--surface-hover)}
+.btn.pri{background:var(--accent-button);color:#fff}.btn.pri:hover{background:var(--accent-button-hover)}
+.row{display:flex;gap:12px;height:128px;margin-top:12px;position:relative}
+.tile,.add,.slot{width:171px;height:128px;border-radius:20px;flex:none;position:relative}
+.tile{background:var(--surface-primary);padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:box-shadow .15s ease-out,background .15s ease-out;cursor:pointer}
+.tile:hover,.tile.h{box-shadow:var(--shadow-hover)}
+.tile.f{box-shadow:inset 0 0 0 2px var(--border-focus)}
+.tile.p{background:#ebebec}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.ic svg path{stroke:var(--fg)}
+.lb{font-size:14px;line-height:20px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dash{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='171' height='128'%3E%3Crect x='.5' y='.5' width='170' height='127' rx='19.5' fill='none' stroke='%23e3e3e7' stroke-dasharray='6 6'/%3E%3C/svg%3E")}
+.edit-mode .tile{box-shadow:none;cursor:grab}
+.edit-mode .tile.h{box-shadow:none}
+.rm{display:none;position:absolute;left:131px;top:8px;width:32px;height:32px;border-radius:12px;border:0;background:none;place-items:center;padding:0;cursor:pointer;transition:background .15s ease-out}
+.rm svg{width:20px;height:20px}
+.rm:hover,.rm.h{background:var(--surface-hover)}
+.edit-mode .rm{display:grid}
+.add{display:grid;place-items:center;transition:background .15s ease-out;cursor:pointer}
+.add svg{width:24px;height:24px}
+.add:hover,.add.h{background-color:var(--surface-hover-subtle)}
+.slot{background:var(--surface-sunken)}
+.lifted{position:absolute!important;z-index:5;box-shadow:var(--shadow-l)!important;transition:none}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:20;pointer-events:none;transform:translate(1500px,500px);will-change:transform}
+.cursor svg{width:22px;height:22px;transition:transform .12s ease-out;transform-origin:4px 3px}
+.cursor.down svg{transform:scale(.88)}
+.key{position:absolute;left:320px;top:200px;margin-top:24px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--text-tertiary);opacity:0;transition:opacity .2s}
+.key kbd{font:600 13px/18px Montserrat,sans-serif;color:var(--text-primary);background:var(--surface-primary);border:1px solid var(--border-primary);border-bottom-width:2px;border-radius:8px;padding:4px 10px}
+.key.on{opacity:1}
+.key.on kbd{animation:press .3s ease-out}
+@keyframes press{40%{transform:translateY(1px);border-bottom-width:1px}}
+.in{animation:tilein .35s ease-out both}
+@keyframes tilein{from{opacity:0;transform:scale(.92)}}
+.out{transition:opacity .2s ease-out,transform .2s ease-out;opacity:0;transform:scale(.92)}
+.hint{font-size:14px;line-height:20px;color:var(--text-tertiary);margin-top:16px}
+@media (max-width:700px){.page{padding:24px 16px 64px}.label{padding:16px 20px 20px}.label b{font-size:20px;line-height:28px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><a href="../../">← Все макеты</a><h1>ЛК сотрудника: избранное на главной</h1></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<template id="tpl">
+  <section class="case">
+    <div class="label"><small></small><b></b></div>
+    <div class="browser"><div class="fit"><div class="stage">
+      <div class="tb">
+        <div class="tabs">
+          <div class="dots"><i style="background:#d92d20"></i><i style="background:#f2c94c"></i><i style="background:#1e7d5b"></i></div>
+          <div class="tab"><svg class="fav" viewBox="0 0 32 32"><path d="M1.99744 3.80565C4.15884 3.80565 5.07324 5.31245 6.04314 6.93005L13.996 20.567C14.3701 21.2494 14.7407 22.0703 14.7303 22.8393C14.7026 24.8448 12.0978 25.5791 10.5391 25.6553C9.39954 25.7108 8.27034 25.444 7.25544 24.9868L6.62164 25.8008C6.99224 27.3733 8.44704 29.2853 10.449 29.2715C13.9267 29.2472 15.7521 26.0675 17.148 23.4766L19.7355 18.6793L12.2225 5.79385C11.5297 4.64045 12.6693 3.80225 13.8782 3.79525L14.1553 2.72845H2.27454L1.99744 3.79875V3.80565Z" fill="#141416"/><path d="M21.4538 2.72845H30.0025L29.73 3.80285C28.1573 3.83405 27.2542 4.55035 26.8182 5.54685H24.825C24.2645 4.45685 22.8631 3.83405 21.1658 3.80285L21.4538 2.72845Z" fill="#141416"/></svg><span>Личный кабинет</span><svg class="x" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6L18 18" stroke="#6a6a72" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <svg class="newtab" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M12 5V19" stroke="#6a6a72" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="addr">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5L5 12L12 19M5 12H19" stroke="#6a6a72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 5L5 12L12 19M5 12H19" stroke="#c9c9d0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12)"/></svg>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3.75 12C3.746 13.91 4.405 15.763 5.615 17.242C6.825 18.72 8.51 19.733 10.384 20.107C12.257 20.482 14.202 20.194 15.887 19.294C17.572 18.394 18.893 16.937 19.623 15.172C20.354 13.406 20.449 11.442 19.892 9.615C19.336 7.787 18.163 6.209 16.573 5.15C14.983 4.092 13.074 3.617 11.173 3.809C9.273 4 7.497 4.845 6.15 6.2L3.75 8.5M8.5 8.5H3.75V3.75" stroke="#6a6a72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="url"><svg viewBox="0 0 24 24" fill="none"><path d="M8 10.25V7a4 4 0 0 1 8 0v3.25M12 14.5V17M7.25 10.25h9.5a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-9.5a2.5 2.5 0 0 1-2.5-2.5v-6a2.5 2.5 0 0 1 2.5-2.5Z" stroke="#141416" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>my1.urfu.ru/#/</div>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.25" fill="#6a6a72"/><circle cx="12" cy="12" r="1.25" fill="#6a6a72"/><circle cx="12" cy="19" r="1.25" fill="#6a6a72"/></svg>
+        </div>
+      </div>
+      <div class="screen">
+        <img class="sidebar" src="sidebar.svg" alt="">
+        <div class="content"></div>
+        <div class="key"><kbd>Tab</kbd>переход по плиткам с клавиатуры</div>
+        <div class="cursor"><svg viewBox="0 0 24 24"><path d="M4 2.5L19.5 12.6L12.3 13.9L8.4 20.5L4 2.5Z" fill="#141416" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div></div></div>
+  </section>
+</template>
+
+<script>
+const I={
+'file-text':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M14 2c.317 0 .63.062.923.183.292.121.558.299.781.523l3.588 3.588c.225.223.403.489.525.782.121.293.183.607.183.924M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/>',
+'award':'<path d="M8.75 13.25 7.5 21.25 12 18.75l4.5 2.5-1.25-8M12 2.75a5.75 5.75 0 1 1 0 11.5 5.75 5.75 0 0 1 0-11.5Z"/>',
+'message-circle':'<path d="M8 12h.01M12 12h.01M16 12h.01M7.9 20.1a9 9 0 1 0-4-4L2.75 21.25 7.9 20.1Z"/>',
+'network':'<path d="M12 7.25v5M5.25 16.75v-2.5a1 1 0 0 1 1-1h11.5a1 1 0 0 1 1 1v2.5M10.75 2.75h2.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1ZM4 16.75h2.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1ZM17.5 16.75H20a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1Z"/>',
+'files':'<path d="M19.75 7.75l-5-5h-4.5a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-8.5ZM14.75 2.75v5h5M4.75 7.25v12.5a1.5 1.5 0 0 0 1.5 1.5h9"/>',
+'library-big':'<path d="M7 3v18M4 3h6c.55 0 1 .45 1 1v16c0 .55-.45 1-1 1H4c-.55 0-1-.45-1-1V4c0-.55.45-1 1-1ZM20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6l5.5 15.2Z"/>',
+'lightbulb':'<path d="M10 20.75h4M9 17.25V16c0-1.2-.6-2-1.45-2.85a6.25 6.25 0 1 1 8.9 0C15.6 14 15 14.8 15 16v1.25H9Z"/>',
+'chart-bars':'<path d="M5 13.25h1c.69 0 1.25.56 1.25 1.25v5c0 .69-.56 1.25-1.25 1.25H5c-.69 0-1.25-.56-1.25-1.25v-5c0-.69.56-1.25 1.25-1.25ZM11.5 8.25h1c.69 0 1.25.56 1.25 1.25v10c0 .69-.56 1.25-1.25 1.25h-1c-.69 0-1.25-.56-1.25-1.25v-10c0-.69.56-1.25 1.25-1.25ZM18 3.25h1c.69 0 1.25.56 1.25 1.25v15c0 .69-.56 1.25-1.25 1.25h-1c-.69 0-1.25-.56-1.25-1.25v-15c0-.69.56-1.25 1.25-1.25Z"/>',
+'rotate-ccw':'<path d="M3.75 12a8.25 8.25 0 1 0 2.4-5.8L3.75 8.5M8.5 8.5H3.75V3.75"/>',
+'plus':'<path d="M5 12h14M12 5v14"/>',
+'trash':'<path d="M3.75 6.25h16.5M9 6.25v-2a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5v2M5.75 6.25l1 13.5a1.75 1.75 0 0 0 1.75 1.5h7a1.75 1.75 0 0 0 1.75-1.5l1-13.5M10 10.5V17M14 10.5V17"/>',
+'sliders':'<path d="M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3"/>'
+};
+const svg=(n,c='#141416')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const S={
+'Документооборот':['file-text','#ffeadf','#ae4c00'],
+'Рейтинг НПР':['award','#e9f3da','#567202'],
+'Корпоративная почта':['message-circle','#fee7f2','#b13a80'],
+'Оргструктура':['network','#fee9e8','#bd3743'],
+'Заказ документов':['files','#d5f6f6','#067676'],
+'Библиотека':['library-big','#eaedfe','#595bcc'],
+'Центр интеллектуальной собственности УрФУ':['lightbulb','#f3eaff','#864ebc'],
+'Система стимулирования НПР':['chart-bars','#e9f3da','#567202'],
+'Центр трансфера технологий УрФУ':['rotate-ccw','#f3eaff','#864ebc']
+};
+const FIVE=['Документооборот','Рейтинг НПР','Корпоративная почта','Оргструктура','Заказ документов'];
+const LONG=['Центр интеллектуальной собственности УрФУ','Система стимулирования НПР','Центр трансфера технологий УрФУ','Документооборот','Рейтинг НПР'];
+
+function tileEl(name,edit){
+  const [ic,bg,fg]=S[name];const d=document.createElement('div');
+  d.className='tile'+(edit?' dash':'');d.dataset.name=name;d.tabIndex=0;
+  d.innerHTML=`<span class="ic" style="background:${bg};--fg:${fg}">${svg(ic,fg)}</span><span class="lb">${name}</span><button class="rm" aria-label="Убрать из избранного">${svg('trash')}</button>`;
+  return d;
+}
+function addEl(){const d=document.createElement('div');d.className='add dash';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label','Добавить сервис');d.innerHTML=svg('plus');return d}
+function headEl(edit){
+  const h=document.createElement('div');h.className='head'+(edit?' edit':'');
+  h.innerHTML=edit
+    ?`<div class="t"><span class="hi">Перетащите виджет, чтобы поменять порядок</span><h2>Настройка главной</h2></div><div class="actions"><button class="btn sec">${svg('plus')}Добавить виджет</button><button class="btn gh">${svg('rotate-ccw')}Сбросить</button><button class="btn pri">Готово</button></div>`
+    :`<div class="t"><span class="hi">Добрый вечер, Василий</span><h2>Вторник, 13 октября</h2></div><div class="actions" style="margin-top:24px"><button class="btn sec">${svg('sliders')}Настроить</button></div>`;
+  return h;
+}
+
+/* helpers */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function flip(row,mutate){
+  const els=[...row.children].filter(e=>!e.classList.contains('lifted'));
+  const before=new Map(els.map(e=>[e,e.getBoundingClientRect()]));
+  mutate();
+  const k=row.closest('.stage')._k||1;
+  [...row.children].forEach(e=>{const b=before.get(e);if(!b||e.classList.contains('lifted'))return;const a=e.getBoundingClientRect();const dx=(b.left-a.left)/k;if(dx){e.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'})}});
+}
+class Cur{
+  constructor(el,stage){this.el=el;this.stage=stage;this.x=1500;this.y=500}
+  pos(node,dx=0.5,dy=0.6){const s=this.el.parentElement.getBoundingClientRect(),r=node.getBoundingClientRect(),k=this.stage._k||1;return[(r.left-s.left+r.width*dx)/k,(r.top-s.top+r.height*dy)/k]}
+  async to(x,y,ms=600){const a=this.el.animate([{transform:`translate(${this.x}px,${this.y}px)`},{transform:`translate(${x}px,${y}px)`}],{duration:ms,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});this.x=x;this.y=y;await a.finished;this.el.style.transform=`translate(${x}px,${y}px)`;a.cancel()}
+  async at(node,ms,dx,dy){const [x,y]=this.pos(node,dx,dy);await this.to(x,y,ms)}
+  async click(){this.el.classList.add('down');await wait(140);this.el.classList.remove('down');await wait(80)}
+  async away(ms=600){await this.to(1500,560,ms)}
+}
+
+/* cases */
+const CASES=[
+ {l:'A. Полный ряд',t:'Пять сервисов и «Добавить»',items:FIVE,add:true,run:hoverRun},
+ {l:'B. Максимум',t:'Шесть сервисов, «Добавить» скрыта',items:[...FIVE,'Библиотека'],add:false,run:hoverRun},
+ {l:'C. Неполный ряд',t:'Два сервиса',items:FIVE.slice(0,2),add:true,run:addRun('Корпоративная почта')},
+ {l:'D. Пусто',t:'Ни одного сервиса',items:[],add:true,run:addRun('Документооборот')},
+ {l:'E. Длинные названия',t:'Две строки и многоточие',items:LONG,add:true,run:hoverRun},
+ {l:'F. Наведение и фокус',t:'Плитка под курсором и в фокусе с клавиатуры',items:FIVE,add:true,run:focusRun},
+ {l:'G. Режим настройки',t:'Удаление из избранного',items:FIVE,add:true,edit:true,run:deleteRun},
+ {l:'H. Режим настройки',t:'Перетаскивание',items:FIVE,add:true,edit:true,run:dragRun}
+];
+function build(row,c){row.innerHTML='';c.items.forEach(n=>row.appendChild(tileEl(n,c.edit)));if(c.add)row.appendChild(addEl())}
+
+async function hoverRun(ctx){
+  const {row,cur}=ctx;const els=[...row.children];
+  for(const e of els){await cur.at(e,520);e.classList.add('h');await wait(700);e.classList.remove('h')}
+  await cur.away();await wait(900);
+}
+function addRun(name){return async ctx=>{
+  const {row,cur,c}=ctx;
+  const add=row.querySelector('.add');await cur.at(add,700);add.classList.add('h');await wait(500);await cur.click();
+  const t=tileEl(name,false);t.classList.add('in');flip(row,()=>row.insertBefore(t,add));add.classList.remove('h');
+  await wait(400);await cur.at(t,450);t.classList.add('h');await wait(1200);t.classList.remove('h');await cur.away();await wait(1600);
+  t.classList.add('out');await wait(220);flip(row,()=>t.remove());await wait(900);
+}}
+async function focusRun(ctx){
+  const {row,cur,key}=ctx;const els=[...row.children];
+  await cur.at(els[1],600);els[1].classList.add('h');await wait(1100);els[1].classList.remove('h');await cur.away(500);
+  for(const e of els){key.classList.remove('on');void key.offsetWidth;key.classList.add('on');e.classList.add('f');await wait(800);e.classList.remove('f')}
+  key.classList.remove('on');await wait(900);
+}
+async function deleteRun(ctx){
+  const {row,cur,c}=ctx;const t=row.children[2];const rm=t.querySelector('.rm');
+  await cur.at(rm,700,.5,.55);rm.classList.add('h');await wait(450);await cur.click();rm.classList.remove('h');
+  t.classList.add('out');await wait(220);flip(row,()=>t.remove());await cur.away(700);await wait(1600);
+  const n=tileEl(c.items[2],true);n.classList.add('in');flip(row,()=>row.insertBefore(n,row.children[2]));await wait(1200);
+}
+async function dragRun(ctx){
+  const {row,cur,stage}=ctx;const t=row.children[1];
+  await cur.at(t,700,.45,.62);await wait(250);cur.el.classList.add('down');
+  // lift
+  const k=stage._k||1,rr=row.getBoundingClientRect(),tr=t.getBoundingClientRect();
+  const x0=(tr.left-rr.left)/k,y0=(tr.top-rr.top)/k;
+  const slot=document.createElement('div');slot.className='slot';
+  row.insertBefore(slot,t);t.classList.add('lifted');t.style.left=x0+'px';t.style.top=y0+'px';
+  t.animate([{transform:'none'},{transform:'translateY(-14px) rotate(-3deg)'}],{duration:180,fill:'forwards',easing:'ease-out'});
+  const [cx0,cy0]=[cur.x,cur.y];
+  const drag=async(steps,dx)=>{ // move tile + cursor together
+    const from=parseFloat(t.style.left);const to=from+dx;
+    const a=t.animate([{left:from+'px'},{left:to+'px'}],{duration:steps,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+    const b=cur.to(cur.x+dx,cur.y,steps);await Promise.all([a.finished,b]);t.style.left=to+'px';a.cancel();
+  };
+  await wait(250);
+  // over tile 2 -> swap slot
+  const right=()=>{let n=slot.nextElementSibling;while(n&&n.classList.contains('lifted'))n=n.nextElementSibling;if(n)row.insertBefore(slot,n.nextElementSibling)};
+  await drag(420,183);flip(row,right);
+  await drag(420,183);flip(row,right);
+  await wait(400);
+  // drop into slot
+  const sr=slot.getBoundingClientRect();const tx=(sr.left-rr.left)/k;
+  await drag(220,tx-parseFloat(t.style.left));
+  t.getAnimations().forEach(a=>a.cancel());t.classList.remove('lifted');t.style.left=t.style.top='';
+  row.replaceChild(t,slot);cur.el.classList.remove('down');
+  await wait(300);await cur.away(600);await wait(1400);
+}
+
+/* mount */
+const grid=document.getElementById('grid'),tpl=document.getElementById('tpl');
+const runs=[];
+CASES.forEach((c,i)=>{
+  const n=tpl.content.firstElementChild.cloneNode(true);
+  n.querySelector('small').textContent=c.l;n.querySelector('b').textContent=c.t;
+  const content=n.querySelector('.content');content.appendChild(headEl(c.edit));
+  const row=document.createElement('div');row.className='row';content.appendChild(row);
+  if(c.edit)n.querySelector('.screen').classList.add('edit-mode');
+  build(row,c);grid.appendChild(n);
+  const stage=n.querySelector('.stage'),fit=n.querySelector('.fit');
+  const ctx={c,row,stage,cur:new Cur(n.querySelector('.cursor'),stage),key:n.querySelector('.key'),visible:false,running:false};
+  if(c.run!==focusRun)ctx.key.remove();
+  new ResizeObserver(()=>{const k=fit.clientWidth/1440;stage._k=k;stage.style.transform=`scale(${k})`;fit.style.height=989*k+'px'}).observe(fit);
+  new IntersectionObserver(es=>{ctx.visible=es[0].isIntersecting;if(ctx.visible&&!ctx.running)loop(ctx,i)},{threshold:.2}).observe(n);
+  runs.push(ctx);
+});
+async function loop(ctx,i){
+  ctx.running=true;await wait(300+i*250);
+  while(ctx.visible){
+    try{await ctx.c.run(ctx)}catch(e){console.error(e)}
+    build(ctx.row,ctx.c);
+  }
+  ctx.running=false;
+}
+</script>
+</body>
+</html>
