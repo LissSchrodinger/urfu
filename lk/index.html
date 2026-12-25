@@ -137,8 +137,8 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .tile:active{background:var(--surface-sunken);box-shadow:none}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
 .lb{font-size:14px;line-height:20px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.dsh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;display:none}
-.dsh rect{x:.5px;y:.5px;width:calc(100% - 1px);height:calc(100% - 1px);rx:19.5px;fill:none;stroke:var(--border-secondary);stroke-dasharray:6 6}
+.dsh{position:absolute;left:.5px;top:.5px;width:calc(100% - 1px);height:calc(100% - 1px);pointer-events:none;overflow:visible;display:none}
+.dsh rect{fill:none;stroke:var(--border-secondary);stroke-dasharray:6 6}
 .add .dsh,.edit .tile .dsh{display:block}
 .edit .tile{cursor:grab;touch-action:none}
 .edit .tile:hover,.edit .tile:active{box-shadow:none;background-color:var(--surface-primary)}
@@ -416,7 +416,7 @@ const head=document.getElementById('head'),row=document.getElementById('row'),ap
 const save=()=>localStorage.setItem(KEY,JSON.stringify(fav));
 /* board: 3-column grid; each widget sits at row r, column c and spans w columns; empty cells stay as space */
 const LKEY='urfu-lk-board',board=document.getElementById('board'),wgFav=document.getElementById('wgFav');
-const DSH='<svg class="dsh" aria-hidden="true"><rect/></svg>';
+const DSH='<svg class="dsh" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="19.5"/></svg>';
 /* widgets from the prototype sheet «Добавить виджет»; content is a stub */
 const WID={
   fav:{t:'Избранное',w:[3]},
