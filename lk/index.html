@@ -247,9 +247,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .wg-h{display:none;align-items:center;gap:8px;height:40px;margin-bottom:8px}
 .edit .wg-f{padding:12px;border-radius:32px}
 .edit .wg-f .wg-h{display:flex}
-.wg-grip{height:40px;border-radius:20px;border:0;background:none;padding:0 12px 0 8px;display:flex;align-items:center;gap:8px;cursor:grab;font-size:14px;line-height:20px;font-weight:600;color:var(--text-primary);touch-action:none;transition:background .15s ease-out}
-.wg-grip:hover{background:var(--surface-hover-subtle)}.wg-grip svg.i{color:var(--text-tertiary)}
-.wg-h .icb{margin-left:auto;border-radius:20px}
+.wg-t{margin:0 0 0 8px;font-size:16px;line-height:24px;font-weight:600}
 .wg.lifted-w{position:fixed!important;z-index:20;margin:0;outline:0;border-radius:32px;box-shadow:var(--shadow-l);transform:rotate(-1deg);transition:transform .15s ease-out;pointer-events:none}
 .wg-f.lifted-w{background:var(--bg-primary);outline:6px solid var(--bg-primary);outline-offset:0}
 .wslot{border-radius:32px;background:var(--surface-sunken);z-index:1;transition:opacity .15s ease-out}
@@ -267,9 +265,9 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .sk .ln i.d{width:8px;height:8px;flex:none;max-width:none;border-radius:9999px;background:var(--bg-danger)}
 .sk .fld{height:40px;border-radius:12px;background:var(--surface-sunken-subtle)}
 .sk .av{display:flex;align-items:center;gap:12px}.sk .av b{width:32px;height:32px;border-radius:9999px;background:var(--surface-sunken);flex:none}.sk .av i{width:50%}
-.tb{display:none;position:absolute;right:12px;top:12px;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--surface-raised);box-shadow:var(--shadow-m)}
+.tb{display:none;position:absolute;right:12px;top:12px;align-items:center;gap:4px;padding:4px;border-radius:20px;background:var(--surface-raised);box-shadow:var(--shadow-m)}
 .edit .tb{display:flex}
-.tb button{height:32px;min-width:32px;border-radius:8px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--text-primary);transition:background .15s ease-out}
+.tb button{height:32px;min-width:32px;border-radius:16px;border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--text-primary);transition:background .15s ease-out}
 .tb button:hover{background:var(--surface-hover)}
 .tb .g{cursor:grab;touch-action:none}.tb .g svg.i{color:var(--text-tertiary)}
 .tb .sz{min-width:24px;height:24px;border-radius:9999px;font-size:12px;line-height:16px;font-weight:600;color:var(--text-secondary);background:var(--surface-sunken);margin:0 2px}
@@ -348,7 +346,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 <main class="content" id="app">
   <div class="head" id="head"></div>
   <div class="board" id="board"></div>
-  <section class="wg wg-f" id="wgFav" data-id="fav" aria-label="Избранное"><div class="wg-h"><button class="wg-grip g" aria-label="Переместить виджет «Избранное», стрелки"><svg class="i" viewBox="0 0 24 24" data-i="grip"></svg>Избранное</button><button class="icb rmw" aria-label="Убрать виджет «Избранное» с главной"><svg class="i" viewBox="0 0 24 24" data-i="trash"></svg></button></div><div class="row" id="row" aria-label="Избранные сервисы"></div></section>
+  <section class="wg wg-f" id="wgFav" data-id="fav" aria-label="Избранное"><div class="wg-h"><h3 class="wg-t">Избранное</h3></div><div class="tb"><button class="g" aria-label="Переместить виджет «Избранное», стрелки"><svg class="i" viewBox="0 0 24 24" data-i="grip"></svg></button><button class="rmw" aria-label="Убрать виджет «Избранное» с главной"><svg class="i" viewBox="0 0 24 24" data-i="trash"></svg></button></div><div class="row" id="row" aria-label="Избранные сервисы"></div></section>
 </main>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="ov" id="ov" aria-hidden="true">
