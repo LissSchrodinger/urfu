@@ -109,14 +109,15 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .theme button{width:32px;height:32px;border-radius:9999px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--text-tertiary);position:relative;transition:color .15s ease-out}
 .theme button[aria-pressed=true]{color:var(--text-primary)}
 /* menus */
-.np{position:fixed;z-index:30;left:296px;top:16px;width:400px;max-height:calc(100vh - 32px);background:var(--surface-raised);border-radius:20px;box-shadow:var(--shadow-l);display:flex;flex-direction:column;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease-out,transform .15s ease-out}
+.np{position:fixed;z-index:30;left:296px;top:16px;width:400px;max-height:calc(100vh - 32px);background:var(--surface-raised);border-radius:20px;box-shadow:var(--shadow-l);display:flex;flex-direction:column;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease-out,transform .15s ease-out,height .25s ease-out;overflow:hidden}
 .np.show{opacity:1;transform:none;pointer-events:auto}
-.np-h{display:flex;align-items:center;gap:8px;padding:20px 16px 12px 24px}
+.np-h{display:flex;align-items:center;gap:8px;padding:12px 12px 8px 24px}
 .np-h h2{margin:0;font-size:18px;line-height:24px;font-weight:600;flex:1}
-.np-tabs{display:flex;gap:20px;margin:0 24px;border-bottom:1px solid var(--border-primary);flex:none}
-.np-tab{border:0;background:none;padding:8px 0 10px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:14px;line-height:20px;font-weight:500;color:var(--text-tertiary);cursor:pointer;transition:color .15s ease-out}
+.np-tabs{display:flex;gap:20px;margin:0 24px;border-bottom:1px solid var(--border-primary);flex:none;position:relative}
+.np-ink{position:absolute;bottom:-1px;left:0;height:2px;background:var(--text-primary);border-radius:2px;transition:transform .25s ease-out,width .25s ease-out;pointer-events:none}
+.np-tab{border:0;background:none;padding:8px 0 10px;font-size:14px;line-height:20px;font-weight:500;color:var(--text-tertiary);cursor:pointer;transition:color .15s ease-out}
 .np-tab:hover{color:var(--text-secondary)}.np-tab:focus{outline:none}.np-tab:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;border-radius:4px}
-.np-tab[aria-selected=true]{color:var(--text-primary);border-bottom-color:var(--text-primary)}
+.np-tab[aria-selected=true]{color:var(--text-primary)}
 .np-tab i{font-style:normal;margin-left:6px;color:var(--text-tertiary)}
 .np-list{flex:1;min-height:0;overflow-y:auto;padding:0 0 8px}
 .np-list::-webkit-scrollbar{width:12px}
@@ -502,7 +503,9 @@ NTF.forEach(x=>{if(!x.n)ntfRead.add(x.id)});
 const isNew=x=>!ntfRead.has(x.id);
 function renderNtf(){
   const nw=NTF.filter(isNew).length,cnt={all:NTF.length,new:nw,read:NTF.length-nw};
-  ntfTabs.innerHTML=[['all','Все'],['new','Новые'],['read','Прочтённые']].map(([k,l])=>`<button class="np-tab" role="tab" data-t="${k}" aria-selected="${ntfTab===k}">${l}<i>${cnt[k]}</i></button>`).join('');
+  if(!ntfTabs.children.length)ntfTabs.innerHTML=[['all','Все'],['new','Новые'],['read','Прочтённые']].map(([k,l])=>`<button class="np-tab" role="tab" data-t="${k}">${l}<i></i></button>`).join('')+'<span class="np-ink"></span>';
+  ntfTabs.querySelectorAll('.np-tab').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===ntfTab);b.querySelector('i').textContent=cnt[b.dataset.t]});
+  const on=ntfTabs.querySelector('[aria-selected=true]'),ink=ntfTabs.querySelector('.np-ink');ink.style.width=on.offsetWidth+'px';ink.style.transform=`translateX(${on.offsetLeft}px)`;
   const list=NTF.filter(x=>ntfTab==='all'||(ntfTab==='new')===isNew(x));
   let h='',g='';
   list.forEach(x=>{if(x.g!==g){g=x.g;h+=`<div class="np-g">${g}</div>`}
@@ -511,12 +514,13 @@ function renderNtf(){
   ntfAll.hidden=!nw;
   document.querySelectorAll('.ib[aria-label="Уведомления"] .dot,[data-r=bell] .dot').forEach(d=>d.hidden=!nw);
 }
-function saveNtf(){localStorage.setItem('urfu-lk-ntf',JSON.stringify([...ntfRead].filter(id=>NTF.find(x=>x.id===id&&x.n))));renderNtf()}
+function resizeNtf(fn){if(!ntf.classList.contains('show')){fn();return}const h0=ntf.offsetHeight;ntf.style.height='';fn();const h1=ntf.offsetHeight;if(h0===h1)return;ntf.style.height=h0+'px';ntf.offsetHeight;ntf.style.height=h1+'px';clearTimeout(ntf._t);ntf._t=setTimeout(()=>ntf.style.height='',300)}
+function saveNtf(){localStorage.setItem('urfu-lk-ntf',JSON.stringify([...ntfRead].filter(id=>NTF.find(x=>x.id===id&&x.n))));resizeNtf(renderNtf)}
 function openNtf(from){const b=from||bell;toggleMenu(b,ntf,()=>{const a=document.body.classList.contains('rail-on')?rl:sbEl;ntf.style.left=(a.getBoundingClientRect().right+8)+'px';ntfTab='all';renderNtf();ntfList.scrollTop=0})}
 bell.addEventListener('click',e=>{e.stopPropagation();openNtf(bell)});
 ntf.addEventListener('click',e=>e.stopPropagation());
 document.getElementById('ntfX').addEventListener('click',()=>closeMenus(true));
-ntfTabs.addEventListener('click',e=>{const t=e.target.closest('.np-tab');if(!t)return;ntfTab=t.dataset.t;renderNtf();ntfList.scrollTop=0;ntfTabs.querySelector(`[data-t="${ntfTab}"]`).focus()});
+ntfTabs.addEventListener('click',e=>{const t=e.target.closest('.np-tab');if(!t)return;ntfTab=t.dataset.t;resizeNtf(()=>{renderNtf();ntfList.scrollTop=0});ntfTabs.querySelector(`[data-t="${ntfTab}"]`).focus()});
 ntfList.addEventListener('click',e=>{const r=e.target.closest('.np-r');if(!r)return;ntfRead.add(+r.dataset.id);saveNtf()});
 ntfAll.addEventListener('click',()=>{NTF.forEach(x=>ntfRead.add(x.id));saveNtf();ntfTabs.querySelector('.np-tab').focus()});
 renderNtf();
