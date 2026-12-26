@@ -173,9 +173,10 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .fv svg.i{width:20px;height:20px;fill:currentColor}
 .tile:hover .fv,.tile:focus-visible .fv,.fv:focus-visible,.edit .fv{opacity:1}
 .fv svg.i{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.fv:hover svg.i{transform:scale(1.1)}.fv:active svg.i{transform:scale(.85)}
-.fv .tip{z-index:5;left:auto;right:0;top:auto;bottom:calc(100% + 8px);transform:translateY(4px)}
-.fv .tip::before{left:auto;right:10px;top:100%;border:6px solid transparent;border-bottom:0;border-top:5px solid var(--surface-inverse)}
-.fv:hover .tip,.fv:focus-visible .tip{opacity:1;transform:none}
+.fv .tip{z-index:5;left:50%;right:auto;top:calc(100% + 8px);bottom:auto;transform:translate(-50%,-4px)}
+.fv .tip::before{left:50%;right:auto;top:auto;bottom:100%;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom:5px solid var(--surface-inverse)}
+.fv:hover .tip,.fv:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.tile:has(.fv:hover),.tile:has(.fv:focus-visible){z-index:4}
 .add{display:grid;place-items:center;transition:background .15s ease-out;cursor:pointer;border:0;padding:0;background-color:transparent}
 .add svg.i{width:24px;height:24px}
 .add:hover{background-color:var(--surface-hover-subtle)}
