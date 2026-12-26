@@ -120,12 +120,9 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .np-tab[aria-selected=true]{color:var(--text-primary)}
 .np-tab i{font-style:normal;margin-left:6px;color:var(--text-tertiary)}
 .np-list{flex:1;min-height:0;overflow-y:auto;padding:0 0 8px}
-.np-list::-webkit-scrollbar{width:12px}
-.np-list::-webkit-scrollbar-track{background:transparent;margin:4px 0 8px}
-.np-list::-webkit-scrollbar-thumb{background:transparent;border:4px solid transparent;border-radius:9999px;background-clip:padding-box;min-height:40px}
-.np-list:hover::-webkit-scrollbar-thumb{background-color:var(--text-disabled)}
-.np-list::-webkit-scrollbar-thumb:hover{background-color:var(--text-tertiary)}
-@supports not selector(::-webkit-scrollbar){.np-list{scrollbar-width:thin;scrollbar-color:transparent transparent}.np-list:hover{scrollbar-color:var(--text-disabled) transparent}}
+.np-list{scrollbar-width:none}.np-list::-webkit-scrollbar{display:none}
+.np-sb{position:absolute;right:4px;top:0;width:4px;border-radius:9999px;background:var(--border-secondary);opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+.np-sb.on{opacity:1}
 .np-g{font-size:12px;line-height:16px;font-weight:500;color:var(--text-tertiary);padding:16px 24px 4px}
 .np-r{display:flex;gap:12px;padding:12px 16px;margin:0 8px;border-radius:16px;align-items:flex-start;border:0;background:none;width:calc(100% - 16px);text-align:left;cursor:pointer;transition:background .15s ease-out}
 .np-r:hover{background:var(--surface-hover-subtle)}
@@ -369,7 +366,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 <div class="np" id="ntf" role="dialog" aria-label="Уведомления">
   <div class="np-h"><h2>Уведомления</h2><button class="ib" id="ntfX" aria-label="Закрыть"><svg class="i" viewBox="0 0 24 24" data-i="x"></svg></button></div>
   <div class="np-tabs" role="tablist" id="ntfTabs"></div>
-  <div class="np-list" id="ntfList"></div>
+  <div class="np-list" id="ntfList"></div><span class="np-sb" id="ntfSb"></span>
   <button class="np-f" id="ntfAll">Прочитать всё</button>
 </div>
 <aside class="rl" id="rl" aria-label="Меню личного кабинета, свёрнуто"></aside>
@@ -511,7 +508,7 @@ function renderNtf(){
   list.forEach(x=>{if(x.g!==g){g=x.g;h+=`<div class="np-g">${g}</div>`}
     h+=`<button class="np-r${isNew(x)?'':' rd'}" data-id="${x.id}"><span class="np-ic" style="background:var(--svc-${x.c}-bg);color:var(--svc-${x.c}-ic)">${svg(x.ic)}</span><span class="np-tx"><span class="np-m"><b>${x.s}</b>${x.t}<span class="np-d${isNew(x)?'" aria-label="Новое"':' off" aria-hidden="true"'}></span></span><span class="np-t">${x.h}</span><span class="np-c">${x.x}</span></span></button>`});
   ntfList.innerHTML=h||`<div class="np-e">${svg('bell')}${ntfTab==='new'?'Новых нет':ntfTab==='read'?'Прочитанных нет':'Пока нет уведомлений'}</div>`;
-  ntfAll.hidden=!nw;
+  ntfAll.hidden=!nw;document.getElementById('ntfSb')?.classList.remove('on');
   document.querySelectorAll('.ib[aria-label="Уведомления"] .dot,[data-r=bell] .dot').forEach(d=>d.hidden=!nw);
 }
 function resizeNtf(fn){if(!ntf.classList.contains('show')){fn();return}const h0=ntf.offsetHeight;ntf.style.height='';fn();const h1=ntf.offsetHeight;if(h0===h1)return;ntf.style.height=h0+'px';ntf.offsetHeight;ntf.style.height=h1+'px';clearTimeout(ntf._t);ntf._t=setTimeout(()=>ntf.style.height='',300)}
@@ -524,6 +521,13 @@ ntfTabs.addEventListener('click',e=>{const t=e.target.closest('.np-tab');if(!t)r
 ntfList.addEventListener('click',e=>{const r=e.target.closest('.np-r');if(!r)return;ntfRead.add(+r.dataset.id);saveNtf()});
 ntfAll.addEventListener('click',()=>{NTF.forEach(x=>ntfRead.add(x.id));saveNtf();ntfTabs.querySelector('.np-tab').focus()});
 renderNtf();
+{const sb=document.getElementById('ntfSb');let hov=false,t;
+ const place=()=>{const ch=ntfList.clientHeight,sh=ntfList.scrollHeight;if(sh<=ch+1){sb.classList.remove('on');return false}const h=Math.max(32,ch*ch/sh-8),y=ntfList.offsetTop+4+(ntfList.scrollTop/(sh-ch))*(ch-8-h);sb.style.height=h+'px';sb.style.transform=`translateY(${y}px)`;return true};
+ const show=()=>{if(place())sb.classList.add('on')},hide=(d)=>{clearTimeout(t);t=setTimeout(()=>{if(!hov)sb.classList.remove('on')},d)};
+ ntfList.addEventListener('scroll',()=>{show();hide(900)});
+ ntfList.addEventListener('mouseenter',()=>{hov=true;show()});
+ ntfList.addEventListener('mouseleave',()=>{hov=false;hide(300)});
+ new ResizeObserver(()=>{if(sb.classList.contains('on'))place()}).observe(ntfList)}
 /* theme */
 function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t));localStorage.setItem('urfu-lk-theme',t)}
 document.querySelector('.theme').addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)});
