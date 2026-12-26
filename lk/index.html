@@ -266,6 +266,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .tb{display:none;position:absolute;z-index:3;right:12px;top:-20px;align-items:center;gap:4px;padding:4px;border-radius:20px;background:var(--surface-raised);box-shadow:var(--shadow-m)}
 .edit .tb{display:flex;opacity:0;pointer-events:none;transition:opacity .15s ease-out}
 .edit .wg:hover .tb,.edit .wg:focus-within .tb{opacity:1;pointer-events:auto}
+.edit .wg:hover,.edit .wg:focus-within{z-index:6}
 .board.dragging .wg .tb{opacity:0!important}
 .tb .rmw:hover{background:var(--surface-hover);color:var(--bg-danger)}
 .edit .wg:has(.rmw:hover)>.dsh rect{stroke:var(--bg-danger)}
