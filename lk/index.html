@@ -238,7 +238,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .pk-f .actions{margin:0}
 
 /* ---------- Board & widgets ---------- */
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:128px;gap:12px;margin-top:12px;position:relative}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:272px;gap:12px;margin-top:12px;position:relative}
 .cell{border-radius:20px;z-index:0;position:relative}
 .cell .dsh{display:block}
 .cell.occ{visibility:hidden}
@@ -298,9 +298,11 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .wc .tt{font-size:15px;line-height:20px;font-weight:600}
 .wc .ds{font-size:13px;line-height:16px;color:var(--text-secondary)}
 .wc .szs{display:flex;gap:4px;margin-top:6px}
-.wc .szs span{min-width:24px;height:24px;padding:0 6px;border-radius:9999px;display:grid;place-items:center;font-size:12px;line-height:16px;font-weight:600;color:var(--text-secondary);background:var(--surface-primary)}
+.wc .szs button{border:0;cursor:pointer;font-family:inherit;transition:background .15s ease-out,color .15s ease-out;min-width:24px;height:24px;padding:0 6px;border-radius:9999px;display:grid;place-items:center;font-size:12px;line-height:16px;font-weight:600;color:var(--text-secondary);background:var(--surface-primary)}
 .wc .ad{width:36px;height:36px;border-radius:9999px;border:0;padding:0;display:grid;place-items:center;cursor:pointer;background:var(--surface-primary);color:var(--text-primary);flex:none;transition:background .15s ease-out,color .15s ease-out}
 .wc .ad svg.i{width:16px;height:16px}
+.wc .szs button:hover{background:var(--surface-hover)}
+.wc .szs button[aria-pressed=true]{background:var(--accent-button);color:var(--accent-on-button)}
 .wc:hover .ad,.wc .ad:focus-visible{background:var(--accent-button);color:var(--accent-on-button)}
 .sh-e{font-size:14px;line-height:20px;color:var(--text-tertiary)}
 .demo{position:fixed;right:16px;bottom:16px;font-size:12px;line-height:16px;color:var(--text-tertiary);display:flex;gap:16px}
@@ -347,7 +349,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 <main class="content" id="app">
   <div class="head" id="head"></div>
   <div class="board" id="board"></div>
-  <section class="wg wg-f" id="wgFav" data-id="fav" aria-label="Избранное"><div class="tb"><button class="g" aria-label="Переместить виджет «Избранное», стрелки"><svg class="i" viewBox="0 0 24 24" data-i="grip"></svg></button><button class="sz" data-z="S" aria-label="Размер S">S</button><button class="sz" data-z="L" aria-label="Размер L">L</button><button class="rmw" aria-label="Убрать виджет «Избранное» с главной"><svg class="i" viewBox="0 0 24 24" data-i="trash"></svg></button></div><div class="row" id="row" aria-label="Избранные сервисы"></div></section>
+  <section class="wg wg-f" id="wgFav" data-id="fav" aria-label="Избранное"><div class="tb"><button class="g" aria-label="Переместить виджет «Избранное», стрелки"><svg class="i" viewBox="0 0 24 24" data-i="grip"></svg></button><button class="sz" data-z="M" aria-label="Размер M">M</button><button class="sz" data-z="L" aria-label="Размер L">L</button><button class="rmw" aria-label="Убрать виджет «Избранное» с главной"><svg class="i" viewBox="0 0 24 24" data-i="trash"></svg></button></div><div class="row" id="row" aria-label="Избранные сервисы"></div></section>
 </main>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <div class="ov" id="ov" aria-hidden="true">
@@ -495,29 +497,29 @@ const DEF=['Документооборот','Рейтинг НПР','Корпо�
 let fav=JSON.parse(localStorage.getItem(KEY)||'null')||DEF.slice();let edit=false,before=null;
 const head=document.getElementById('head'),row=document.getElementById('row'),app=document.getElementById('app');
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(fav));if(typeof board!=='undefined'&&board.isConnected)layout(lay,true)};
-/* board: 3-column grid of 128px rows; widgets are an ordered list placed in reading order (never backfilling earlier gaps), so moving or resizing one pushes the ones after it */
-const LKEY='urfu-lk-board',board=document.getElementById('board'),wgFav=document.getElementById('wgFav');
+/* board: 6-column grid (decision 22.10: S=2, M=4, L=6 columns, row 272, vertical M=2x2; «Избранное» row 128); widgets are an ordered list placed in reading order (never backfilling earlier gaps), so moving or resizing one pushes the ones after it */
+const LKEY='urfu-lk-board6',board=document.getElementById('board'),wgFav=document.getElementById('wgFav');
 const DSH='<svg class="dsh" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="19.5"/></svg>';
 /* widgets from the prototype sheet «Добавить виджет»; content is a stub */
 const WID={
-  fav:{t:'Избранное',s:['S','L']},
+  fav:{t:'Избранное',s:['M','L']},
   zach:{t:'Зачётка',d:'Оценки по выбранной программе',s:['S','M'],pv:'rows'},
   spr:{t:'Мои справки',d:'Справки студента и с места работы',s:['S'],pv:'blocks'},
   ntf:{t:'Уведомления',d:'Сообщения от университета и сервисов',s:['M','L'],pv:'dots'},
   col:{t:'Найти коллегу',d:'Поиск по ФИО, должности и телефону',s:['S'],pv:'search'},
   brs:{t:'БРС: мои группы',d:'Группы и журналы, где вы ведёте занятия',s:['M'],pv:'rows'}};
-const SPAN={S:1,M:2,L:3};
-const DEFLAY=[{id:'fav',w:3}];
-function loadLay(){const v=JSON.parse(localStorage.getItem(LKEY)||'null');if(Array.isArray(v))return v.filter(x=>WID[x.id]);
-  if(v&&typeof v==='object')return Object.entries(v).filter(([k])=>WID[k]).sort((a,b)=>a[1].r-b[1].r||a[1].c-b[1].c).map(([id,p])=>({id,w:p.w}));return structuredClone(DEFLAY)}
+const SPAN={S:2,M:4,L:6};
+const favSize=z=>z==='L'?{w:6,h:1}:{w:2,h:2};
+const DEFLAY=[{id:'fav',w:6,h:1}];
+function loadLay(){const v=JSON.parse(localStorage.getItem(LKEY)||'null');if(Array.isArray(v))return v.filter(x=>WID[x.id]);return structuredClone(DEFLAY)}
 let lay=loadLay();
 const saveLay=()=>localStorage.setItem(LKEY,JSON.stringify(lay));
 const has=id=>lay.some(x=>x.id===id);
-const favH=w=>{const n=Math.min(fav.length+1,MAX);return w>=3?Math.ceil(n/6):Math.ceil(n/2)};
-const hOf=x=>x.id==='fav'?favH(x.w):2;
+const hOf=x=>x.h||1;
+const sizeOf=x=>x.id==='fav'?(x.w>=6?'L':'M'):Object.keys(SPAN).find(k=>SPAN[k]===x.w);
 function pack(list){const occ=[],pos={};const free=(r,c,w,h)=>{for(let i=r;i<r+h;i++)for(let j=c;j<c+w;j++)if(occ[i]&&occ[i][j])return false;return true};
-  let cr=0,cc=0;list.forEach(x=>{const w=x.w,h=x.h||hOf(x);for(let r=cr;;r++){let done=false;for(let c=r===cr?cc:0;c+w<=3;c++)if(free(r,c,w,h)){cr=r;cc=c+w;for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=1}pos[x.id]={r,c,w,h};done=true;break}if(done)break}});
-  return {pos,occ,rows:occ.length}}
+  let cr=0,cc=0;list.forEach(x=>{const w=x.w,h=x.h||hOf(x);for(let r=cr;;r++){let done=false;for(let c=r===cr?cc:0;c+w<=6;c++)if(free(r,c,w,h)){cr=r;cc=c+w;for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=1}pos[x.id]={r,c,w,h};done=true;break}if(done)break}});
+  const rh=occ.map((_,r)=>list.some(x=>x.id==='fav'&&(x.h||1)===1&&x.w>=6&&pos.fav&&pos.fav.r===r)?128:272);return {pos,occ,rows:occ.length,rh}}
 const place=(el,p)=>{el.style.gridRow=(p.r+1)+' / span '+p.h;el.style.gridColumn=(p.c+1)+' / span '+p.w};
 const skel={rows:'<div class="ln"><i></i><i class="e"></i></div>'.repeat(3),blocks:'<div class="ln"></div>'.repeat(3),
   dots:'<div class="ln"><i class="d"></i><i></i></div>'.repeat(3),search:'<div class="fld"></div><div class="av"><b></b><i></i></div><div class="av"><b></b><i></i></div>'};
@@ -529,12 +531,13 @@ function widgetEl(id){
   <div class="tb"><button class="g" aria-label="Переместить виджет «${W.t}», стрелки">${svg('grip')}</button>${W.s.length>1?W.s.map(z=>`<button class="sz" data-z="${z}" aria-label="Размер ${z}">${z}</button>`).join(''):''}<button class="rmw" aria-label="Убрать виджет «${W.t}» с главной">${svg('trash')}</button></div></div>`;
   d.insertAdjacentHTML('beforeend',WDSH);return els[id]=d;
 }
-function syncSizes(id){const el=els[id],x=lay.find(y=>y.id===id);if(!el||!x)return;el.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',SPAN[b.dataset.z]===x.w))}
+function syncSizes(id){const el=els[id],x=lay.find(y=>y.id===id);if(!el||!x)return;el.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===sizeOf(x)))}
 function layout(list=lay,anim=false){const P=pack(list);const a=anim?new Map(Object.values(els).filter(e=>e.isConnected&&!e.classList.contains('lifted-w')).map(e=>[e,e.getBoundingClientRect()])):null;
   board.querySelectorAll('.cell').forEach(c=>c.remove());
   list.forEach(x=>{const el=x.id==='@slot'?board.querySelector('.wslot'):widgetEl(x.id);if(!el)return;place(el,P.pos[x.id]);if(!el.isConnected||el.parentNode!==board&&!el.classList.contains('lifted-w'))board.appendChild(el);if(x.id!=='@slot')syncSizes(x.id)});
-  wgFav.classList.toggle('fav-s',(lay.find(x=>x.id==='fav')||{w:3}).w<3);
-  if(edit){const R=P.rows+1;for(let r=0;r<R;r++)for(let c=0;c<3;c++)if(!(P.occ[r]&&P.occ[r][c])){const x=document.createElement('div');x.className='cell';x.setAttribute('aria-hidden','true');x.innerHTML=DSH;place(x,{r,c,w:1,h:1});board.prepend(x)}}
+  wgFav.classList.toggle('fav-s',(lay.find(x=>x.id==='fav')||{w:6}).w<6);
+  const R=edit?P.rows+1:P.rows;board.style.gridTemplateRows=Array.from({length:R},(_,r)=>(P.rh[r]||272)+'px').join(' ');
+  if(edit){for(let r=0;r<R;r++)for(let c=0;c<6;c+=2)if(!(P.occ[r]&&(P.occ[r][c]||P.occ[r][c+1]))){const x=document.createElement('div');x.className='cell';x.setAttribute('aria-hidden','true');x.innerHTML=DSH;place(x,{r,c,w:2,h:1});board.prepend(x)}}
   if(a)a.forEach((r0,e)=>{if(!e.isConnected||e.classList.contains('lifted-w'))return;const r1=e.getBoundingClientRect();const dx=r0.left-r1.left,dy=r0.top-r1.top;if(dx||dy)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'})});
   return P}
 function renderBoard(){
@@ -695,8 +698,8 @@ function animFrom(el,a,extra=''){const b=el.getBoundingClientRect();el.animate([
 function removeW(id){const el=els[id];el.classList.add('out-w');setTimeout(()=>{el.classList.remove('out-w');lay=lay.filter(x=>x.id!==id);saveLay();el.remove();layout(lay,true)},200)}
 board.addEventListener('click',e=>{const w=e.target.closest('.wg');if(!w)return;const id=w.dataset.id;
   if(e.target.closest('.rmw')){removeW(id);return}
-  const z=e.target.closest('.sz');if(z){const x=lay.find(y=>y.id===id),nw=SPAN[z.dataset.z];if(!x||nw===x.w)return;
-    const a=w.getBoundingClientRect();x.w=nw;saveLay();layout(lay,true);const b=w.getBoundingClientRect();
+  const z=e.target.closest('.sz');if(z){const x=lay.find(y=>y.id===id);if(!x||z.dataset.z===sizeOf(x))return;
+    const a=w.getBoundingClientRect();Object.assign(x,id==='fav'?favSize(z.dataset.z):{w:SPAN[z.dataset.z],h:1});saveLay();layout(lay,true);const b=w.getBoundingClientRect();
     w.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'})}});
 board.addEventListener('keydown',e=>{const g=e.target.closest('.g');if(!g)return;const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!d)return;e.preventDefault();
   const id=g.closest('.wg').dataset.id,i=lay.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=lay.length)return;lay.splice(j,0,lay.splice(i,1)[0]);saveLay();layout(lay,true);g.focus({preventScroll:true})});
@@ -706,12 +709,12 @@ board.addEventListener('pointerdown',e=>{
   const slot=document.createElement('div');slot.className='wslot';board.appendChild(slot);
   el.classList.add('lifted-w');el.style.width=rc.width+'px';el.style.height=rc.height+'px';el.style.left=rc.left+'px';el.style.top=rc.top+'px';app.appendChild(el);board.classList.add('dragging');
   const others=lay.filter(x=>x.id!==id),S={id:'@slot',w:me.w,h:hOf(me)};let at=lay.indexOf(me),lastK='',cur=[...others];cur.splice(at,0,S);let P=layout(cur);
-  const cellAt=(x,y)=>{const b=board.getBoundingClientRect(),cw=(b.width-24)/3;return {r:Math.floor((y-b.top)/140),c:Math.max(0,Math.min(2,Math.floor((x-b.left)/(cw+12))))}};
+  const cellAt=(x,y)=>{const b=board.getBoundingClientRect(),cw=(b.width-60)/6;let r=0,t=b.top;const rh=P.rh.concat([272,272]);while(r<rh.length-1&&y>t+rh[r]+6){t+=rh[r]+12;r++}if(y<b.top)r=-1;return {r,c:Math.max(0,Math.min(5,Math.floor((x-b.left)/(cw+12))))}};
   const mv=ev=>{el.style.left=(ev.clientX-ox)+'px';el.style.top=(ev.clientY-oy)+'px';
     const {r,c}=cellAt(ev.clientX,ev.clientY);let idx;
     const hit=others.find(x=>{const p=P.pos[x.id];return p&&r>=p.r&&r<p.r+p.h&&c>=p.c&&c<p.c+p.w});const sp=P.pos['@slot'];
     if(!hit&&sp&&r>=sp.r&&r<sp.r+sp.h&&c>=sp.c&&c<sp.c+sp.w)return;
-    let k;if(hit){const hb=els[hit.id].getBoundingClientRect(),after=hit.w>=3?ev.clientY>hb.top+hb.height/2:ev.clientX>hb.left+hb.width/2;idx=others.indexOf(hit)+(after?1:0);k=hit.id+(after?'>':'<')}
+    let k;if(hit){const hb=els[hit.id].getBoundingClientRect(),after=hit.w>=6?ev.clientY>hb.top+hb.height/2:ev.clientX>hb.left+hb.width/2;idx=others.indexOf(hit)+(after?1:0);k=hit.id+(after?'>':'<')}
     else{idx=others.filter(x=>{const p=P.pos[x.id];return p&&(p.r<r||p.r===r&&p.c<c)}).length;k='c'+r+','+c}
     if(k===lastK)return;lastK=k;
     if(idx===at)return;at=idx;cur=[...others];cur.splice(at,0,S);P=layout(cur,true)};
@@ -725,14 +728,15 @@ const sheet=document.getElementById('sheet'),shOv=document.getElementById('shOv'
 const PV={fav:'<span class="gr"><i></i><i></i><i></i><i></i><i></i><i></i></span>',rows:'<i class="h"></i>'+'<span class="r"><i></i><i class="e"></i></span>'.repeat(3),
   blocks:'<i class="h"></i>'+'<i class="bk"></i>'.repeat(3),dots:'<i class="h"></i>'+'<span class="r"><i class="d"></i><i></i></span>'.repeat(3),search:'<i class="h"></i><i class="fld"></i><span class="r"><i class="d" style="background:var(--surface-sunken);width:12px;height:12px"></i><i></i></span>'};
 function renderSheet(){const ids=Object.keys(WID).filter(k=>!has(k));
-  shL.innerHTML=ids.length?ids.map(k=>{const W=WID[k];return `<div class="wc" data-id="${k}"><span class="pv" aria-hidden="true">${PV[W.pv||'fav']}</span><span class="tx"><span class="tt">${W.t}</span>${W.d?`<span class="ds">${W.d}</span>`:''}${W.s?`<span class="szs" aria-label="Размеры">${W.s.map(z=>`<span>${z}</span>`).join('')}</span>`:''}</span><button class="ad" aria-label="Добавить виджет «${W.t}»">${svg('plus')}</button></div>`}).join(''):`<div class="sh-e">Все виджеты уже на главной</div>`}
+  shL.innerHTML=ids.length?ids.map(k=>{const W=WID[k];return `<div class="wc" data-id="${k}"><span class="pv" aria-hidden="true">${PV[W.pv||'fav']}</span><span class="tx"><span class="tt">${W.t}</span>${W.d?`<span class="ds">${W.d}</span>`:''}${W.s?`<span class="szs" role="group" aria-label="Размер">${W.s.map((z,i)=>`<button type="button" data-z="${z}" aria-pressed="${k==='fav'?z==='L':i===0}">${z}</button>`).join('')}</span>`:''}</span><button class="ad" aria-label="Добавить виджет «${W.t}»">${svg('plus')}</button></div>`}).join(''):`<div class="sh-e">Все виджеты уже на главной</div>`}
 function openSheet(from){shBack=from;renderSheet();sheet.classList.add('show');shOv.classList.add('show');sheet.setAttribute('aria-hidden','false');setTimeout(()=>(shL.querySelector('button')||document.getElementById('shX')).focus({preventScroll:true}),60)}
 function closeSheet(){sheet.classList.remove('show');shOv.classList.remove('show');sheet.setAttribute('aria-hidden','true');shBack&&shBack.isConnected&&shBack.focus({preventScroll:true})}
 document.getElementById('shX').onclick=closeSheet;shOv.onclick=closeSheet;
 sheet.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeSheet()}
   if(e.key==='Tab'){const f=[...sheet.querySelectorAll('button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-shL.addEventListener('click',e=>{const b=e.target.closest('.ad');if(!b)return;const card=b.closest('.wc'),id=card.dataset.id,W=WID[id],w=id==='fav'?3:SPAN[W.s[0]];
-  lay.push({id,w});saveLay();card.classList.add('gone');
+shL.addEventListener('click',e=>{const zb=e.target.closest('.szs button');if(zb){zb.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===zb));return}
+  const b=e.target.closest('.ad');if(!b)return;const card=b.closest('.wc'),id=card.dataset.id,z=(card.querySelector('.szs [aria-pressed=true]')||{}).dataset?.z||WID[id].s[0];
+  lay.push(Object.assign({id},id==='fav'?favSize(z):{w:SPAN[z],h:1}));saveLay();card.classList.add('gone');
   setTimeout(()=>{closeSheet();renderBoard();const el=els[id];el.classList.add('in-w');el.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>el.classList.remove('in-w'),450)},180)});
 render();
 </script>
