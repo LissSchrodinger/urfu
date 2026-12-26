@@ -428,6 +428,44 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .sp-e{padding:16px 12px;font-size:14px;line-height:20px;color:var(--text-secondary)}
 .sp-h{display:flex;gap:16px;padding:10px 12px;flex:none}.sp-h span{display:flex;align-items:center;gap:6px;font-size:12px;line-height:14px;color:var(--text-tertiary)}
 .search input{cursor:pointer}
+/* страница «Контакты» (#kontakty): макета нет, нарисовано на сайте по согласованной схеме */
+.kp{display:none}.pg-k .kp{display:block}.pg-k>#head,.pg-k>#board,.pg-k>#wgFav{display:none}
+.kp-s{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;margin-top:12px;border-radius:9999px;background:var(--surface-primary);color:var(--text-tertiary);cursor:text;transition:box-shadow .15s ease-out}
+.kp-s:focus-within{box-shadow:inset 0 0 0 2px var(--border-focus)}.kp-s .i{width:20px;height:20px;flex:none}
+.kp-s input{flex:1;min-width:0;border:0;background:none;padding:0;font:400 16px/20px Montserrat,sans-serif;color:var(--text-primary);outline:none}
+.kp-s input:focus-visible{outline:none;box-shadow:none}.kp-s input::placeholder{color:var(--text-tertiary)}.kp-s input::-webkit-search-cancel-button{display:none}
+.kp-t{display:flex;gap:12px;margin-top:12px}.kp-t .kp-s{flex:1;margin-top:0}
+.kp-dp{height:48px;border-radius:9999px;border:0;background:var(--surface-primary);padding:0 16px 0 20px;display:inline-flex;align-items:center;gap:8px;font:500 14px/20px Montserrat,sans-serif;color:var(--text-primary);cursor:pointer;max-width:320px;flex:none;transition:background .15s ease-out}.kp-dp:hover{background:var(--surface-hover)}.kp-dp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kp-dp .i{width:16px;height:16px;flex:none;color:var(--text-tertiary)}
+.kp-dm{max-height:360px;overflow-y:auto;width:320px}.kp-dm .mi{height:auto;min-height:36px;padding:8px}.kp-dm .mi[aria-checked=true]{font-weight:600}.kp-dm .mi .i{width:16px;height:16px;flex:none;margin-left:auto}
+.kp-c{display:none}.kp-c .chip{background:var(--surface-primary)}.kp-c .chip:hover{background:var(--surface-hover)}.kp-c .chip[aria-pressed=true]{background:var(--accent-button);color:var(--accent-on-button)}
+.kp-b{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.kp-b.sel{grid-template-columns:minmax(0,1fr) 360px}
+.kp-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kp-sec{background:var(--surface-primary);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.kp-sec h2{margin:0;font-size:16px;line-height:24px;font-weight:600}.kp-sec h2 span{margin-left:6px;color:var(--text-tertiary);font-weight:500}
+.kp-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.kp-fc{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px 12px;align-items:start;padding:12px 44px 12px 16px;border-radius:12px;background:var(--surface-secondary);border:0;text-align:left;font:inherit;color:var(--text-primary);cursor:pointer;width:100%;transition:background .15s ease-out}
+.kp-fc:hover,.kp-fc[aria-current=true]{background:var(--surface-hover)}
+.kp-fw{position:relative}.kp-fw .cl-sb{position:absolute;right:6px;top:6px}
+.kp-fc .cl-ct{display:flex;flex-direction:column;gap:2px;grid-column:2;min-width:0}
+.kp-l{display:flex;flex-direction:column}
+.kp-r{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 150px 32px;align-items:center;gap:16px;padding:8px 8px 8px 12px;border-radius:12px;cursor:pointer;transition:background .15s ease-out}
+.kp-r:hover{background:var(--surface-hover-subtle)}.kp-r[aria-current=true]{background:var(--surface-hover)}
+.kp-r>button.kp-n{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;font:inherit;color:var(--text-primary);cursor:pointer;min-width:0}
+.kp-r>button.kp-n:focus-visible{outline:2px solid var(--border-focus);outline-offset:4px;border-radius:8px}
+.kp-r .kp-d,.kp-r .kp-p{font-size:13px;line-height:18px;color:var(--text-secondary);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kp-r .cl-sb{opacity:0}.kp-r:hover .cl-sb,.kp-r:focus-within .cl-sb,.kp-r .cl-sb[aria-pressed=true]{opacity:1}
+.kp-x{font-size:12px;line-height:16px;color:var(--text-tertiary);padding:0 12px 4px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 150px 32px;gap:16px}
+.kp-e{padding:8px 0 4px}.kp-e b{display:block;font-size:16px;line-height:24px;font-weight:600}.kp-e p{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--text-secondary)}
+.kp-a{position:sticky;top:40px;background:var(--surface-primary);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:20px}
+.kp-a .kp-ah{display:flex;align-items:flex-start;gap:8px}.kp-a .kp-ah>i{flex:1}
+.kp-a .cl-av{width:56px;height:56px;font-size:18px;line-height:24px}
+.kp-a h2{margin:0;font-size:20px;line-height:28px;font-weight:600}
+.kp-a .kp-rl{display:flex;flex-direction:column;gap:12px}
+.kp-a .kp-rl div{display:flex;flex-direction:column;gap:2px}.kp-a .kp-rl b{font-size:14px;line-height:20px;font-weight:500}.kp-a .kp-rl span{font-size:13px;line-height:18px;color:var(--text-secondary)}
+.kp-a .cl-pc{display:flex;flex-direction:column}.kp-a .cl-pc>div{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;min-height:32px}.kp-a .cl-pc>div>.i{width:16px;height:16px;flex:none;color:var(--text-tertiary)}
+.kp-a .cl-pc>div>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kp-a .cl-pc .cl-cp{margin-right:-8px}
+.kp-a .kp-ln{height:1px;background:var(--border-primary)}
 </style>
 </head>
 <body>
@@ -481,6 +519,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 <main class="content" id="app">
   <div class="head" id="head"></div>
   <div class="board" id="board"></div>
+  <section class="kp" id="kp" aria-label="Контакты"></section>
   <section class="wg wg-f" id="wgFav" data-id="fav" aria-label="Избранное"><div class="tb"><button class="g" aria-label="Переместить виджет «Избранное», стрелки"><svg class="i" viewBox="0 0 24 24" data-i="grip"></svg></button><button class="sz" data-z="M" aria-label="Размер M">M</button><button class="sz" data-z="L" aria-label="Размер L">L</button><button class="rmw" aria-label="Убрать виджет «Избранное» с главной"><svg class="i" viewBox="0 0 24 24" data-i="trash"></svg></button></div><div class="row" id="row" aria-label="Избранные сервисы"></div></section>
 </main>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
@@ -555,11 +594,11 @@ function toggleCat(k){
 }
 items.addEventListener('click',e=>{
   const h=e.target.closest('.cat-h');if(h){if(!h.hasAttribute('aria-disabled')&&!q.value.trim())toggleCat(h.parentElement.dataset.cat);return}
-  const s=e.target.closest('.sub');if(s){current={nav:null,sub:s.dataset.sub,cat:s.dataset.c};openCat=s.dataset.c;
+  const s=e.target.closest('.sub');if(s){if(s.dataset.sub==='Контакты'){location.hash='kontakty';return}if(location.hash)history.replaceState(null,'',location.pathname+location.search),route();current={nav:null,sub:s.dataset.sub,cat:s.dataset.c};openCat=s.dataset.c;
     if(q.value.trim()){q.value='';renderItems()}else{items.querySelectorAll('.sub[aria-current]').forEach(b=>b.removeAttribute('aria-current'));s.setAttribute('aria-current','page')}setNav();return}
-  const a=e.target.closest('[data-nav]');if(a){e.preventDefault();current={nav:a.dataset.nav};setNav();renderItems()}
+  const a=e.target.closest('[data-nav]');if(a){e.preventDefault();if(location.hash){history.replaceState(null,'',location.pathname+location.search);route()}current={nav:a.dataset.nav};setNav();renderItems()}
 });
-navEl.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();current={nav:a.dataset.nav};setNav();renderItems()});
+navEl.addEventListener('click',e=>{const a=e.target.closest('[data-nav]');if(!a)return;e.preventDefault();if(location.hash){history.replaceState(null,'',location.pathname+location.search);route()}current={nav:a.dataset.nav};setNav();renderItems()});
 q.addEventListener('input',()=>{renderItems();sbs.scrollTop=Math.min(sbs.scrollTop,items.offsetTop-sbs.offsetTop-8)});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';renderItems();q.blur()}});
 document.addEventListener('keydown',e=>{
@@ -660,7 +699,7 @@ rl.addEventListener('click',e=>{
   const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r;e.stopPropagation();
   if(r==='bell'){openNtf(b);return}
   if(r==='theme'){setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');renderRail();rl.querySelector('[data-r=theme]').focus();return}
-  if(r.startsWith('n:')){current={nav:r.slice(2)};setNav();renderItems();renderRail();rl.querySelector(`[data-r="${r}"]`).focus();return}
+  if(r.startsWith('n:')){if(location.hash){history.replaceState(null,'',location.pathname+location.search);route()}current={nav:r.slice(2)};setNav();renderItems();renderRail();rl.querySelector(`[data-r="${r}"]`).focus();return}
   setRail(false);
   if(r==='search'){setRail(true);openSearch();return}
   else if(r==='profile')setTimeout(()=>profile.click(),260);
@@ -698,7 +737,7 @@ const PPL=[
  {id:8,n:'Петров Сергей Николаевич',r:'Заведующий кафедрой',d:'Институт естественных наук и математики',e:'s.n.petrov@urfu.ru',p:'+7 (343) 389-94-12',c:'science'},
  {id:9,n:'Васильева Анна Павловна',r:'Ведущий специалист библиотеки',d:'Зональная научная библиотека',e:'a.p.vasileva@urfu.ru',p:'',c:'library'},
  {id:10,n:'Руденко Мария Андреевна',r:'Доцент',d:'Уральский гуманитарный институт',e:'m.a.rudenko@urfu.ru',p:'+7 (343) 375-45-90',c:'campus',dup:7}];
-const KPAGE='';/* адрес страницы «Контакты», пока страницы нет */
+const KPAGE='#kontakty';/* страница «Контакты» внутри ЛК */
 const CFKEY='urfu-lk-colfav';
 let colFav=JSON.parse(localStorage.getItem(CFKEY)||'null')||[1,2,3,4];
 const saveColFav=()=>localStorage.setItem(CFKEY,JSON.stringify(colFav));
@@ -740,6 +779,42 @@ function colInit(d){const inp=d.querySelector('input'),dd=d.querySelector('.cl-d
   document.addEventListener('click',e=>{if(!d.querySelector('.cl-s').contains(e.target)&&!clPop.contains(e.target))close()});
   renderColFav()}
 const clPop=document.getElementById('clPop');
+/* страница «Контакты» */
+const kp=document.getElementById('kp');let kpQ='',kpDep='',kpSel=null;
+const uniq=()=>PPL.filter(x=>!x.dup);
+const rolesOf=x=>PPL.filter(y=>y.id===x.id||y.dup===x.id);
+const DEPS=[...new Set(PPL.map(x=>x.d))].sort((a,b)=>a.localeCompare(b,'ru'));
+function kpList(){let r=kpQ.trim()?findPeople(kpQ):uniq().slice().sort((a,b)=>a.n.localeCompare(b.n,'ru'));if(kpDep)r=r.filter(x=>rolesOf(x).some(y=>y.d===kpDep));return r}
+function kpCard(x){const roles=rolesOf(x);return `<aside class="kp-a" aria-label="Карточка сотрудника"><div class="kp-ah">${avHTML(x)}<i></i>${starHTML(x)}<button type="button" class="cl-cp kp-cl" aria-label="Закрыть карточку">${svg('x')}</button></div>
+  <h2>${x.n}</h2><div class="kp-rl">${roles.map(y=>`<div><b>${y.r}</b><span>${y.d}</span></div>`).join('')}</div><div class="kp-ln"></div>
+  <div class="cl-pc"><div>${svg('mail')}<span>${x.e}</span><button type="button" class="cl-cp" data-cp="${x.e}" data-w="m" aria-label="Копировать почту">${svg('copy')}<span class="tip" aria-hidden="true">Копировать почту</span></button></div>
+  <div>${svg('phone')}<span>${x.p||'—'}</span>${x.p?`<button type="button" class="cl-cp" data-cp="${x.p}" data-w="p" aria-label="Копировать номер">${svg('copy')}<span class="tip" aria-hidden="true">Копировать номер</span></button>`:''}</div></div></aside>`}
+function renderKP(keep){if(!keep||!kp.firstChild){kp.innerHTML=`<div class="head"><div class="t"><span class="hi">Корпоративные</span><h1>Контакты</h1></div></div>
+  <div class="kp-t"><label class="kp-s">${svg('search')}<input id="kpQ" type="search" placeholder="ФИО, должность или телефон" aria-label="Найти сотрудника" autocomplete="off"></label><button type="button" class="kp-dp" aria-haspopup="menu" aria-expanded="false"><span></span>${svg('chevron-down')}</button></div>
+  <div class="kp-b"></div>`;
+  kp.querySelector('#kpQ').value=kpQ;kp.querySelector('#kpQ').addEventListener('input',e=>{kpQ=e.target.value;renderKPBody()})}
+  kp.querySelector('.kp-dp span').textContent=kpDep||'Все подразделения';
+  renderKPBody()}
+function renderKPBody(){const r=kpList(),favs=colFav.map(person).filter(Boolean),b=kp.querySelector('.kp-b'),x=kpSel&&person(kpSel);
+  const fav=!kpQ.trim()&&!kpDep&&favs.length?`<section class="kp-sec"><h2>Избранные<span>${favs.length}</span></h2><div class="kp-fg">${favs.map(y=>`<div class="kp-fw"><button type="button" class="kp-fc" data-p="${y.id}" aria-current="${kpSel===y.id}">${avHTML(y)}<span class="cl-tx"><b>${y.n}</b><span>${y.r}</span></span><span class="cl-ct"><span>${svg('mail')}<em>${y.e}</em></span><span>${svg('phone')}<em>${y.p||'—'}</em></span></span></button>${starHTML(y)}</div>`).join('')}</div></section>`:'';
+  const list=r.length?`<div class="kp-x" aria-hidden="true"><span>Сотрудник</span><span>Подразделение</span><span>Телефон</span><span></span></div><div class="kp-l">${r.map(y=>{const rs=rolesOf(y);return `<div class="kp-r" data-p="${y.id}" aria-current="${kpSel===y.id}"><button type="button" class="kp-n">${avHTML(y)}<span class="cl-tx"><b>${kpQ.trim()?hl(y.n,norm(kpQ.trim())):y.n}</b><span>${y.r}${rs.length>1?` и ещё ${rs.length-1}`:''}</span></span></button><span class="kp-d">${rs.map(z=>z.d).join(', ')}</span><span class="kp-p">${y.p||'—'}</span>${starHTML(y)}</div>`}).join('')}</div>`
+    :`<div class="kp-e"><b>Никого не нашли</b><p>Проверьте написание или ищите по должности, подразделению или телефону.</p></div>`;
+  b.classList.toggle('sel',!!x);
+  b.innerHTML=`<div class="kp-col">${fav}<section class="kp-sec"><h2>${kpQ.trim()||kpDep?'Найдено':'Все сотрудники'}<span>${r.length}</span></h2>${list}</section></div>${x?kpCard(x):''}`}
+const kpDm=document.createElement('div');kpDm.className='menu kp-dm';kpDm.setAttribute('role','menu');kpDm.tabIndex=-1;document.body.appendChild(kpDm);
+kpDm.addEventListener('click',e=>{e.stopPropagation();const m=e.target.closest('.mi');if(!m)return;kpDep=m.dataset.dep;closeMenus(true);renderKP(true)});
+kpDm.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const b=[...kpDm.querySelectorAll('.mi')],i=b.indexOf(document.activeElement);b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus()});
+kp.addEventListener('click',e=>{const dp=e.target.closest('.kp-dp');if(dp){e.stopPropagation();kpDm.innerHTML=[['','Все подразделения'],...DEPS.map(d=>[d,d])].map(([v,l])=>`<button type="button" class="mi" role="menuitemradio" data-dep="${esc(v)}" aria-checked="${kpDep===v}">${l}${kpDep===v?svg('check'):''}</button>`).join('');
+  toggleMenu(dp,kpDm,()=>{const r=dp.getBoundingClientRect();kpDm.style.left=Math.min(r.left,innerWidth-336)+'px';kpDm.style.top=(r.bottom+8)+'px'});return}
+  if(e.target.closest('.kp-cl')){kpSel=null;renderKPBody();return}
+  const cp=e.target.closest('.cl-cp[data-cp]');if(cp){navigator.clipboard&&navigator.clipboard.writeText(cp.dataset.cp).catch(()=>{});showToast(cp.dataset.w==='m'?'Почта скопирована':'Номер скопирован');return}
+  const p=e.target.closest('[data-p]');if(p){kpSel=+p.dataset.p;renderKPBody();const a=kp.querySelector('.kp-a');a&&a.querySelector('.kp-cl').focus({preventScroll:true})}});
+function route(){const h=decodeURIComponent(location.hash.slice(1)),on=h.startsWith('kontakty');
+  if(on){const ps=new URLSearchParams(h.split('?')[1]||'');if(ps.has('q'))kpQ=ps.get('q');if(ps.has('p')){kpSel=+ps.get('p');kpQ=kpQ||''}
+    closeMenus();current={nav:null,sub:'Контакты',cat:'corporate'};openCat='corporate';renderItems();setNav();app.classList.add('pg-k');renderKP();scrollTo(0,0)}
+  else if(app.classList.contains('pg-k')){app.classList.remove('pg-k');kpSel=null}}
+addEventListener('hashchange',route);
+
 /* общий поиск: сервисы и сотрудники в одном окне, как в прототипе «4 · Поиск» */
 const sp=document.getElementById('sp'),spQ=document.getElementById('spQ'),spR=document.getElementById('spR');
 sp.querySelector('[data-k=ud]').innerHTML=svg('arrow-up-down');sp.querySelector('[data-k=en]').innerHTML=svg('corner-down-left');
@@ -763,8 +838,8 @@ function openSearch(){closeMenus();spFrom=document.activeElement;spQ.value='';sp
 function closeSearch(back=true){sp.classList.remove('show');sp.setAttribute('aria-hidden','true');if(back&&spFrom&&spFrom!==q)spFrom.focus();else spQ.blur()}
 function pickSearch(i){const x=spList[i];if(!x)return;closeSearch(false);
   if(x.k==='s'){recent=[x.n,...recent.filter(v=>v!==x.n)].slice(0,8);localStorage.setItem(RKEY,JSON.stringify(recent));
-    const k=meta(x.n)[1];current={nav:null,sub:x.n,cat:k};openCat=CATS.find(c=>c[0]===k&&c[3].includes(x.n))?k:openCat;q.value='';renderItems();setNav();if(typeof renderRail==='function')renderRail()}
-  else{setTimeout(()=>openPerson(q,x.x.id,q.closest('.search')),20)}}
+    if(x.n==='Контакты'){location.hash='kontakty';return}if(location.hash){history.replaceState(null,'',location.pathname+location.search);route()}const k=meta(x.n)[1];current={nav:null,sub:x.n,cat:k};openCat=CATS.find(c=>c[0]===k&&c[3].includes(x.n))?k:openCat;q.value='';renderItems();setNav();if(typeof renderRail==='function')renderRail()}
+  else{location.hash='kontakty?p='+x.x.id}}
 const spP=sp.querySelector('.sp-p');
 function resizeSearch(fn){const h0=spP.offsetHeight;spP.style.height='';fn();const h1=spP.offsetHeight;if(h0===h1)return;spP.style.height=h0+'px';spP.offsetHeight;spP.style.height=h1+'px';clearTimeout(spP._t);spP._t=setTimeout(()=>spP.style.height='',220)}
 spQ.addEventListener('input',()=>{spSel=0;resizeSearch(renderSearch)});
@@ -787,7 +862,7 @@ function toggleColFav(id){const x=person(id),sn=shortName(x.n),snap=colFav.slice
   if(colFav.includes(id)){colFav=colFav.filter(v=>v!==id);showToast(`Убрали из избранного: ${sn}`,back)}
   else{colFav=[id,...colFav];showToast(`${sn} — в избранном`,back)}
   saveColFav();colRefresh()}
-function colRefresh(){renderColFav();document.querySelectorAll('.cl-sb[data-f]').forEach(b=>{const f=colFav.includes(+b.dataset.f);b.setAttribute('aria-pressed',f);const t=f?'Убрать из избранного':'В избранное';b.setAttribute('aria-label',t);b.querySelector('.tip').textContent=t})}
+function colRefresh(){renderColFav();if(app.classList.contains('pg-k'))renderKP(true);document.querySelectorAll('.cl-sb[data-f]').forEach(b=>{const f=colFav.includes(+b.dataset.f);b.setAttribute('aria-pressed',f);const t=f?'Убрать из избранного':'В избранное';b.setAttribute('aria-label',t);b.querySelector('.tip').textContent=t})}
 document.addEventListener('click',e=>{const b=e.target.closest('.cl-sb[data-f]');if(!b)return;e.stopPropagation();toggleColFav(+b.dataset.f)},true);
 clPop.addEventListener('click',e=>{e.stopPropagation();const c=e.target.closest('.cl-cp');if(!c)return;navigator.clipboard&&navigator.clipboard.writeText(c.dataset.cp).catch(()=>{});showToast(c.dataset.w==='m'?'Почта скопирована':'Номер скопирован')});
 const favSize=z=>z==='L'?{w:6,h:1}:{w:2,h:2};
@@ -1019,7 +1094,7 @@ shL.addEventListener('click',e=>{const zb=e.target.closest('.szs button');if(zb)
   const b=e.target.closest('.ad');if(!b)return;const card=b.closest('.wc'),id=card.dataset.id,z=(card.querySelector('.szs [aria-pressed=true]')||{}).dataset?.z||WID[id].s[0];
   lay.push(Object.assign({id},id==='fav'?favSize(z):{w:SPAN[z],h:1}));saveLay();card.classList.add('gone');
   setTimeout(()=>{closeSheet();renderBoard();const el=els[id];el.classList.add('in-w');el.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>el.classList.remove('in-w'),450)},180)});
-render();
+render();route();
 </script>
 </body>
 </html>
