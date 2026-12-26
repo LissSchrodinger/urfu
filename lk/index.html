@@ -497,7 +497,7 @@ const DEF=['Документооборот','Рейтинг НПР','Корпо�
 let fav=JSON.parse(localStorage.getItem(KEY)||'null')||DEF.slice();let edit=false,before=null;
 const head=document.getElementById('head'),row=document.getElementById('row'),app=document.getElementById('app');
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(fav));if(typeof board!=='undefined'&&board.isConnected)layout(lay,true)};
-/* board: 6-column grid (decision 22.10: S=2, M=4, L=6 columns, row 272, vertical M=2x2; «Избранное» row 128); widgets are an ordered list placed in reading order (never backfilling earlier gaps), so moving or resizing one pushes the ones after it */
+/* board: 6-column grid (decision 22.10: S=2, M=4, L=6 columns, row 272, vertical M=2x2; «Избранное» row 128); widgets are an ordered list placed in reading order (never backfilling earlier gaps; a widget dropped into an empty cell keeps that column and does not move the cursor), so moving or resizing one pushes the ones after it */
 const LKEY='urfu-lk-board6',board=document.getElementById('board'),wgFav=document.getElementById('wgFav');
 const DSH='<svg class="dsh" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="19.5"/></svg>';
 /* widgets from the prototype sheet «Добавить виджет»; content is a stub */
@@ -518,7 +518,7 @@ const has=id=>lay.some(x=>x.id===id);
 const hOf=x=>x.h||1;
 const sizeOf=x=>x.id==='fav'?(x.w>=6?'L':'M'):Object.keys(SPAN).find(k=>SPAN[k]===x.w);
 function pack(list){const occ=[],pos={};const free=(r,c,w,h)=>{for(let i=r;i<r+h;i++)for(let j=c;j<c+w;j++)if(occ[i]&&occ[i][j])return false;return true};
-  let cr=0,cc=0;list.forEach(x=>{const w=x.w,h=x.h||hOf(x);for(let r=cr;;r++){let done=false;for(let c=r===cr?cc:0;c+w<=6;c++)if(free(r,c,w,h)){cr=r;cc=c+w;for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=1}pos[x.id]={r,c,w,h};done=true;break}if(done)break}});
+  let cr=0,cc=0;list.forEach(x=>{const w=x.w,h=x.h||hOf(x),pc=x.c==null?null:Math.min(x.c,6-w);for(let r=cr;;r++){let done=false;for(let c=pc==null?(r===cr?cc:0):pc;c+w<=6&&(pc==null||c===pc);c++)if((r>cr||c>=cc)&&free(r,c,w,h)){if(pc==null){cr=r;cc=c+w}for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=1}pos[x.id]={r,c,w,h};done=true;break}if(done)break}});
   const rh=occ.map((_,r)=>list.some(x=>x.id==='fav'&&(x.h||1)===1&&x.w>=6&&pos.fav&&pos.fav.r===r)?128:272);return {pos,occ,rows:occ.length,rh}}
 const place=(el,p)=>{el.style.gridRow=(p.r+1)+' / span '+p.h;el.style.gridColumn=(p.c+1)+' / span '+p.w};
 const skel={rows:'<div class="ln"><i></i><i class="e"></i></div>'.repeat(3),blocks:'<div class="ln"></div>'.repeat(3),
@@ -708,7 +708,7 @@ board.addEventListener('pointerdown',e=>{
   const el=g.closest('.wg'),id=el.dataset.id,me=lay.find(x=>x.id===id),rc=el.getBoundingClientRect(),ox=e.clientX-rc.left,oy=e.clientY-rc.top;
   const slot=document.createElement('div');slot.className='wslot';board.appendChild(slot);
   el.classList.add('lifted-w');el.style.width=rc.width+'px';el.style.height=rc.height+'px';el.style.left=rc.left+'px';el.style.top=rc.top+'px';app.appendChild(el);board.classList.add('dragging');
-  const others=lay.filter(x=>x.id!==id),S={id:'@slot',w:me.w,h:hOf(me)};let at=lay.indexOf(me),lastK='',cur=[...others];cur.splice(at,0,S);let P=layout(cur);
+  const others=lay.filter(x=>x.id!==id),S={id:'@slot',w:me.w,h:hOf(me),c:me.c==null?null:me.c};let pc0=S.c;let at=lay.indexOf(me),lastK='',cur=[...others];cur.splice(at,0,S);let P=layout(cur);
   const cellAt=(x,y)=>{const b=board.getBoundingClientRect(),cw=(b.width-60)/6;let r=0,t=b.top;const rh=P.rh.concat([272,272]);while(r<rh.length-1&&y>t+rh[r]+6){t+=rh[r]+12;r++}if(y<b.top)r=-1;return {r,c:Math.max(0,Math.min(5,Math.floor((x-b.left)/(cw+12))))}};
   const mv=ev=>{el.style.left=(ev.clientX-ox)+'px';el.style.top=(ev.clientY-oy)+'px';
     const {r,c}=cellAt(ev.clientX,ev.clientY);let idx;
@@ -716,11 +716,11 @@ board.addEventListener('pointerdown',e=>{
     if(!hit&&sp&&r>=sp.r&&r<sp.r+sp.h&&c>=sp.c&&c<sp.c+sp.w)return;
     let k;if(hit){const hb=els[hit.id].getBoundingClientRect(),after=hit.w>=6?ev.clientY>hb.top+hb.height/2:ev.clientX>hb.left+hb.width/2;idx=others.indexOf(hit)+(after?1:0);k=hit.id+(after?'>':'<')}
     else{idx=others.filter(x=>{const p=P.pos[x.id];return p&&(p.r<r||p.r===r&&p.c<c)}).length;k='c'+r+','+c}
-    if(k===lastK)return;lastK=k;
-    if(idx===at)return;at=idx;cur=[...others];cur.splice(at,0,S);P=layout(cur,true)};
+    if(k===lastK)return;lastK=k;S.c=hit?null:Math.max(0,Math.min(6-me.w,c-c%2));
+    if(idx===at&&S.c===pc0)return;at=idx;pc0=S.c;cur=[...others];cur.splice(at,0,S);P=layout(cur,true)};
   let done=false;const up=()=>{if(done)return;done=true;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('blur',up);
     board.classList.remove('dragging');slot.remove();const a=el.getBoundingClientRect();el.classList.remove('lifted-w');el.style.width=el.style.height=el.style.left=el.style.top='';
-    lay=[...others];lay.splice(at,0,me);saveLay();board.appendChild(el);layout();animFrom(el,a,'rotate(-1deg)')};
+    me.c=S.c;if(me.c==null)delete me.c;lay=[...others];lay.splice(at,0,me);saveLay();board.appendChild(el);layout();animFrom(el,a,'rotate(-1deg)')};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);
 });
 /* add-widget sheet */
