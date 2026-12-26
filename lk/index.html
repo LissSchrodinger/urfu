@@ -390,7 +390,7 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 /* общий поиск (прототип «4 · Поиск»): окно над страницей */
 .sp{position:fixed;inset:0;z-index:40;background:var(--surface-glass-on-media);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding-top:112px;opacity:0;pointer-events:none;transition:opacity .15s ease-out}
 .sp.show{opacity:1;pointer-events:auto}
-.sp-p{width:640px;max-width:calc(100vw - 32px);max-height:calc(100vh - 160px);display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:20px;background:var(--surface-raised);box-shadow:var(--shadow-l);transform:translateY(-8px);transition:transform .15s ease-out}
+.sp-p{width:640px;max-width:calc(100vw - 32px);max-height:calc(100vh - 160px);display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:20px;background:var(--surface-raised);box-shadow:var(--shadow-l);transform:translateY(-8px);transition:transform .15s ease-out,height .2s ease-out;overflow:hidden}
 .sp.show .sp-p{transform:none}
 .sp-f{display:flex;align-items:center;gap:12px;padding:14px;color:var(--text-tertiary);flex:none}
 .sp-f .i{width:20px;height:20px;flex:none}
@@ -748,7 +748,9 @@ function pickSearch(i){const x=spList[i];if(!x)return;closeSearch(false);
   if(x.k==='s'){recent=[x.n,...recent.filter(v=>v!==x.n)].slice(0,8);localStorage.setItem(RKEY,JSON.stringify(recent));
     const k=meta(x.n)[1];current={nav:null,sub:x.n,cat:k};openCat=CATS.find(c=>c[0]===k&&c[3].includes(x.n))?k:openCat;q.value='';renderItems();setNav();if(typeof renderRail==='function')renderRail()}
   else{setTimeout(()=>openPerson(q,x.x.id,q.closest('.search')),20)}}
-spQ.addEventListener('input',()=>{spSel=0;renderSearch()});
+const spP=sp.querySelector('.sp-p');
+function resizeSearch(fn){const h0=spP.offsetHeight;spP.style.height='';fn();const h1=spP.offsetHeight;if(h0===h1)return;spP.style.height=h0+'px';spP.offsetHeight;spP.style.height=h1+'px';clearTimeout(spP._t);spP._t=setTimeout(()=>spP.style.height='',220)}
+spQ.addEventListener('input',()=>{spSel=0;resizeSearch(renderSearch)});
 spQ.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!spList.length)return;spSel=(spSel+(e.key==='ArrowDown'?1:-1)+spList.length)%spList.length;markSel()}
   else if(e.key==='Enter'){e.preventDefault();pickSearch(spSel)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSearch()}
   else if(e.key==='Tab')e.preventDefault()});
