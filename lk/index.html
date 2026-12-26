@@ -495,7 +495,7 @@ const DEF=['Документооборот','Рейтинг НПР','Корпо�
 let fav=JSON.parse(localStorage.getItem(KEY)||'null')||DEF.slice();let edit=false,before=null;
 const head=document.getElementById('head'),row=document.getElementById('row'),app=document.getElementById('app');
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(fav));if(typeof board!=='undefined'&&board.isConnected)layout(lay,true)};
-/* board: 3-column grid of 128px rows; widgets are an ordered list and pack first-fit, so moving or resizing one pushes the others */
+/* board: 3-column grid of 128px rows; widgets are an ordered list placed in reading order (never backfilling earlier gaps), so moving or resizing one pushes the ones after it */
 const LKEY='urfu-lk-board',board=document.getElementById('board'),wgFav=document.getElementById('wgFav');
 const DSH='<svg class="dsh" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="19.5"/></svg>';
 /* widgets from the prototype sheet «Добавить виджет»; content is a stub */
@@ -516,7 +516,7 @@ const has=id=>lay.some(x=>x.id===id);
 const favH=w=>{const n=Math.min(fav.length+1,MAX);return w>=3?Math.ceil(n/6):Math.ceil(n/2)};
 const hOf=x=>x.id==='fav'?favH(x.w):2;
 function pack(list){const occ=[],pos={};const free=(r,c,w,h)=>{for(let i=r;i<r+h;i++)for(let j=c;j<c+w;j++)if(occ[i]&&occ[i][j])return false;return true};
-  list.forEach(x=>{const w=x.w,h=x.h||hOf(x);for(let r=0;;r++){let done=false;for(let c=0;c+w<=3;c++)if(free(r,c,w,h)){for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=1}pos[x.id]={r,c,w,h};done=true;break}if(done)break}});
+  let cr=0,cc=0;list.forEach(x=>{const w=x.w,h=x.h||hOf(x);for(let r=cr;;r++){let done=false;for(let c=r===cr?cc:0;c+w<=3;c++)if(free(r,c,w,h)){cr=r;cc=c+w;for(let i=r;i<r+h;i++){occ[i]=occ[i]||[];for(let j=c;j<c+w;j++)occ[i][j]=1}pos[x.id]={r,c,w,h};done=true;break}if(done)break}});
   return {pos,occ,rows:occ.length}}
 const place=(el,p)=>{el.style.gridRow=(p.r+1)+' / span '+p.h;el.style.gridColumn=(p.c+1)+' / span '+p.w};
 const skel={rows:'<div class="ln"><i></i><i class="e"></i></div>'.repeat(3),blocks:'<div class="ln"></div>'.repeat(3),
@@ -705,14 +705,15 @@ board.addEventListener('pointerdown',e=>{
   const el=g.closest('.wg'),id=el.dataset.id,me=lay.find(x=>x.id===id),rc=el.getBoundingClientRect(),ox=e.clientX-rc.left,oy=e.clientY-rc.top;
   const slot=document.createElement('div');slot.className='wslot';board.appendChild(slot);
   el.classList.add('lifted-w');el.style.width=rc.width+'px';el.style.height=rc.height+'px';el.style.left=rc.left+'px';el.style.top=rc.top+'px';app.appendChild(el);board.classList.add('dragging');
-  const others=lay.filter(x=>x.id!==id),S={id:'@slot',w:me.w,h:hOf(me)};let at=lay.indexOf(me),cur=[...others];cur.splice(at,0,S);let P=layout(cur);
+  const others=lay.filter(x=>x.id!==id),S={id:'@slot',w:me.w,h:hOf(me)};let at=lay.indexOf(me),lastK='',cur=[...others];cur.splice(at,0,S);let P=layout(cur);
   const cellAt=(x,y)=>{const b=board.getBoundingClientRect(),cw=(b.width-24)/3;return {r:Math.floor((y-b.top)/140),c:Math.max(0,Math.min(2,Math.floor((x-b.left)/(cw+12))))}};
   const mv=ev=>{el.style.left=(ev.clientX-ox)+'px';el.style.top=(ev.clientY-oy)+'px';
     const {r,c}=cellAt(ev.clientX,ev.clientY);let idx;
-    const hit=others.find(x=>{const p=P.pos[x.id];return p&&r>=p.r&&r<p.r+p.h&&c>=p.c&&c<p.c+p.w});
-    if(hit){const hb=els[hit.id].getBoundingClientRect(),after=hit.w>=3?ev.clientY>hb.top+hb.height/2:ev.clientX>hb.left+hb.width/2;idx=others.indexOf(hit)+(after?1:0)}
-    else if(r>=0&&r<P.rows&&P.occ[r]&&P.occ[r][c]&&P.pos['@slot'])return;
-    else idx=others.filter(x=>{const p=P.pos[x.id];return p&&(p.r<r||p.r===r&&p.c<c)}).length;
+    const hit=others.find(x=>{const p=P.pos[x.id];return p&&r>=p.r&&r<p.r+p.h&&c>=p.c&&c<p.c+p.w});const sp=P.pos['@slot'];
+    if(!hit&&sp&&r>=sp.r&&r<sp.r+sp.h&&c>=sp.c&&c<sp.c+sp.w)return;
+    let k;if(hit){const hb=els[hit.id].getBoundingClientRect(),after=hit.w>=3?ev.clientY>hb.top+hb.height/2:ev.clientX>hb.left+hb.width/2;idx=others.indexOf(hit)+(after?1:0);k=hit.id+(after?'>':'<')}
+    else{idx=others.filter(x=>{const p=P.pos[x.id];return p&&(p.r<r||p.r===r&&p.c<c)}).length;k='c'+r+','+c}
+    if(k===lastK)return;lastK=k;
     if(idx===at)return;at=idx;cur=[...others];cur.splice(at,0,S);P=layout(cur,true)};
   let done=false;const up=()=>{if(done)return;done=true;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('blur',up);
     board.classList.remove('dragging');slot.remove();const a=el.getBoundingClientRect();el.classList.remove('lifted-w');el.style.width=el.style.height=el.style.left=el.style.top='';
