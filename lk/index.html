@@ -155,7 +155,8 @@ mark{background:none;color:var(--text-primary);font-weight:600}
 .btn.gh:hover{background:var(--surface-hover)}
 .btn.pri{background:var(--accent-button);color:var(--accent-on-button)}.btn.pri:hover{background:var(--accent-button-hover)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;position:relative;min-height:128px}
-.fav-s .tile,.fav-s .add,.fav-s .slot{width:calc((100% - 12px)/2)}
+.fav-s .row{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));height:100%}
+.fav-s .tile,.fav-s .add,.fav-s .slot{width:auto;height:auto}
 .tile,.add,.slot{width:calc((100% - 60px)/6);height:128px;border-radius:20px;flex:none;position:relative}
 .tile{background:var(--surface-primary);padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:box-shadow .15s ease-out,background .15s ease-out;cursor:pointer;user-select:none;outline:none}
 .tile:hover{box-shadow:var(--shadow-hover)}
