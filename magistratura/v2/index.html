@@ -1734,9 +1734,9 @@ main.n2 .fi.op .fq{padding-bottom:16px!important}
 .cbox .csw select:focus{outline:none;box-shadow:inset 0 0 0 1px var(--color-text-primary)}
 .cbox .cfl.bad .csw select,.cbox .cfl.bad .csw select:hover{box-shadow:inset 0 0 0 1px var(--color-border-danger)!important}
 .cbox .csw svg{position:absolute;right:16px;top:14px;color:var(--color-text-secondary);pointer-events:none}
-/* 16.12 Василиса: на десктопе окно шире (640), «Имя» и «Телефон или почта» в одну строку (17.12: «ФИО» и «Почта») — окно ниже. На телефоне поля друг под другом. */
+/* 16.12 Василиса: на десктопе окно шире (640), «ФИО» и «Почта» друг под другом во всю ширину на всех экранах (28.12, как в ДС Consultation). */
 .cbox .crow{display:block}
-@media (min-width:768px){.cbox{width:min(640px,100%)}.cbox .crow{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}}
+@media (min-width:768px){.cbox{width:min(640px,100%)}}
 /* 16.12 Василиса: свой список вместо системного (Figma ДС: SelectFieldOption 1729:783, SelectFieldMenu 1729:784, показ 1729:837 / 1729:968).
    Десктоп — список под полем (до 7,5 пункта, прокрутка), телефон (<768) — шторка снизу с заголовком и крестиком. Пункт: 16/24, отступы 12, r8; выбранный — medium + галочка справа; наведение — surface/hover. Нативный select остаётся скрытым для значения и проверки. */
 .cbox .csw select{position:absolute;inset:0;opacity:0;pointer-events:none}
