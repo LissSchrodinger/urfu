@@ -46,6 +46,7 @@
 </nav>
 </section>
 <div class="common"><h2>Общее</h2><nav>
+<a href="afisha/" target="_blank" rel="noopener">Единая афиша <span><time>30.12</time>↗</span></a>
 <a href="https://www.figma.com/design/4Vl31UNoj8inNRE4nStFLQ/" target="_blank" rel="noopener">Дизайн-система УрФУ в Figma <span><time>24.11</time>↗</span></a>
 </nav></div></main><script>const B=[...document.querySelectorAll('[role=tab]')];function go(k,push){B.forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);document.getElementById('p-'+b.dataset.k).hidden=!on});if(push)history.replaceState(null,'','#'+k)}
 B.forEach(b=>b.onclick=()=>go(b.dataset.k,1));document.querySelector('.seg').onkeydown=e=>{const i=B.findIndex(b=>b.getAttribute('aria-selected')==='true');const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=B[(i+d+B.length)%B.length];go(n.dataset.k,1);n.focus()}};
