@@ -396,7 +396,7 @@ a.xl{color:var(--color-track-first-link);font-weight:500}#tbl.sci a.xl{color:var
 .lb em{display:block;font-style:normal;font:var(--text-caption-s);margin-top:var(--spacing-4)}
 .v{font-weight:500;min-width:0}
 .v .big{font:500 var(--text-title-l);display:block}
-.v .bvi{display:inline-flex;align-items:center;gap:var(--spacing-4);height:28px;padding:0 var(--spacing-10) 0 var(--spacing-8);border-radius:var(--radius-8);background:var(--color-surface-secondary);font:var(--text-body-m);font-weight:600;color:var(--color-text-primary)}.v .bvi svg{width:18px;height:18px;flex:none;color:var(--color-track-accent)}.v .bvi+small{display:block;margin-top:var(--spacing-6)} /* 30.12: весь бюджет занят по БВИ */
+.v .bvi{display:inline-flex;align-items:center;gap:var(--spacing-4);height:28px;padding:0 var(--spacing-10) 0 var(--spacing-8);border-radius:var(--radius-8);background:var(--color-surface-secondary);font:var(--text-body-m);font-weight:600;color:var(--color-text-primary)}.v .bvi svg{width:18px;height:18px;flex:none;color:var(--color-track-accent)}.v .bvi{position:relative;cursor:default}.bvTip.tip{position:fixed;right:auto;z-index:50;font-weight:500}.bvTip.on{opacity:1;visibility:visible} /* 30.12: весь бюджет занят по БВИ */
 .v small{display:block;font:var(--text-caption-s);font-weight:400;color:var(--color-text-tertiary);margin-top:var(--spacing-4)}
 .v ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--spacing-4)}
 .v li{display:flex;justify-content:space-between;gap:var(--spacing-12);max-width:240px}
@@ -648,7 +648,7 @@ let G;const G1=[
  {t:'Поступление',r:[
   {k:'must',l:'Обязательные экзамены',e:'минимальный балл ЕГЭ',f:p=>list(p.must),q:p=>JSON.stringify(p.must)},
   {k:'opt',l:'Экзамен по выбору',f:p=>list(p.opt),q:p=>JSON.stringify(p.opt)},
-  {k:'pass',l:'Проходной балл на бюджет',e:'2025 год',f:p=>p.pass==='БВИ'?`<span class="bvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>БВИ</span><small>все бюджетные места заняли поступившие без вступительных испытаний</small>`:p.pass?`<span class="big">${p.pass}</span>`:null,q:p=>p.pass},
+  {k:'pass',l:'Проходной балл на бюджет',e:'2025 год',f:p=>p.pass==='БВИ'?`<span class="bvi" tabindex="0" role="img" data-tip="Все бюджетные места заняли поступившие без вступительных испытаний" aria-label="БВИ. Все бюджетные места заняли поступившие без вступительных испытаний"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>БВИ</span>`:p.pass?`<span class="big">${p.pass}</span>`:null,q:p=>p.pass},
   {k:'bud',l:'Бюджетные места',f:p=>{if(p.F)return byF(p,x=>x.b||null);const s=p.b.reduce((a,b)=>a+b,0);return `<span class="big">${s}</span><small>${p.b.map((x,i)=>x?QN[i]+'\u00a0'+x:'').filter(Boolean).join(', ')}</small>`},q:p=>p.F?JSON.stringify(p.F.map(x=>x.b)):p.b.join()},
   {k:'paid',l:'Платные места',f:p=>p.F?byF(p,x=>x.paid):`<span class="big">${p.paid}</span>`,q:p=>p.F?JSON.stringify(p.F.map(x=>x.paid)):p.paid}]},
  {t:'Стоимость',r:[
@@ -756,6 +756,10 @@ document.addEventListener('touchmove',e=>{if(!tx)return;const dx=e.touches[0].cl
 document.addEventListener('touchend',()=>{if(!tx)return;const t=tx;tx=null;if(!t.h)return;const c=document.querySelector('.cols'),pw=pgW(c);let i=Math.round(t.s/pw);if(t.dx<-40)i++;else if(t.dx>40)i--;goPage(i)});
 function stuck(){mini();const e=$('stick');if(e)e.classList.toggle('stuck',scrollY>0&&e.getBoundingClientRect().top<=0&&getComputedStyle(e).position==='sticky')}
 addEventListener('scroll',stuck,{passive:true});
+/* подсказка у «БВИ»: плавающая, потому что ряд обрезает содержимое; над значком, до края ≥12 (30.12) */
+{const t=document.createElement('div');t.className='tip bvTip';t.setAttribute('role','tooltip');document.body.append(t);
+ const hide=()=>t.classList.remove('on'),on=e=>{const b=e.target.closest&&e.target.closest('.bvi');if(!b)return hide();t.textContent=b.dataset.tip;const r=b.getBoundingClientRect(),h=t.offsetHeight;t.style.left=Math.min(Math.max(12,r.left),innerWidth-t.offsetWidth-12)+'px';t.style.top=(r.top-h-8>12?r.top-h-8:r.bottom+8)+'px';t.classList.add('on')};
+ document.addEventListener('pointerover',on);document.addEventListener('focusin',on);addEventListener('scroll',hide,{passive:true,capture:true});addEventListener('keydown',e=>e.key==='Escape'&&hide())}
 let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth===vw)return;vw=innerWidth;render()});
 function popHtml(){return G.map(g=>`<h3>${g.t}</h3>`+g.r.map(r=>`<label class="ck"><input type="checkbox" data-k="${r.k}" ${st.off.includes(r.k)?'':'checked'}><span>${CK}</span>${r.l}</label>`).join('')).join('')+`<button type="button" class="reset" ${st.off.length?'':'disabled'}>Показать все строки</button>`}
 function sheet(){$('diff2').checked=st.diff;$('shL').innerHTML=popHtml()}

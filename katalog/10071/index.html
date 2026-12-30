@@ -1540,12 +1540,10 @@ html[data-head=bez] .p5fm.qf.nh .nc span{display:inline}
 .nhP .v b{display:block;font:var(--text-body-m);font-weight:600;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .nhP .v span{display:block;font:var(--text-caption-s);font-weight:500;color:var(--color-text-secondary)}
 html[data-head=old] .nhP{display:none}
-/* 30.12: весь бюджет занят поступившими без вступительных испытаний — вместо балла значок «БВИ» и пояснение (просьба УрФУ, вариант B — Василиса) */
+/* 30.12: весь бюджет занят поступившими без вступительных испытаний — вместо балла значок «БВИ», пояснение в подсказке (Василиса) */
 .nhP .v .bvi,.pqS .bvi{display:inline-flex;align-items:center;gap:var(--spacing-4);height:24px;padding:0 var(--spacing-8) 0 var(--spacing-6);border-radius:var(--radius-8);background:var(--color-surface-primary);font:var(--text-body-s);font-weight:600;color:var(--color-text-primary)}
 .pqS .bvi{background:var(--color-surface-secondary)}
-.bvi svg{width:16px;height:16px;flex:none;color:var(--color-track-accent)}
-.nhP:where(.bv){flex-wrap:wrap;row-gap:var(--spacing-12)}
-.nhP .bvT{flex-basis:100%;padding-top:var(--spacing-12);border-top:1px solid var(--color-border-primary);font:var(--text-caption-s);font-weight:500;color:var(--color-text-secondary);text-wrap:pretty}
+.bvi{cursor:default}.bvi svg{width:16px;height:16px;flex:none;color:var(--color-track-accent)}
 /* /NH */
 
 /* «Документы»: без линий над рядами, отступы те же (09.12) */
@@ -1770,7 +1768,7 @@ html .p5w .p5n div{padding:0 var(--spacing-12)}html .p5w .p5n div:first-child{pa
 html .qx b{white-space:normal}
 html .p5fm button .nr{flex-wrap:wrap;column-gap:var(--spacing-12);row-gap:2px}
 html .p5fm button .nr>b,html .p5fm button .nr .k{white-space:nowrap}
-html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12);flex-wrap:nowrap}
+html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}
 html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}
 html .nhP .v{text-align:left}
 }
@@ -1789,7 +1787,7 @@ html .p5s>.p5a .p5b2{flex:none}
 }
 @media (min-width:768px) and (max-width:1023px){html .pjPH{font-weight:600}
 html .p5fm button .nr{flex-wrap:wrap;column-gap:var(--spacing-12);row-gap:var(--spacing-2)}html .p5fm button .nr>b,html .p5fm button .nr .k{white-space:nowrap}
-html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12);flex-wrap:nowrap}html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}html .nhP .v{text-align:left}}
+html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}html .nhP .v{text-align:left}}
 @media (min-width:1024px) and (max-width:1279px){html .sec.mK{grid-template-columns:minmax(0,1fr)}html .mK .fq{padding:var(--spacing-24) 0 0}}
 /* 13.12: от подчёркивания таба до содержимого видно 40 (десктоп, планшет) и 32 (телефон): 16 внутри полосы + отступ страницы. Табы принадлежат содержимому, поэтому зазор меньше отступа между разделами */
 #pages>.page{padding-top:var(--spacing-24)}
@@ -3535,7 +3533,7 @@ function init(id){
 /* подсказки: один плавающий элемент; под элементом, не помещается — над; до края ≥12 */
 (()=>{const tt=$('#tt');let cur=null;
  const show=el=>{cur=el;tt.textContent=el.dataset.tip;tt.classList.add('on');const r=el.getBoundingClientRect(),w=tt.offsetWidth,h=tt.offsetHeight;
-  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-12)y=r.top-h-8;tt.style.left=x+'px';tt.style.top=y+'px'};
+  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-12||(el.matches('.bvi')&&r.top-h-8>12))y=r.top-h-8;tt.style.left=x+'px';tt.style.top=y+'px'};
  const hide=()=>{cur=null;tt.classList.remove('on')};
  const noTip=(el,e)=>el&&el.matches('.p5cm,.btn.cm,.tAi *')&&el.getAttribute('aria-disabled')!=='true'&&((e&&e.pointerType==='touch')||matchMedia('(hover:none)').matches)?null:el;document.addEventListener('pointerover',e=>{const el=noTip(e.target.closest('[data-tip]'),e);if(el&&el!==cur)show(el);else if(!el&&cur)hide()});
  addEventListener('scroll',hide,{passive:true});addEventListener('keydown',e=>e.key==='Escape'&&hide());
@@ -3656,8 +3654,8 @@ const paint=(anim)=>{const h0=fm.offsetHeight,hb=[...fm.children].map(e=>e.offse
   on.animate([{boxShadow:'inset 0 0 0 1px var(--color-border-primary)'},{boxShadow:'inset 0 0 0 2px var(--lv)'}],{duration:200,easing:'ease-out'})}};
 fm.addEventListener('click',e=>{const b=e.target.closest('button[data-fm]');if(!b||+b.dataset.fm===sel)return;e.stopImmediatePropagation();sel=+b.dataset.fm;paint(true)},true);
 /* проходной балл */
-window.BVI='<span class="bvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>БВИ</span>';
-function nhPass(P,f,anim){const was=!P.hidden;P.hidden=!f.pb&&!f.pp;if(anim&&!RM.matches&&!P.hidden)(was?P.querySelector('.vs'):P).animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});const bv=f.pb==='БВИ';P.classList.toggle('bv',bv);const T=P.querySelector('.bvT');if(T)T.remove();if(bv)P.insertAdjacentHTML('beforeend','<div class="bvT">Все бюджетные места заняли поступившие без вступительных испытаний (БВИ)</div>');P.querySelector('.vs').innerHTML=(f.pb?`<div class="v"><b>${bv?window.BVI:f.pb}</b><span>на бюджет</span></div>`:'')+(f.pp?`<div class="v"><b>${f.pp}</b><span>на платное</span></div>`:'')}
+window.BVI='<span class="bvi" tabindex="0" role="img" data-tip="Все бюджетные места заняли поступившие без вступительных испытаний" aria-label="БВИ. Все бюджетные места заняли поступившие без вступительных испытаний"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>БВИ</span>';
+function nhPass(P,f,anim){const was=!P.hidden;P.hidden=!f.pb&&!f.pp;if(anim&&!RM.matches&&!P.hidden)(was?P.querySelector('.vs'):P).animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});const bv=f.pb==='БВИ';P.querySelector('.vs').innerHTML=(f.pb?`<div class="v"><b>${bv?window.BVI:f.pb}</b><span>на бюджет</span></div>`:'')+(f.pp?`<div class="v"><b>${f.pp}</b><span>на платное</span></div>`:'')}
 const ex=s.querySelector('.p5e');(ex||fm).insertAdjacentHTML('afterend',`<div class="nhP"><div><span class="nhL">Проходной балл</span><small>в ${PASS.y} году</small></div><div class="vs"></div></div>`);
 paint();
 })();
