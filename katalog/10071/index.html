@@ -1540,6 +1540,12 @@ html[data-head=bez] .p5fm.qf.nh .nc span{display:inline}
 .nhP .v b{display:block;font:var(--text-body-m);font-weight:600;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
 .nhP .v span{display:block;font:var(--text-caption-s);font-weight:500;color:var(--color-text-secondary)}
 html[data-head=old] .nhP{display:none}
+/* 30.12: весь бюджет занят поступившими без вступительных испытаний — вместо балла значок «БВИ» и пояснение (просьба УрФУ, вариант B — Василиса) */
+.nhP .v .bvi,.pqS .bvi{display:inline-flex;align-items:center;gap:var(--spacing-4);height:24px;padding:0 var(--spacing-8) 0 var(--spacing-6);border-radius:var(--radius-8);background:var(--color-surface-primary);font:var(--text-body-s);font-weight:600;color:var(--color-text-primary)}
+.pqS .bvi{background:var(--color-surface-secondary)}
+.bvi svg{width:16px;height:16px;flex:none;color:var(--color-track-accent)}
+.nhP:where(.bv){flex-wrap:wrap;row-gap:var(--spacing-12)}
+.nhP .bvT{flex-basis:100%;padding-top:var(--spacing-12);border-top:1px solid var(--color-border-primary);font:var(--text-caption-s);font-weight:500;color:var(--color-text-secondary);text-wrap:pretty}
 /* /NH */
 
 /* «Документы»: без линий над рядами, отступы те же (09.12) */
@@ -1764,7 +1770,7 @@ html .p5w .p5n div{padding:0 var(--spacing-12)}html .p5w .p5n div:first-child{pa
 html .qx b{white-space:normal}
 html .p5fm button .nr{flex-wrap:wrap;column-gap:var(--spacing-12);row-gap:2px}
 html .p5fm button .nr>b,html .p5fm button .nr .k{white-space:nowrap}
-html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}
+html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12);flex-wrap:nowrap}
 html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}
 html .nhP .v{text-align:left}
 }
@@ -1783,7 +1789,7 @@ html .p5s>.p5a .p5b2{flex:none}
 }
 @media (min-width:768px) and (max-width:1023px){html .pjPH{font-weight:600}
 html .p5fm button .nr{flex-wrap:wrap;column-gap:var(--spacing-12);row-gap:var(--spacing-2)}html .p5fm button .nr>b,html .p5fm button .nr .k{white-space:nowrap}
-html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12)}html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}html .nhP .v{text-align:left}}
+html .nhP{flex-direction:column;align-items:stretch;gap:var(--spacing-12);flex-wrap:nowrap}html .nhP .vs{justify-content:flex-start;gap:var(--spacing-32)}html .nhP .v{text-align:left}}
 @media (min-width:1024px) and (max-width:1279px){html .sec.mK{grid-template-columns:minmax(0,1fr)}html .mK .fq{padding:var(--spacing-24) 0 0}}
 /* 13.12: от подчёркивания таба до содержимого видно 40 (десктоп, планшет) и 32 (телефон): 16 внутри полосы + отступ страницы. Табы принадлежат содержимому, поэтому зазор меньше отступа между разделами */
 #pages>.page{padding-top:var(--spacing-24)}
@@ -3167,7 +3173,7 @@ return {body,init,open}})();
 /* ── «Приём прошлых лет» в «Обзоре» (09.12, priem-obzor.py) */
 const PQ=(()=>{const A=[{y:'2025',b:{n:'18',s:'283'},p:{n:'110',s:'240',c:'370 000 ₽'}},{y:'2024',b:{n:'16',s:'276'},p:{n:'100',s:'230',c:'350 000 ₽'}},{y:'2023',p:{n:'90',s:'220',c:'330 000 ₽'}}];
 const V=(v,c)=>v==null||v===''?'<div></div>':`<div class="${c||''}">${v}</div>`;
-const card=()=>!A.length?'':`<section class="sec pqSec" id="priem"><h2 class="pqT">Приём прошлых лет</h2><div class="pqRow pqHd" aria-hidden="true"><div></div><div class="pqD"><b>Бюджет</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div class="pqD"><b>Платное</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div><b>&nbsp;</b><span>Стоимость</span></div></div><div class="pqL">${A.map(a=>`<div class="pqRow pqK"><div class="pqY">${a.y}</div><div class="pqH"></div><div class="pqH">Проходной балл</div><div class="pqH">Мест</div>${a.b?`<div class="pqRl">Бюджет</div><div class="pqD pqS" data-l="Бюджет, проходной балл">${a.b.s||'—'}</div><div class="pqV" data-l="Бюджет, мест">${a.b.n}</div>`:'<div class="pqRl">Бюджет</div><div class="pqD pqN">Бюджетных мест не было</div>'}${a.p?`<div class="pqRl">Платное</div><div class="pqD pqS" data-l="Платное, проходной балл">${a.p.s||'—'}</div><div class="pqV" data-l="Платное, мест">${a.p.n}</div><div class="pqV pqC" data-l="Стоимость">${a.p.c||'—'}</div>`:''}</div>`).join('')}</div></section>`;
+const card=()=>!A.length?'':`<section class="sec pqSec" id="priem"><h2 class="pqT">Приём прошлых лет</h2><div class="pqRow pqHd" aria-hidden="true"><div></div><div class="pqD"><b>Бюджет</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div class="pqD"><b>Платное</b><span>Проходной балл</span></div><div><b>&nbsp;</b><span>Мест</span></div><div><b>&nbsp;</b><span>Стоимость</span></div></div><div class="pqL">${A.map(a=>`<div class="pqRow pqK"><div class="pqY">${a.y}</div><div class="pqH"></div><div class="pqH">Проходной балл</div><div class="pqH">Мест</div>${a.b?`<div class="pqRl">Бюджет</div><div class="pqD pqS" data-l="Бюджет, проходной балл">${a.b.s==='БВИ'?window.BVI||'БВИ':a.b.s||'—'}</div><div class="pqV" data-l="Бюджет, мест">${a.b.n}</div>`:'<div class="pqRl">Бюджет</div><div class="pqD pqN">Бюджетных мест не было</div>'}${a.p?`<div class="pqRl">Платное</div><div class="pqD pqS" data-l="Платное, проходной балл">${a.p.s||'—'}</div><div class="pqV" data-l="Платное, мест">${a.p.n}</div><div class="pqV pqC" data-l="Стоимость">${a.p.c||'—'}</div>`:''}</div>`).join('')}</div></section>`;
 return {card}})();
 /* «Гордимся студентами» (13.12): лучшие студенты 10071 из списков programms.edu.urfu.ru/ru/10071/top-students/ (2025-2026, весенний) — кто попал в три рейтинга; ссылка — на будущую общую страницу «Лучшие студенты и выпускники» (решение 03.12) */
 const GS=(()=>{const S=[['Буторина Татьяна','3 курс','общий, учебный, научный'],['Светлаков Максим','3 курс','общий, учебный, научный'],['Колпакова Дарья','2 курс','общий, учебный, научный'],['Черноухов Максим','2 курс','общий, учебный, научный'],['Дмитриева София','4 курс','общий, учебный, внеучебный'],['Бахарева Анастасия','3 курс','общий, учебный'],['Бердникова Полина','2 курс','общий, учебный'],['Епанчинцева Олеся','2 курс','общий, внеучебный'],['Захаркина Марьяна','2 курс','общий, учебный'],['Захарова Полина','1 курс','общий, учебный'],['Ким Арина','1 курс','общий, учебный'],['Колмаков Алексей','1 курс','общий, учебный'],['Колясникова Анастасия','1 курс','общий, учебный'],['Кузьмина Ника','2 курс','общий, внеучебный'],['Накарякова Евгения','2 курс','общий, учебный'],['Слюсарева Вероника','2 курс','общий, учебный'],['Утямишев Григорий','1 курс','общий, учебный'],['Фаридонов Тимур','1 курс','общий, учебный'],['Шеховцова Варвара','2 курс','общий, учебный']]; /* 14.12: список с прокруткой — все, кто в двух и более рейтингах (19 человек, весна 2025-26) */
@@ -3634,7 +3640,7 @@ const bud=n=>`${n} ${pl(n,'бюджетное место','бюджетных м
 fm.classList.add('nh');const fh=fm.previousElementSibling;if(fh&&fh.matches('h3.qh'))fh.classList.add('nhF');
 const cur=[...fm.querySelectorAll('button')].map(bt=>{const [c1,c2]=bt.children,tx=(c,i)=>c&&c.children[i]?c.children[i].textContent:'';return {n:tx(c1,0),t:tx(c1,1),c:tx(c2,0),d:tx(c2,1).replace(/\s*со скидкой/,''),b:PL.b,p:PL.p,pb:PASS.b,pp:PASS.p}});
 /* полная программа: три формы, у заочной и очно-заочной данные условные (как в Figma, «Варианты нового паспорта») */
-const F=location.pathname.includes('/min/')?cur:[cur[0],{n:'Заочная',t:'4,5 года',c:'150 000 ₽',d:'',b:'0',p:'40',pb:'',pp:'210'},{n:'Очно-заочная',t:'5 лет',c:'210 000 ₽',d:'',b:'5',p:'30',pb:'',pp:''}];
+const F=location.pathname.includes('/min/')?cur:[cur[0],{n:'Заочная',t:'4,5 года',c:'150 000 ₽',d:'',b:'0',p:'40',pb:'',pp:'210'},{n:'Очно-заочная',t:'5 лет',c:'210 000 ₽',d:'',b:'5',p:'30',pb:'БВИ',pp:''}];
 const z=n=>!n||n==='0'||n==='—';
 const row=(f,on)=>{if(!on)return mode==='bez'?`<span class="nr"><b>${f.n}</b><b>${f.c}</b></span>`:`<span class="nr"><b>${f.n}</b><span class="k">${z(f.b)?'':`<b>${f.b} бюджетных</b>`}${z(f.b)?`<b>${f.p} платных</b>`:`<i>${f.p} платных</i>`}</span></span>`;
  return mode==='bez'
@@ -3650,7 +3656,8 @@ const paint=(anim)=>{const h0=fm.offsetHeight,hb=[...fm.children].map(e=>e.offse
   on.animate([{boxShadow:'inset 0 0 0 1px var(--color-border-primary)'},{boxShadow:'inset 0 0 0 2px var(--lv)'}],{duration:200,easing:'ease-out'})}};
 fm.addEventListener('click',e=>{const b=e.target.closest('button[data-fm]');if(!b||+b.dataset.fm===sel)return;e.stopImmediatePropagation();sel=+b.dataset.fm;paint(true)},true);
 /* проходной балл */
-function nhPass(P,f,anim){const was=!P.hidden;P.hidden=!f.pb&&!f.pp;if(anim&&!RM.matches&&!P.hidden)(was?P.querySelector('.vs'):P).animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});P.querySelector('.vs').innerHTML=(f.pb?`<div class="v"><b>${f.pb}</b><span>на бюджет</span></div>`:'')+(f.pp?`<div class="v"><b>${f.pp}</b><span>на платное</span></div>`:'')}
+window.BVI='<span class="bvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>БВИ</span>';
+function nhPass(P,f,anim){const was=!P.hidden;P.hidden=!f.pb&&!f.pp;if(anim&&!RM.matches&&!P.hidden)(was?P.querySelector('.vs'):P).animate([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});const bv=f.pb==='БВИ';P.classList.toggle('bv',bv);const T=P.querySelector('.bvT');if(T)T.remove();if(bv)P.insertAdjacentHTML('beforeend','<div class="bvT">Все бюджетные места заняли поступившие без вступительных испытаний (БВИ)</div>');P.querySelector('.vs').innerHTML=(f.pb?`<div class="v"><b>${bv?window.BVI:f.pb}</b><span>на бюджет</span></div>`:'')+(f.pp?`<div class="v"><b>${f.pp}</b><span>на платное</span></div>`:'')}
 const ex=s.querySelector('.p5e');(ex||fm).insertAdjacentHTML('afterend',`<div class="nhP"><div><span class="nhL">Проходной балл</span><small>в ${PASS.y} году</small></div><div class="vs"></div></div>`);
 paint();
 })();
